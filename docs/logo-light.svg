@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 305" width="250" height="305" role="img" aria-label="Bootlab">
+  <title>Bootlab</title>
+  <g fill="#0A0A0A">
+  <g transform="translate(124 155) rotate(-33)">
+    <polygon id="bootlab-petal-light" points="0,-17.39 38.42,-52.98 51.95,-80.64 41.52,-115.84 15.58,-125.98 -15.58,-125.98 -41.52,-115.84 -51.95,-80.64 -38.42,-52.98"/>
+    <use href="#bootlab-petal-light" transform="rotate(-90)"/>
+    <use href="#bootlab-petal-light" transform="rotate(180)"/>
+    <path d="M-13.36 13.36L-80.2 80.2V108.5" fill="none" stroke="#0A0A0A" stroke-width="6.3" stroke-linejoin="round"/>
+    <circle cx="-80.2" cy="110.6" r="7.1" fill="none" stroke="#0A0A0A" stroke-width="4.7"/>
+    <g>
+      <rect x="62.3" y="-51.08" width="7.68" height="7.68"/>
+      <rect x="71.75" y="-51.08" width="7.68" height="7.68"/>
+      <rect x="81.32" y="-50.97" width="7.44" height="7.44"/>
+      <rect x="91.23" y="-50.5" width="6.51" height="6.51"/>
+      <rect x="43.4" y="-41.63" width="7.68" height="7.68"/>
+      <rect x="52.85" y="-41.63" width="7.68" height="7.68"/>
+      <rect x="62.3" y="-41.63" width="7.68" height="7.68"/>
+      <rect x="71.75" y="-41.63" width="7.68" height="7.68"/>
+      <rect x="81.32" y="-41.52" width="7.44" height="7.44"/>
+      <rect x="101.14" y="-40.59" width="5.58" height="5.58"/>
+      <rect x="111" y="-40.18" width="4.77" height="4.77"/>
+      <rect x="33.96" y="-32.19" width="7.68" height="7.68"/>
+      <rect x="43.4" y="-32.19" width="7.68" height="7.68"/>
+      <rect x="52.85" y="-32.19" width="7.68" height="7.68"/>
+      <rect x="62.3" y="-32.19" width="7.68" height="7.68"/>
+      <rect x="71.75" y="-32.19" width="7.68" height="7.68"/>
+      <rect x="91.23" y="-31.6" width="6.51" height="6.51"/>
+      <rect x="101.14" y="-31.14" width="5.58" height="5.58"/>
+      <rect x="111" y="-30.73" width="4.77" height="4.77"/>
+      <rect x="24.51" y="-22.74" width="7.68" height="7.68"/>
+      <rect x="33.96" y="-22.74" width="7.68" height="7.68"/>
+      <rect x="43.4" y="-22.74" width="7.68" height="7.68"/>
+      <rect x="52.85" y="-22.74" width="7.68" height="7.68"/>
+      <rect x="62.3" y="-22.74" width="7.68" height="7.68"/>
+      <rect x="71.75" y="-22.74" width="7.68" height="7.68"/>
+      <rect x="81.32" y="-22.62" width="7.44" height="7.44"/>
+      <rect x="91.23" y="-22.15" width="6.51" height="6.51"/>
+      <rect x="101.14" y="-21.69" width="5.58" height="5.58"/>
+      <rect x="120.92" y="-20.82" width="3.84" height="3.84"/>
+      <rect x="15.06" y="-13.29" width="7.68" height="7.68"/>
+      <rect x="24.51" y="-13.29" width="7.68" height="7.68"/>
+      <rect x="33.96" y="-13.29" width="7.68" height="7.68"/>
+      <rect x="43.4" y="-13.29" width="7.68" height="7.68"/>
+      <rect x="52.85" y="-13.29" width="7.68" height="7.68"/>
+      <rect x="62.3" y="-13.29" width="7.68" height="7.68"/>
+      <rect x="71.75" y="-13.29" width="7.68" height="7.68"/>
+      <rect x="81.32" y="-13.17" width="7.44" height="7.44"/>
+      <rect x="91.23" y="-12.71" width="6.51" height="6.51"/>
+      <rect x="111" y="-11.84" width="4.77" height="4.77"/>
+      <rect x="120.92" y="-11.37" width="3.84" height="3.84"/>
+      <rect x="15.06" y="-3.84" width="7.68" height="7.68"/>
+      <rect x="24.51" y="-3.84" width="7.68" height="7.68"/>
+      <rect x="33.96" y="-3.84" width="7.68" height="7.68"/>
+      <rect x="43.4" y="-3.84" width="7.68" height="7.68"/>
+      <rect x="52.85" y="-3.84" width="7.68" height="7.68"/>
+      <rect x="62.3" y="-3.84" width="7.68" height="7.68"/>
+      <rect x="71.75" y="-3.84" width="7.68" height="7.68"/>
+      <rect x="81.32" y="-3.72" width="7.44" height="7.44"/>
+      <rect x="101.14" y="-2.79" width="5.58" height="5.58"/>
+      <rect x="111" y="-2.39" width="4.77" height="4.77"/>
+      <rect x="120.92" y="-1.92" width="3.84" height="3.84"/>
+      <rect x="15.06" y="5.61" width="7.68" height="7.68"/>
+      <rect x="24.51" y="5.61" width="7.68" height="7.68"/>
+      <rect x="33.96" y="5.61" width="7.68" height="7.68"/>
+      <rect x="43.4" y="5.61" width="7.68" height="7.68"/>
+      <rect x="52.85" y="5.61" width="7.68" height="7.68"/>
+      <rect x="62.3" y="5.61" width="7.68" height="7.68"/>
+      <rect x="71.75" y="5.61" width="7.68" height="7.68"/>
+      <rect x="91.23" y="6.19" width="6.51" height="6.51"/>
+      <rect x="101.14" y="6.66" width="5.58" height="5.58"/>
+      <rect x="111" y="7.06" width="4.77" height="4.77"/>
+      <rect x="24.51" y="15.06" width="7.68" height="7.68"/>
+      <rect x="33.96" y="15.06" width="7.68" height="7.68"/>
+      <rect x="43.4" y="15.06" width="7.68" height="7.68"/>
+      <rect x="52.85" y="15.06" width="7.68" height="7.68"/>
+      <rect x="62.3" y="15.06" width="7.68" height="7.68"/>
+      <rect x="71.75" y="15.06" width="7.68" height="7.68"/>
+      <rect x="81.32" y="15.18" width="7.44" height="7.44"/>
+      <rect x="91.23" y="15.64" width="6.51" height="6.51"/>
+      <rect x="101.14" y="16.11" width="5.58" height="5.58"/>
+      <rect x="120.92" y="16.98" width="3.84" height="3.84"/>
+      <rect x="33.96" y="24.51" width="7.68" height="7.68"/>
+      <rect x="43.4" y="24.51" width="7.68" height="7.68"/>
+      <rect x="52.85" y="24.51" width="7.68" height="7.68"/>
+      <rect x="62.3" y="24.51" width="7.68" height="7.68"/>
+      <rect x="71.75" y="24.51" width="7.68" height="7.68"/>
+      <rect x="81.32" y="24.62" width="7.44" height="7.44"/>
+      <rect x="91.23" y="25.09" width="6.51" height="6.51"/>
+      <rect x="111" y="25.96" width="4.77" height="4.77"/>
+      <rect x="120.92" y="26.43" width="3.84" height="3.84"/>
+      <rect x="43.4" y="33.96" width="7.68" height="7.68"/>
+      <rect x="52.85" y="33.96" width="7.68" height="7.68"/>
+      <rect x="62.3" y="33.96" width="7.68" height="7.68"/>
+      <rect x="71.75" y="33.96" width="7.68" height="7.68"/>
+      <rect x="81.32" y="34.07" width="7.44" height="7.44"/>
+      <rect x="101.14" y="35" width="5.58" height="5.58"/>
+      <rect x="111" y="35.41" width="4.77" height="4.77"/>
+      <rect x="62.3" y="43.4" width="7.68" height="7.68"/>
+      <rect x="71.75" y="43.4" width="7.68" height="7.68"/>
+      <rect x="91.23" y="43.99" width="6.51" height="6.51"/>
+      <rect x="101.14" y="44.45" width="5.58" height="5.58"/>
+    </g>
+    <g>
+      <rect x="165.93" y="-69.13" width="3.26" height="3.26" opacity="0.37"/>
+      <rect x="151.56" y="-51.38" width="4.25" height="4.25" opacity="0.57"/>
+      <rect x="135.87" y="-31.33" width="5.48" height="5.48" opacity="0.83"/>
+    </g>
+  </g>
+  </g>
+</svg>
