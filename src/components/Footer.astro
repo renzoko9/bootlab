@@ -11,6 +11,7 @@ import { site } from '../data/content';
 		</span>
 		<span class="links">
 			<a href={`mailto:${site.email}`}>{site.email}</a>
+				{site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
 			<a href="#inicio">Términos</a>
 			<a href="#inicio">Privacidad</a>
 		</span>

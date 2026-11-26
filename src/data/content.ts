@@ -6,6 +6,23 @@
 export const site = {
 	name: 'BOOTLAB',
 	email: 'bootlab.pe@gmail.com',
+	url: 'https://bootlab.net',
+	socials: [
+		{ label: 'LinkedIn', handle: 'BootLab', href: 'https://www.linkedin.com/company/bootlab-pe/' },
+		{ label: 'TikTok', handle: '@bootlab.pe', href: 'https://www.tiktok.com/@bootlab.pe' },
+	],
+} as const;
+
+export const card = {
+	eyebrow: 'Tarjeta digital',
+	title: 'Llévanos contigo',
+	lead: 'Escanea el código o guarda nuestro contacto para tenernos a mano cuando surja la próxima operación por mejorar.',
+	tagline: 'Laboratorio de software',
+	save: 'Guardar contacto',
+	share: 'Compartir',
+	mail: 'Escribirnos',
+	shareText: 'BOOTLAB, laboratorio de software.',
+	copied: 'Enlace copiado',
 } as const;
 
 export const hero = {
