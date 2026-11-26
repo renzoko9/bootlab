@@ -1,0 +1,341 @@
+---
+import { sections, whyCards } from '../data/content';
+import SectionIntro from './SectionIntro.astro';
+
+const { number, id, title, lead } = sections.why;
+
+/** Iconos de 24x24 (trazo) por tarjeta. */
+const icons: Record<(typeof whyCards)[number]['id'], string> = {
+	proven: '<path d="M5 12l5 5L20 7"/>',
+	platform: '<path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/>',
+	connected:
+		'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11 15.7 7M8.3 13l7.4 4"/>',
+	ai: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+};
+
+const slots = ['on', 'on', 'on', 'on'] as const;
+const tailored = ['on', 'dim', 'on', 'new'] as const;
+const layers = ['cuentas · datos', 'documentos · permisos', 'asistentes de IA'];
+const provenance = [
+	{ label: 'De tu documento', tone: 'doc', hollow: false },
+	{ label: 'Leído por IA', tone: 'ai', hollow: false },
+	{ label: 'Por confirmar', tone: 'pending', hollow: true },
+] as const;
+---
+
+<section class="why" aria-labelledby={id}>
+	<SectionIntro {number} {id} {title} {lead} />
+
+	<div class="cols grid">
+		{
+			whyCards.map((card, i) => (
+				<article class:list={['card', { wide: card.wide }]} data-reveal style={`--d: ${(i % 2) * 0.1}s`}>
+					<div class="text">
+						<div class="head">
+							<span class="icon" aria-hidden="true">
+								<svg
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									set:html={icons[card.id]}
+								/>
+							</span>
+							<h3>{card.title}</h3>
+						</div>
+						<p>{card.body}</p>
+					</div>
+
+					<div class="visual" aria-hidden="true">
+						{card.id === 'proven' && (
+							<div class="compare">
+								<div class="panel">
+									<span class="mono cap">probado en otros negocios</span>
+									<span class="mods">{slots.map((s) => <i class={`mod ${s}`} />)}</span>
+								</div>
+								<svg class="link-svg" width="64" height="20" viewBox="0 0 64 20">
+									<path d="M0 10H26L32 4H44" fill="none" stroke="#c8ff2f" stroke-width="2.5" stroke-linejoin="round" />
+									<path d="M44 4H64" fill="none" stroke="#c8ff2f" stroke-width="2.5" stroke-opacity="0.45" />
+									<rect x="36" y="14" width="6" height="6" fill="#c8ff2f" />
+								</svg>
+								<div class="panel">
+									<span class="mono cap">ajustado al tuyo</span>
+									<span class="mods">{tailored.map((s) => <i class={`mod ${s}`} />)}</span>
+								</div>
+							</div>
+						)}
+						{card.id === 'platform' && (
+							<div class="layers">
+								<span class="layer you mono">tu proyecto</span>
+								{layers.map((l) => <span class="layer mono">{l}</span>)}
+							</div>
+						)}
+						{card.id === 'connected' && (
+							<div class="flow mono">
+								<span class="node">venta</span>
+								<i class="wire" />
+								<span class="node hot">inventario</span>
+								<i class="wire" />
+								<span class="node">factura</span>
+							</div>
+						)}
+						{card.id === 'ai' && (
+							<div class="rows">
+								{provenance.map((p) => (
+									<div class="row">
+										<span class={`bar b-${p.tone}`} />
+										<span class="state">
+											<i class:list={['dot', p.tone, { hollow: p.hollow }]} />
+											{p.label}
+										</span>
+									</div>
+								))}
+							</div>
+						)}
+					</div>
+				</article>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.why {
+		padding-block: 20px 140px;
+	}
+	.grid {
+		margin-top: 80px;
+		row-gap: 56px;
+	}
+	.card {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 24px;
+		min-height: 270px;
+		padding: 26px;
+		border-radius: 12px;
+		background: var(--card);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.card.wide {
+		grid-column: span 2;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 28px;
+		padding: 28px 30px;
+	}
+	.card.wide > * {
+		flex: 1 1 320px;
+		min-width: 0;
+	}
+	.head {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-bottom: 14px;
+	}
+	.icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 34px;
+		height: 34px;
+		border-radius: 8px;
+		background: var(--lime);
+		color: var(--bg);
+	}
+	h3 {
+		font-size: 20px;
+		line-height: 1.2;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: var(--text);
+	}
+	.wide h3 {
+		font-size: 24px;
+	}
+	.text p {
+		font-size: 15.5px;
+		line-height: 1.55;
+	}
+	.visual {
+		display: flex;
+		align-items: center;
+	}
+	.wide .visual {
+		justify-content: center;
+	}
+
+	/* Comparacion "probado" vs "ajustado" */
+	.compare {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.panel {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		width: 150px;
+		padding: 14px;
+		border-radius: 10px;
+		background: var(--bg);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.cap {
+		min-height: 29px;
+		font-size: 11px;
+		line-height: 1.3;
+		color: var(--muted);
+	}
+	.mods {
+		display: grid;
+		grid-template-columns: repeat(2, 36px);
+		gap: 8px;
+	}
+	.mod {
+		width: 36px;
+		height: 36px;
+		border-radius: 5px;
+	}
+	.mod.on {
+		background: var(--lime);
+	}
+	.mod.dim {
+		background: var(--lime);
+		opacity: 0.45;
+	}
+	.mod.new {
+		background: rgba(200, 255, 47, 0.08);
+		box-shadow: inset 0 0 0 2px var(--lime);
+	}
+	.link-svg {
+		flex-shrink: 0;
+	}
+
+	/* Capas de la plataforma */
+	.layers {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		width: 100%;
+	}
+	.layer {
+		display: flex;
+		align-items: center;
+		height: 18px;
+		padding: 0 10px;
+		border-radius: 4px;
+		background: #1e1e1c;
+		box-shadow: inset 0 0 0 1px var(--line);
+		font-size: 10.5px;
+		color: var(--muted);
+	}
+	.layer.you {
+		height: 30px;
+		background: rgba(200, 255, 47, 0.08);
+		box-shadow: inset 0 0 0 1.5px var(--lime);
+		font-size: 11.5px;
+		color: var(--lime);
+	}
+
+	/* Flujo conectado */
+	.flow {
+		display: flex;
+		align-items: center;
+		width: 100%;
+	}
+	.node {
+		padding: 6px 10px;
+		border-radius: 6px;
+		background: var(--bg);
+		box-shadow: inset 0 0 0 1.5px var(--line-strong);
+		font-size: 12px;
+		color: var(--text);
+	}
+	.node.hot {
+		box-shadow: inset 0 0 0 1.5px var(--lime);
+	}
+	.wire {
+		flex: 1;
+		min-width: 14px;
+		height: 2px;
+		background: var(--lime);
+		opacity: 0.5;
+	}
+
+	/* Procedencia del dato */
+	.rows {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		width: 100%;
+	}
+	.row {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 11px 14px;
+		border-radius: 8px;
+		background: var(--bg);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.bar {
+		height: 8px;
+		border-radius: 4px;
+		background: #3a3a36;
+	}
+	.b-doc {
+		width: 90px;
+	}
+	.b-ai {
+		width: 64px;
+	}
+	.b-pending {
+		width: 110px;
+	}
+	.state {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		margin-left: auto;
+		font-size: 12.5px;
+		color: var(--body);
+	}
+	.dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 99px;
+	}
+	.dot.doc {
+		background: #4fc3d1;
+	}
+	.dot.ai {
+		background: #8fa8ff;
+	}
+	.dot.pending {
+		border: 2px solid #ff8a4c;
+		background: transparent;
+	}
+
+	@media (max-width: 1099px) {
+		.why {
+			padding-block: 8px 80px;
+		}
+		.grid {
+			grid-template-columns: 1fr;
+			row-gap: 20px;
+			padding-inline: 20px;
+			margin-top: 32px;
+		}
+		.card.wide {
+			grid-column: auto;
+		}
+	}
+</style>

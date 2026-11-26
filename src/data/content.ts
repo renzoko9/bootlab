@@ -153,7 +153,7 @@ export const products: Product[] = [
 		description: 'Marca de frutos secos tostados con tienda en línea: bolsas, packs de regalo y cajas.',
 		domain: 'bannednuts.com',
 		url: 'https://bannednuts.com/',
-		logo: { src: '/logos/bannednuts.png', alt: 'Banned Nuts', width: 112, height: 56 },
+		logo: { src: '/logos/bannednuts.png', alt: 'Banned Nuts', width: 90, height: 56 },
 		wordmark: 'image',
 	},
 ];

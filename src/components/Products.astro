@@ -1,0 +1,150 @@
+---
+import { products, productsIntro } from '../data/content';
+---
+
+<section class="products" aria-labelledby="productos">
+	<div class="stage panel" data-reveal>
+		<div class="head">
+			<h2 id="productos">{productsIntro.title}</h2>
+			<p>{productsIntro.lead}</p>
+		</div>
+		<ul class="tiles">
+			{
+				products.map((product) => (
+					<li>
+						<a class="tile" href={product.url} target="_blank" rel="noopener noreferrer">
+							<span class="brand">
+								<img
+									src={product.logo.src}
+									alt={product.logo.alt}
+									width={product.logo.width}
+									height={product.logo.height}
+									loading="lazy"
+									decoding="async"
+									class:list={{ rounded: product.wordmark !== 'image' }}
+								/>
+								{product.wordmark === 'navora' && (
+									<span class="navora">
+										navora<span class="navora-dot">.</span>
+									</span>
+								)}
+								{!product.wordmark && <span class="name">{product.name}</span>}
+							</span>
+							<span class="desc">{product.description}</span>
+							<span class="domain mono">{product.domain}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.products {
+		padding-block: 0 140px;
+	}
+	.panel {
+		/* Mismo ancho de contenido que las columnas: 60px de margen en el diseno base */
+		width: calc(100% - 8.3333%);
+		margin-inline: auto;
+		padding: 32px;
+		border-radius: 12px;
+		background: var(--card);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 12px 40px;
+		margin-bottom: 24px;
+	}
+	h2 {
+		font-size: 30px;
+		line-height: 1.1;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		color: var(--text);
+		scroll-margin-top: 120px;
+	}
+	.head p {
+		max-width: 520px;
+		font-size: 16px;
+		line-height: 1.5;
+	}
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 16px;
+		padding: 0;
+		list-style: none;
+	}
+	.tile {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		height: 100%;
+		padding: 20px;
+		border-radius: 10px;
+		background: var(--bg);
+		box-shadow: inset 0 0 0 1px var(--line);
+		text-decoration: none;
+		transition: box-shadow 0.2s;
+	}
+	.tile:hover {
+		box-shadow: inset 0 0 0 1px var(--lime);
+	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-height: 56px;
+	}
+	.brand img {
+		display: block;
+		flex-shrink: 0;
+		height: 52px;
+		width: auto;
+	}
+	.brand img.rounded {
+		border-radius: 12px;
+	}
+	.name {
+		font-size: 22px;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		line-height: 1.1;
+		color: var(--text);
+	}
+	.navora {
+		font-family: 'Bricolage Grotesque', var(--font-sans);
+		font-weight: 700;
+		font-size: 24px;
+		line-height: 1.1;
+		color: var(--text);
+	}
+	.navora-dot {
+		color: #f26a1b;
+	}
+	.desc {
+		font-size: 14.5px;
+		line-height: 1.5;
+	}
+	.domain {
+		margin-top: auto;
+		font-size: 12px;
+		color: var(--lime);
+	}
+
+	@media (max-width: 1099px) {
+		.products {
+			padding-block: 0 80px;
+		}
+		.panel {
+			width: calc(100% - 40px);
+			padding: 24px 20px;
+		}
+	}
+</style>
