@@ -3,6 +3,11 @@
  * El texto de cara al usuario va en español.
  */
 
+export const site = {
+	name: 'BOOTLAB',
+	email: 'bootlab.pe@gmail.com',
+} as const;
+
 export const hero = {
 	eyebrow: 'Laboratorio de software',
 	title: 'Convertimos tu operación en software',

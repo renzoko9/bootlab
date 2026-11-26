@@ -1,3 +1,7 @@
+---
+import { site } from '../data/content';
+---
+
 <footer class="footer">
 	<div class="stage inner">
 		<span class="brand">
@@ -6,8 +10,7 @@
 			<span class="mono year">© 2026</span>
 		</span>
 		<span class="links">
-			<span>[CORREO DE CONTACTO]</span>
-			<span>[CIUDAD, PAÍS]</span>
+			<a href={`mailto:${site.email}`}>{site.email}</a>
 			<a href="#inicio">Términos</a>
 			<a href="#inicio">Privacidad</a>
 		</span>
