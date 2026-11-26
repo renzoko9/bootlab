@@ -1,0 +1,160 @@
+---
+import { sections, steps } from '../data/content';
+import { LANE_X } from '../lib/circuits';
+import SectionIntro from './SectionIntro.astro';
+
+const { number, id, title, lead } = sections.method;
+
+/** Convierte una coordenada X del diseno base (1440px) a % del ancho del escenario. */
+const pct = (x: number) => `${((x / 1440) * 100).toFixed(3)}%`;
+
+/**
+ * Cada paso se engancha a un carril con un nodo y un tramo corto hacia su texto.
+ * `text` es el borde izquierdo del texto y `end` donde termina el tramo (diseno base).
+ */
+const placements = [
+	{ lane: LANE_X.center, end: 760, text: 776, width: 370 },
+	{ lane: LANE_X.right, end: 1150, text: 770, width: 360 },
+	{ lane: LANE_X.center, end: 684, text: 310, width: 360 },
+	{ lane: LANE_X.left, end: 290, text: 310, width: 360 },
+];
+---
+
+<section class="method" aria-labelledby={id}>
+	<SectionIntro {number} {id} {title} {lead} />
+
+	<ol class="steps">
+		{
+			steps.map((step, i) => {
+				const p = placements[i];
+				const from = Math.min(p.lane, p.end);
+				return (
+					<li
+						class:list={['step', { hot: step.highlight }]}
+						data-reveal
+						style={`--lane: ${pct(p.lane)}; --from: ${pct(from)}; --span: ${pct(Math.abs(p.end - p.lane))}; --end: ${pct(p.end)}; --text: ${pct(p.text)}; --width: ${pct(p.width)}`}
+					>
+						<span class="wire" aria-hidden="true">
+							<i class="ring"></i>
+							<i class="stub"></i>
+							<i class="end"></i>
+						</span>
+						<div class="body">
+							<div class="top">
+								<span class="num">{step.number}</span>
+								<h3>{step.title}</h3>
+							</div>
+							<p>{step.body}</p>
+							<span class="tag mono">{step.tag}</span>
+						</div>
+					</li>
+				);
+			})
+		}
+	</ol>
+</section>
+
+<style>
+	.method {
+		padding-block: 20px 0;
+	}
+	.steps {
+		margin-top: 100px;
+		padding: 0;
+		list-style: none;
+	}
+	.step {
+		position: relative;
+		min-height: 150px;
+		margin-bottom: 110px;
+	}
+	.body {
+		margin-left: var(--text);
+		width: var(--width);
+	}
+	.top {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		height: 44px;
+	}
+	.num {
+		font-family: var(--font-display);
+		font-size: 34px;
+		line-height: 1;
+		color: var(--text);
+	}
+	.hot .num {
+		color: var(--lime);
+	}
+	h3 {
+		font-size: 22px;
+		font-weight: 600;
+		color: var(--text);
+	}
+	.body p {
+		margin: 8px 0 10px;
+		font-size: 16px;
+		line-height: 1.5;
+	}
+	.tag {
+		font-size: 12px;
+		color: var(--muted);
+	}
+
+	/* Nodo en el carril, tramo corto y punta cuadrada hacia el texto */
+	.wire {
+		position: absolute;
+		inset: 0 0 auto 0;
+		height: 44px;
+	}
+	.ring {
+		position: absolute;
+		left: var(--lane);
+		top: 22px;
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		border: 3px solid var(--lime);
+		background: var(--bg);
+		transform: translate(-50%, -50%);
+	}
+	.stub {
+		position: absolute;
+		left: var(--from);
+		width: var(--span);
+		top: 21px;
+		height: 2px;
+		background: rgba(200, 255, 47, 0.6);
+	}
+	.end {
+		position: absolute;
+		left: var(--end);
+		top: 22px;
+		width: 6px;
+		height: 6px;
+		background: var(--lime);
+		transform: translate(-50%, -50%);
+	}
+
+	@media (max-width: 1099px) {
+		.method {
+			padding-block: 8px 40px;
+		}
+		.steps {
+			margin-top: 32px;
+			padding-inline: 20px;
+		}
+		.step {
+			min-height: 0;
+			margin-bottom: 32px;
+		}
+		.wire {
+			display: none;
+		}
+		.body {
+			margin-left: 0;
+			width: auto;
+		}
+	}
+</style>
