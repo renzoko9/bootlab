@@ -17,16 +17,6 @@ const nav = [
 		</nav>
 		<div class="actions">
 			<a href="#contacto" class="btn btn-lime cta">Hablemos</a>
-			<details class="menu">
-				<summary aria-label="Menú">
-					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-						<path d="M4 7h16M4 12h16M4 17h16"></path>
-					</svg>
-				</summary>
-				<nav class="panel" aria-label="Principal (móvil)">
-					{nav.map((n) => <a href={n.href}>{n.label}</a>)}
-				</nav>
-			</details>
 		</div>
 	</div>
 </header>
@@ -88,56 +78,9 @@ const nav = [
 		align-items: center;
 		gap: 10px;
 	}
-	.menu {
-		display: none;
-		position: relative;
-	}
-	.menu summary {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 44px;
-		height: 44px;
-		border-radius: 999px;
-		color: var(--text);
-		cursor: pointer;
-		list-style: none;
-		box-shadow: inset 0 0 0 1px var(--line-strong);
-	}
-	.menu summary::-webkit-details-marker {
-		display: none;
-	}
-	.menu[open] summary {
-		box-shadow: inset 0 0 0 1px var(--lime);
-	}
-	.panel {
-		position: absolute;
-		right: 0;
-		top: 56px;
-		display: flex;
-		flex-direction: column;
-		min-width: 220px;
-		padding: 8px;
-		border-radius: 12px;
-		background: var(--card);
-		box-shadow: inset 0 0 0 1px var(--line), 0 18px 40px rgba(0, 0, 0, 0.5);
-	}
-	.panel a {
-		padding: 12px 14px;
-		border-radius: 8px;
-		font-size: 16px;
-		text-decoration: none;
-		color: var(--text);
-	}
-	.panel a:hover {
-		background: #1a1a18;
-	}
 	@media (max-width: 1023px) {
 		.desktop-nav {
 			display: none;
-		}
-		.menu {
-			display: block;
 		}
 		.header-inner {
 			height: 72px;
