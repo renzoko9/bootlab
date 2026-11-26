@@ -4,7 +4,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository state
 
-Early-stage project: there is no application code, build system, or test suite yet. The only content is documentation and brand assets in `docs/`. Update this file once code and tooling are added.
+Early-stage project. The landing page (Spanish, "Option D" from the design exploration) is an Astro site at the repo root; `docs/` holds the business document and brand assets. There is no test suite yet.
+
+## Commands
+
+- `npm run dev` / `npm run build` / `npm run preview` (Astro; `astro dev --background` is recommended, see `AGENTS.md`).
+- `npm run check` runs `astro check` (types for `.astro` and `.ts`); keep it at 0 errors.
+
+## Landing architecture (`src/`)
+
+- `pages/index.astro` composes the page: `Header`, `Hero`, then `Track` (wraps `Branches`, `Why`, `Products`, `Method`), `Contact`, `Footer`.
+- All copy lives in `data/content.ts` (typed); edit text there, not in components. Pending business placeholders appear in square brackets, e.g. `[PLAZO DE RESPUESTA]`, `[CORREO DE CONTACTO]`.
+- `lib/circuits.ts` holds the clover and circuit geometry in 1440px design units. The three lanes sit at x = 250 / 720 / 1190, expressed in CSS as `--lane-1..3` (% of the stage width) and matched by the `.cols` grid (3 columns, centers on the lanes). Changing column widths or paddings in `global.css` breaks the lane alignment.
+- Clover pixels are read from `docs/logo-dark.svg` at build time (`?raw` import), so editing the logo geometry there updates the hero.
+- `scripts/motion.ts` drives scroll reveal (`[data-reveal]`) and progressive lane drawing (`--lane-draw` on `.track`). Everything degrades to visible without JS or with `prefers-reduced-motion`.
+- Desktop layout applies from 1100px; below that sections stack and circuits are hidden. Hero text scales with container query units (`cqw`) on `.stage`.
+- Product logos are in `public/logos/`.
 
 ## Business context (`docs/documento_conceptual_bootlab.md`)
 
