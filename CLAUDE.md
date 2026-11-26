@@ -4,7 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository state
 
-Early-stage project: there is no application code, build system, or test suite yet. The only content is brand assets in `docs/`. Update this file once code and tooling are added.
+Early-stage project: there is no application code, build system, or test suite yet. The only content is documentation and brand assets in `docs/`. Update this file once code and tooling are added.
+
+## Business context (`docs/documento_conceptual_bootlab.md`)
+
+Spanish-language concept and business-model document; read it before making product, naming, or copy decisions. Write user-facing copy in Spanish unless told otherwise. Key points:
+
+- BOOTLAB is a software engineering studio built around its own ERP/CRM core ("núcleo"). Three pillars: (1) custom development, including small fixed-price web projects (landings, informational sites); (2) its own ERP/CRM, sold as shared-cloud SaaS subscription or as a dedicated adapted deployment, both on the same core and data model so clients can migrate between them; (3) automation and AI, cross-cutting.
+- Request routing: informational site is Pilar 1 (offer a CRM connection); a site that sells or operates (store, bookings, quoter, client portal) builds on the Pilar 2 ERP/CRM; a client's own web app/platform is Pilar 1; repetitive manual work is Pilar 3.
+- The doc distinguishes what exists from vision and lists open questions (target customer, state of the core, pricing, IP ownership, competitors). Do not present unbuilt modules as existing.
+- Brand rationale: four-leaf clover where three leaves are solid and the fourth dissolves into pixels; the stem is a circuit trace ending at a connection point.
+
+## Design inspirations (`docs/inspirations/`)
+
+Reference screenshots (refero.design) for visual direction. Treat as mood references, not specs.
 
 ## Brand assets (`docs/`)
 
