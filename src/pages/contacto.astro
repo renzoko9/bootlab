@@ -5,8 +5,8 @@ import { card, products, site } from '../data/content';
 
 const pageUrl = `${site.url}/contacto`;
 
-/** QR generado en build, con los colores de la marca (trazo oscuro sobre lima). */
-const qr = await QRCode.toString(pageUrl, {
+/** QR generado en build (lleva a la landing), con los colores de la marca (trazo oscuro sobre lima). */
+const qr = await QRCode.toString(site.url, {
 	type: 'svg',
 	margin: 0,
 	errorCorrectionLevel: 'M',
@@ -58,7 +58,7 @@ const links: { label: string; hint: string; href: string; external: boolean; ico
 		</header>
 
 		<section class="qr-block" data-reveal style="--d: 0.05s" aria-label="Código QR">
-			<div class="qr" role="img" aria-label={`Código QR que lleva a ${pageUrl}`} set:html={qr} />
+			<div class="qr" role="img" aria-label={`Código QR que lleva a ${site.url}`} set:html={qr} />
 			<p class="hint mono">{card.qrHint}</p>
 			<div class="actions">
 				<a class="btn btn-lime" href={`data:text/vcard;charset=utf-8,${encodeURIComponent(vcard)}`} download="bootlab.vcf">

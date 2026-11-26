@@ -19,7 +19,7 @@ export const card = {
 	tagline: 'Laboratorio de software',
 	save: 'Guardar contacto',
 	share: 'Compartir',
-	qrHint: 'Escanea para abrir esta tarjeta',
+	qrHint: 'Escanea para visitar bootlab.net',
 	web: { label: 'Conocer BOOTLAB', hint: 'bootlab.net' },
 	mail: { label: 'Escribirnos', hint: 'Gmail, Outlook u otra app' },
 	projects: 'Proyectos de BOOTLAB',
