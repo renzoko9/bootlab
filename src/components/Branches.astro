@@ -112,7 +112,7 @@ const { number, id, title, lead } = sections.branches;
 	}
 	h3 {
 		margin-bottom: 8px;
-		font-size: 24px;
+		font-size: clamp(20px, 1.667cqw, 24px);
 		line-height: 1.25;
 		font-weight: 600;
 		color: var(--text);
@@ -162,14 +162,14 @@ const { number, id, title, lead } = sections.branches;
 		box-shadow: inset 0 0 0 1px var(--lime);
 	}
 
-	@media (max-width: 1099px) {
+	@media (max-width: 1023px) {
 		.branches {
 			padding-block: 8px 80px;
 		}
 		.cols {
-			grid-template-columns: 1fr;
-			row-gap: 20px;
-			padding-inline: 20px;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 20px;
+			padding-inline: var(--rail-pad) 20px;
 			margin-top: 32px;
 		}
 		.node {
@@ -177,6 +177,15 @@ const { number, id, title, lead } = sections.branches;
 		}
 		.card {
 			min-height: 0;
+		}
+		/* Con 3 tarjetas en 2 columnas, la ultima ocupa todo el ancho */
+		.slot:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (max-width: 640px) {
+		.cols {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

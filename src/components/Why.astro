@@ -324,18 +324,26 @@ const provenance = [
 		background: transparent;
 	}
 
-	@media (max-width: 1099px) {
+	@media (max-width: 1023px) {
 		.why {
 			padding-block: 8px 80px;
 		}
 		.grid {
-			grid-template-columns: 1fr;
-			row-gap: 20px;
-			padding-inline: 20px;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 20px;
+			padding-inline: var(--rail-pad) 20px;
 			margin-top: 32px;
 		}
 		.card.wide {
-			grid-column: auto;
+			grid-column: 1 / -1;
+		}
+	}
+	@media (max-width: 640px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+		.card.wide {
+			padding: 26px;
 		}
 	}
 </style>

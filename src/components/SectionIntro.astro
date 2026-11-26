@@ -74,13 +74,16 @@ const { number, id, title, lead } = Astro.props;
 		background: rgba(200, 255, 47, 0.6);
 	}
 
-	@media (max-width: 1099px) {
+	@media (max-width: 1023px) {
 		.intro {
 			display: block;
-			padding-inline: 20px;
+			padding-inline: var(--rail-pad) 20px;
 		}
 		.marker {
-			display: none;
+			left: var(--rail);
+		}
+		.stub {
+			width: 18px;
 		}
 		.lead {
 			margin-top: 14px;

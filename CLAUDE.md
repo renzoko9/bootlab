@@ -18,7 +18,7 @@ Early-stage project. The landing page (Spanish, "Option D" from the design explo
 - `lib/circuits.ts` holds the clover and circuit geometry in 1440px design units. The three lanes sit at x = 250 / 720 / 1190, expressed in CSS as `--lane-1..3` (% of the stage width) and matched by the `.cols` grid (3 columns, centers on the lanes). Changing column widths or paddings in `global.css` breaks the lane alignment.
 - Clover pixels are read from `docs/logo-dark.svg` at build time (`?raw` import), so editing the logo geometry there updates the hero.
 - `scripts/motion.ts` drives scroll reveal (`[data-reveal]`) and progressive lane drawing (`--lane-draw` on `.track`). Everything degrades to visible without JS or with `prefers-reduced-motion`.
-- Desktop layout applies from 1100px; below that sections stack and circuits are hidden. Hero text scales with container query units (`cqw`) on `.stage`.
+- Desktop layout (three lanes) applies from 1024px; hero text scales with container query units (`cqw`) on `.stage`. Below 1024px the layout is compact: a single rail on the left (`--rail`, `--rail-pad`), sections with one node each, 2-column grids on tablet (1 column under 640px) and a hamburger `<details>` menu in the header.
 - Product logos are in `public/logos/`.
 
 ## Business context (`docs/documento_conceptual_bootlab.md`)

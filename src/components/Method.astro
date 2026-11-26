@@ -137,19 +137,24 @@ const placements = [
 		transform: translate(-50%, -50%);
 	}
 
-	@media (max-width: 1099px) {
+	@media (max-width: 1023px) {
 		.method {
 			padding-block: 8px 40px;
 		}
 		.steps {
 			margin-top: 32px;
-			padding-inline: 20px;
+			padding-inline: var(--rail-pad) 20px;
 		}
 		.step {
 			min-height: 0;
-			margin-bottom: 32px;
+			margin-bottom: 36px;
 		}
-		.wire {
+		/* Un nodo sobre el carril en cada paso; sin tramo lateral */
+		.ring {
+			left: calc(var(--rail) - var(--rail-pad));
+		}
+		.stub,
+		.end {
 			display: none;
 		}
 		.body {

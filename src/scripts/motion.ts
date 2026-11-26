@@ -50,3 +50,17 @@ function initLanes(): void {
 
 initReveal();
 initLanes();
+
+/** Menu movil: se cierra al elegir un enlace o con Escape. */
+function initMenu(): void {
+	const menu = document.querySelector<HTMLDetailsElement>('.menu');
+	if (!menu) return;
+	menu.addEventListener('click', (event) => {
+		if ((event.target as Element).closest('a')) menu.open = false;
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') menu.open = false;
+	});
+}
+
+initMenu();

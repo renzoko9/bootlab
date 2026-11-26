@@ -138,12 +138,13 @@ import { products, productsIntro } from '../data/content';
 		color: var(--lime);
 	}
 
-	@media (max-width: 1099px) {
+	@media (max-width: 1023px) {
 		.products {
 			padding-block: 0 80px;
 		}
 		.panel {
-			width: calc(100% - 40px);
+			width: auto;
+			margin-inline: var(--rail-pad) 20px;
 			padding: 24px 20px;
 		}
 	}

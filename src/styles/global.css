@@ -14,6 +14,9 @@
 	--lane-1: 17.361%;
 	--lane-2: 50%;
 	--lane-3: 82.639%;
+	/* Layout compacto (<1024px): un solo carril a la izquierda */
+	--rail: 16px;
+	--rail-pad: 44px;
 }
 
 *,

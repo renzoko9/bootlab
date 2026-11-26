@@ -8,9 +8,9 @@
 
 <div class="track stage">
 	<div class="lanes" aria-hidden="true">
-		<span class="lane" style="left: var(--lane-1)"></span>
-		<span class="lane" style="left: var(--lane-2)"></span>
-		<span class="lane" style="left: var(--lane-3)"></span>
+		<span class="lane lane-1"></span>
+		<span class="lane lane-2"></span>
+		<span class="lane lane-3"></span>
 	</div>
 	<slot />
 </div>
@@ -40,9 +40,23 @@
 	.track > :global(section) {
 		position: relative;
 	}
-	@media (max-width: 1099px) {
-		.lanes {
+	.lane-1 {
+		left: var(--lane-1);
+	}
+	.lane-2 {
+		left: var(--lane-2);
+	}
+	.lane-3 {
+		left: var(--lane-3);
+	}
+	/* Compacto: solo queda el primer carril, pegado a la izquierda */
+	@media (max-width: 1023px) {
+		.lane-2,
+		.lane-3 {
 			display: none;
+		}
+		.lane-1 {
+			left: var(--rail);
 		}
 	}
 </style>
