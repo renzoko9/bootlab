@@ -7,6 +7,7 @@ export const site = {
 	name: 'BOOTLAB',
 	email: 'bootlab.pe@gmail.com',
 	url: 'https://bootlab.net',
+	whatsapp: { label: 'WhatsApp', hint: 'Escribir un mensaje', href: 'https://wa.me/jose.m.rivera?s=p' },
 	socials: [
 		{ label: 'LinkedIn', handle: 'BootLab', href: 'https://www.linkedin.com/company/bootlab-pe/' },
 		{ label: 'TikTok', handle: '@bootlab.pe', href: 'https://www.tiktok.com/@bootlab.pe' },
