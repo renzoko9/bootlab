@@ -1,0 +1,48 @@
+---
+/**
+ * Contenedor de las secciones que recorren los tres carriles.
+ * Los carriles son tres lineas verticales alineadas con las columnas de `.cols`.
+ * Se dibujan a medida que se hace scroll (ver src/scripts/motion.ts) mediante --lane-draw.
+ */
+---
+
+<div class="track stage">
+	<div class="lanes" aria-hidden="true">
+		<span class="lane" style="left: var(--lane-1)"></span>
+		<span class="lane" style="left: var(--lane-2)"></span>
+		<span class="lane" style="left: var(--lane-3)"></span>
+	</div>
+	<slot />
+</div>
+
+<style>
+	.track {
+		position: relative;
+	}
+	.lanes {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		/* Sin JS la altura dibujada es total; con JS la controla motion.ts. */
+		clip-path: inset(0 0 max(0px, calc(100% - var(--lane-draw, 100000px))) 0);
+	}
+	.lane {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 3px;
+		transform: translateX(-50%);
+		background: rgba(200, 255, 47, 0.45);
+		box-shadow: 0 0 0 3.5px rgba(200, 255, 47, 0.08);
+		border-radius: 2px;
+	}
+	/* Las secciones quedan por encima de los carriles */
+	.track > :global(section) {
+		position: relative;
+	}
+	@media (max-width: 1099px) {
+		.lanes {
+			display: none;
+		}
+	}
+</style>

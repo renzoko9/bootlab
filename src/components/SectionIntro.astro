@@ -1,0 +1,94 @@
+---
+interface Props {
+	number: string;
+	id: string;
+	title: string;
+	lead: string;
+}
+const { number, id, title, lead } = Astro.props;
+---
+
+<header class="intro" data-reveal>
+	<span class="marker" aria-hidden="true"><i class="ring"></i><i class="stub"></i></span>
+	<div class="title">
+		<span class="pill mono">{number}</span>
+		<h2 id={id}>{title}</h2>
+	</div>
+	<p class="lead">{lead}</p>
+</header>
+
+<style>
+	.intro {
+		position: relative;
+		display: grid;
+		grid-template-columns: 20.139% 27.778% 5.972% 25.694% 1fr;
+	}
+	.title {
+		grid-column: 2;
+	}
+	.lead {
+		grid-column: 4;
+		align-self: start;
+		margin-top: 42px;
+		font-size: clamp(15px, 1.25cqw, 18px);
+		line-height: 1.5;
+	}
+	.pill {
+		display: inline-block;
+		border: 1px solid var(--line-strong);
+		border-radius: 999px;
+		padding: 3px 10px;
+		font-size: 12px;
+		line-height: 1.2;
+		font-weight: 500;
+		color: var(--muted);
+	}
+	h2 {
+		margin-top: 14px;
+		font-size: clamp(30px, 2.917cqw, 42px);
+		line-height: 1.08;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		color: var(--text);
+		scroll-margin-top: 120px;
+	}
+	/* Nodo sobre el carril izquierdo que conecta la seccion con su circuito */
+	.marker {
+		position: absolute;
+		left: var(--lane-1);
+		top: 13px;
+		display: flex;
+		align-items: center;
+		transform: translate(-7px, -50%);
+	}
+	.ring {
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+		border: 3px solid var(--lime);
+		background: var(--bg);
+	}
+	.stub {
+		width: 30px;
+		height: 2px;
+		background: rgba(200, 255, 47, 0.6);
+	}
+
+	@media (max-width: 1099px) {
+		.intro {
+			display: block;
+			padding-inline: 20px;
+		}
+		.marker {
+			display: none;
+		}
+		.lead {
+			margin-top: 14px;
+			font-size: 17px;
+			max-width: 36rem;
+		}
+		h2 {
+			font-size: 32px;
+		}
+	}
+</style>
