@@ -1,5 +1,5 @@
 ---
-import { contact } from '../data/content';
+import { contact, site } from '../data/content';
 import { CONVERGE, LANE_X, convergePaths } from '../lib/circuits';
 
 const paths = convergePaths();
@@ -25,7 +25,9 @@ const nodes = [LANE_X.center - CONVERGE.spread, LANE_X.center, LANE_X.center + C
 		<p>{contact.lead}</p>
 	</div>
 
-	<form class="form" data-reveal>
+	<form class="form" data-reveal data-email={site.email}>
+		<label for="operacion">{contact.messageLabel}</label>
+		<textarea id="operacion" name="operacion" rows="4" placeholder={contact.messagePlaceholder} required></textarea>
 		<label for="correo">{contact.emailLabel}</label>
 		<div class="field">
 			<input id="correo" name="email" type="email" autocomplete="email" placeholder={contact.emailPlaceholder} required />
@@ -34,6 +36,25 @@ const nodes = [LANE_X.center - CONVERGE.spread, LANE_X.center, LANE_X.center + C
 		<p class="note">{contact.note}</p>
 	</form>
 </section>
+
+<script>
+	/**
+	 * Sin backend: el formulario abre el correo del usuario con el mensaje ya redactado.
+	 * Cuando exista un servicio de envio, reemplazar este manejador por una peticion.
+	 */
+	const form = document.querySelector<HTMLFormElement>('form[data-email]');
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const data = new FormData(form);
+		const message = String(data.get('operacion') ?? '').trim();
+		const email = String(data.get('email') ?? '').trim();
+		const subject = 'Contacto desde la web de BOOTLAB';
+		const body = `${message}
+
+Correo de contacto: ${email}`;
+		window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+	});
+</script>
 
 <style>
 	.contact {
@@ -78,6 +99,31 @@ const nodes = [LANE_X.center - CONVERGE.spread, LANE_X.center, LANE_X.center + C
 		font-size: 14px;
 		font-weight: 500;
 		color: var(--text);
+	}
+	textarea {
+		width: 100%;
+		min-height: 112px;
+		padding: 16px 22px;
+		resize: vertical;
+		border: 0;
+		outline: none;
+		border-radius: 20px;
+		background: #131313;
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+		color: var(--text);
+		font: inherit;
+		font-size: 16px;
+		line-height: 1.5;
+	}
+	textarea:focus {
+		box-shadow: inset 0 0 0 1px var(--lime);
+	}
+	textarea::placeholder {
+		color: var(--muted);
+	}
+	label + .field,
+	textarea + label {
+		margin-top: 8px;
 	}
 	.field {
 		display: flex;

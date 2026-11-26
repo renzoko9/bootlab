@@ -187,9 +187,10 @@ export const steps: Step[] = [
 export const contact = {
 	title: 'Llevemos tu operación al laboratorio',
 	lead: 'Cuéntanos qué te quita tiempo. Empezamos con un diagnóstico y te decimos, con cifras, dónde está la oportunidad.',
+	messageLabel: '¿Qué operación quieres optimizar, digitalizar o automatizar?',
+	messagePlaceholder: 'Ej.: llevamos inventario y facturas en Excel y perdemos horas cada semana.',
 	emailLabel: 'Tu correo',
 	emailPlaceholder: 'tu@empresa.com',
 	submit: 'Hablemos',
-	// Pendiente de definir por el negocio.
-	note: 'Respondemos a [PLAZO DE RESPUESTA].',
+	note: 'Respondemos en un plazo de 1 día.',
 } as const;
