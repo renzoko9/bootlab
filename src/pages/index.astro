@@ -1,15 +1,14 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>BOOTLAB</title>
-	</head>
-	<body>
-		<h1>BOOTLAB</h1>
-	</body>
-</html>
+<Layout
+	title="BOOTLAB | Laboratorio de software"
+	description="Convertimos tu operación en software: productos para industrias concretas y soluciones a medida, todos impulsados con IA."
+>
+	<Header />
+	<main id="inicio"></main>
+	<Footer />
+</Layout>

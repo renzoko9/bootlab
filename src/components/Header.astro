@@ -1,0 +1,83 @@
+---
+const nav = [
+	{ href: '#ramas', label: 'Ramas' },
+	{ href: '#porque', label: 'Por qué BOOTLAB' },
+	{ href: '#metodo', label: 'Cómo trabajamos' },
+];
+---
+
+<header class="header">
+	<div class="stage header-inner">
+		<a href="#inicio" class="brand" aria-label="BOOTLAB, inicio">
+			<img src="/favicon.svg" alt="" width="33" height="40" />
+			<span>BOOTLAB</span>
+		</a>
+		<nav aria-label="Principal">
+			{nav.map((n) => <a href={n.href}>{n.label}</a>)}
+		</nav>
+		<a href="#contacto" class="btn btn-lime cta">Hablemos</a>
+	</div>
+</header>
+
+<style>
+	.header {
+		border-bottom: 1px solid #1e1e1c;
+		background: rgba(10, 10, 10, 0.86);
+		backdrop-filter: blur(10px);
+		position: sticky;
+		top: 0;
+		z-index: 20;
+	}
+	.header-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		height: 88px;
+		padding-inline: 4.1667%;
+	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		text-decoration: none;
+	}
+	.brand img {
+		height: 40px;
+		width: auto;
+		display: block;
+	}
+	.brand span {
+		font-family: var(--font-display);
+		font-size: 30px;
+		line-height: 1;
+		letter-spacing: 0.01em;
+		color: var(--text);
+	}
+	nav {
+		display: flex;
+		gap: 28px;
+		font-size: 15px;
+	}
+	nav a {
+		text-decoration: none;
+		color: var(--body);
+		transition: color 0.2s;
+	}
+	nav a:hover {
+		color: var(--text);
+	}
+	.cta {
+		height: 44px;
+		padding: 0 24px;
+	}
+	@media (max-width: 1099px) {
+		nav {
+			display: none;
+		}
+		.header-inner {
+			height: 72px;
+			padding-inline: 20px;
+		}
+	}
+</style>

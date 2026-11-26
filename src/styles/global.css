@@ -1,0 +1,115 @@
+:root {
+	--lime: #c8ff2f;
+	--bg: #0a0a0a;
+	--text: #f3f4ee;
+	--body: #b5b5ad;
+	--muted: #8c8c90;
+	--card: #111110;
+	--line: #2a2a27;
+	--line-strong: #3e3e3e;
+	--font-display: 'Anton', sans-serif;
+	--font-sans: 'Space Grotesk', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+	/* Geometria de los tres carriles, en % del ancho del escenario (diseno base 1440px) */
+	--lane-1: 17.361%;
+	--lane-2: 50%;
+	--lane-3: 82.639%;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	background: var(--bg);
+}
+
+body {
+	margin: 0;
+	background-color: var(--bg);
+	background-image: radial-gradient(rgba(200, 255, 47, 0.04) 1px, transparent 1.5px);
+	background-size: 24px 24px;
+	color: var(--body);
+	font-family: var(--font-sans);
+	font-size: 16px;
+	line-height: 1.6;
+	overflow-x: hidden;
+}
+
+a {
+	color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+	margin: 0;
+}
+
+:focus-visible {
+	outline: 2px solid var(--lime);
+	outline-offset: 3px;
+}
+
+/* Escenario centrado de 1440px max; todo lo que debe alinearse con los carriles vive dentro */
+.stage {
+	position: relative;
+	width: 100%;
+	max-width: 1440px;
+	margin: 0 auto;
+	container-type: inline-size;
+}
+
+/* Rejilla de 3 columnas cuyos centros coinciden con los carriles */
+.cols {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	column-gap: 6.818%;
+	padding-inline: 4.1667%;
+}
+
+.mono {
+	font-family: var(--font-mono);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	height: 50px;
+	padding: 0 22px;
+	border-radius: 999px;
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.btn-lime {
+	background: var(--lime);
+	color: var(--bg);
+}
+.btn-ghost {
+	box-shadow: inset 0 0 0 1px var(--line-strong);
+	color: var(--text);
+	font-weight: 500;
+}
+
+/* Entrada por scroll: solo si JS esta activo y el usuario no pidio menos movimiento */
+@media (prefers-reduced-motion: no-preference) {
+	.js [data-reveal] {
+		opacity: 0;
+		transform: translateY(34px);
+		transition:
+			opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+			transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+		transition-delay: var(--d, 0s);
+	}
+	.js [data-reveal].in {
+		opacity: 1;
+		transform: none;
+	}
+}

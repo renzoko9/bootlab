@@ -1,0 +1,63 @@
+<footer class="footer">
+	<div class="stage inner">
+		<span class="brand">
+			<img src="/favicon.svg" alt="" width="21" height="26" />
+			<span class="name">BOOTLAB</span>
+			<span class="mono year">© 2026</span>
+		</span>
+		<span class="links">
+			<span>[CORREO DE CONTACTO]</span>
+			<span>[CIUDAD, PAÍS]</span>
+			<a href="#inicio">Términos</a>
+			<a href="#inicio">Privacidad</a>
+		</span>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		border-top: 1px solid #1e1e1c;
+		color: var(--muted);
+		font-size: 14px;
+	}
+	.inner {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 16px;
+		min-height: 160px;
+		padding-inline: 4.1667%;
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+	}
+	.brand img {
+		height: 26px;
+		width: auto;
+	}
+	.name {
+		font-family: var(--font-display);
+		font-size: 20px;
+		line-height: 1;
+		color: var(--text);
+	}
+	.year {
+		font-size: 12px;
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 24px;
+	}
+	.links a {
+		color: var(--body);
+	}
+	@media (max-width: 1099px) {
+		.inner {
+			padding-inline: 20px;
+		}
+	}
+</style>
