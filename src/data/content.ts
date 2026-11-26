@@ -14,13 +14,15 @@ export const site = {
 } as const;
 
 export const card = {
-	eyebrow: 'Tarjeta digital',
-	title: 'Llévanos contigo',
-	lead: 'Escanea el código o guarda nuestro contacto para tenernos a mano cuando surja la próxima operación por mejorar.',
+	title: 'Contacto y redes',
 	tagline: 'Laboratorio de software',
 	save: 'Guardar contacto',
 	share: 'Compartir',
-	mail: 'Escribirnos',
+	qrHint: 'Escanea para abrir esta tarjeta',
+	web: { label: 'Conocer BOOTLAB', hint: 'bootlab.net' },
+	mail: { label: 'Escribirnos', hint: 'Gmail, Outlook u otra app' },
+	projects: 'Proyectos de BOOTLAB',
+	open: 'Abrir',
 	shareText: 'BOOTLAB, laboratorio de software.',
 	copied: 'Enlace copiado',
 } as const;
@@ -132,6 +134,8 @@ export const whyCards: WhyCard[] = [
 
 export interface Product {
 	name: string;
+	/** Una linea, para la tarjeta de contacto. */
+	short: string;
 	description: string;
 	domain: string;
 	url: string;
@@ -148,6 +152,7 @@ export const productsIntro = {
 export const products: Product[] = [
 	{
 		name: 'Navora',
+		short: 'Calcula costos y trámites para importar o exportar.',
 		description: 'Herramienta por suscripción pensada para importadores.',
 		domain: 'app.navorape.com',
 		url: 'https://app.navorape.com/',
@@ -156,6 +161,7 @@ export const products: Product[] = [
 	},
 	{
 		name: 'CuentaPe',
+		short: 'Anota las ventas por Yape y en efectivo.',
 		description:
 			'App móvil que registra las ventas por Yape y en efectivo de comerciantes y emprendedores, para saber cuánto ganaron al cerrar el día.',
 		domain: 'cuentape-landing.vercel.app',
@@ -164,6 +170,7 @@ export const products: Product[] = [
 	},
 	{
 		name: 'Lageria',
+		short: 'Controla el inventario desde el celular.',
 		description:
 			'Control de inventario desde el teléfono o la computadora: registra, etiqueta y cuenta lo que hay en cada ubicación.',
 		domain: 'lageria.app',
@@ -172,6 +179,7 @@ export const products: Product[] = [
 	},
 	{
 		name: 'Banned Nuts',
+		short: 'Frutos secos tostados con tienda en línea.',
 		description: 'Marca de frutos secos tostados con tienda en línea: bolsas, packs de regalo y cajas.',
 		domain: 'bannednuts.com',
 		url: 'https://bannednuts.com/',

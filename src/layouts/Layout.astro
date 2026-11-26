@@ -7,6 +7,7 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const site = 'https://bootlab.net';
+const pageUrl = new URL(Astro.url.pathname, site).href;
 const cover = new URL('/og.png', site).href;
 ---
 
@@ -19,11 +20,11 @@ const cover = new URL('/og.png', site).href;
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="theme-color" content="#0A0A0A" />
-		<link rel="canonical" href={site + '/'} />
+		<link rel="canonical" href={pageUrl} />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="BOOTLAB" />
 		<meta property="og:locale" content="es_ES" />
-		<meta property="og:url" content={site + '/'} />
+		<meta property="og:url" content={pageUrl} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={cover} />

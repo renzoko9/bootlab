@@ -13,9 +13,9 @@ Early-stage project. The landing page (Spanish, "Option D" from the design explo
 
 ## Landing architecture (`src/`)
 
-- `pages/index.astro` composes the page: `Header`, `Hero`, then `Track` (wraps `Branches`, `Why`, `Products`, `Method`), `Contact`, `Card`, `Footer`.
+- `pages/index.astro` composes the page: `Header`, `Hero`, then `Track` (wraps `Branches`, `Why`, `Products`, `Method`), `Contact`, `Footer`.
 - All copy lives in `data/content.ts` (typed); edit text there, not in components. The contact email lives in `site.email`; the contact form has no backend and opens the user's mail client via `mailto:` (see the script in `Contact.astro`). Footer links Términos and Privacidad are placeholders.
-- `Card.astro` is the digital business card: QR generated at build time with `qrcode` (encodes `site.url`), vCard download built from `site`/`card` data, share via Web Share API with clipboard fallback. Social links live in `site.socials` and render in the footer.
+- `pages/contacto.astro` is the link-in-bio style digital card (`/contacto`, linked from the footer as "Tarjeta"): QR generated at build time with `qrcode` (encodes `/contacto`), vCard download built from `site`/`card` data, share via Web Share API with clipboard fallback, links to web/socials/email and the products. Social links live in `site.socials` and also render in the footer.
 - `lib/circuits.ts` holds the clover and circuit geometry in 1440px design units. The three lanes sit at x = 250 / 720 / 1190, expressed in CSS as `--lane-1..3` (% of the stage width) and matched by the `.cols` grid (3 columns, centers on the lanes). Changing column widths or paddings in `global.css` breaks the lane alignment.
 - Clover pixels are read from `docs/logo-dark.svg` at build time (`?raw` import), so editing the logo geometry there updates the hero.
 - `scripts/motion.ts` drives scroll reveal (`[data-reveal]`) and progressive lane drawing (`--lane-draw` on `.track`). Everything degrades to visible without JS or with `prefers-reduced-motion`.
