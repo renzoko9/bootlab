@@ -2,7 +2,6 @@
 import type { IconName } from '../data/catalog';
 import { useI18n } from '../i18n';
 import Icon from './Icon.astro';
-import RailBand from './RailBand.astro';
 
 interface Props {
 	title: string;
@@ -52,7 +51,6 @@ const { t, path } = useI18n(Astro.currentLocale);
 		}
 		<slot />
 	</div>
-	<RailBand height={140} />
 </section>
 
 <style>
@@ -69,10 +67,8 @@ const { t, path } = useI18n(Astro.currentLocale);
 	.crumbs {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px;
-		font-size: 12px;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		gap: 6px 10px;
+		font-size: 13.5px;
 		color: var(--muted);
 	}
 	.crumbs a {
