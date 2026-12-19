@@ -205,6 +205,41 @@ export const es = {
 			loop: ['Asesoría', 'Operación', 'Construcción'],
 		},
 	},
+	/** Términos y privacidad: textos simples, por revisar con el usuario. {email} se reemplaza por el correo de contacto. */
+	legal: {
+		updated: 'Última actualización: 19 de diciembre de 2026',
+		toc: 'En esta página',
+		terms: {
+			metaTitle: 'Términos y condiciones | BootLab',
+			title: 'Términos y condiciones',
+			lead: 'Cómo puedes usar este sitio y cómo trabajamos cuando contratas un servicio con nosotros.',
+			sections: [
+				{ title: 'Sobre este sitio', body: 'bootlab.net es el sitio de BootLab, consultora de software e IA en Perú. Al usarlo, aceptas estas condiciones.' },
+				{ title: 'Precios', body: 'Los precios publicados son referenciales y están en soles. Cada proyecto se confirma con una cotización después de la asesoría, y vale lo que diga esa cotización.' },
+				{ title: 'Pagos', body: 'Salvo que la cotización diga otra cosa, se paga 50% al iniciar y 50% al entregar. Cada cotización es válida por 15 días.' },
+				{ title: 'Plazos de entrega', body: 'Los plazos se cuentan desde que recibimos el primer pago y el contenido que necesitamos de ti, como textos, fotos y accesos.' },
+				{ title: 'Garantía', body: 'Damos 30 días de garantía sobre lo entregado: corregimos sin costo los errores en lo que acordamos. Los cambios o funciones nuevas se cotizan aparte.' },
+				{ title: 'Uso del sitio', body: 'No está permitido usar este sitio para fines ilegales, intentar dañarlo ni copiar sus textos, diseños o marcas sin permiso.' },
+				{ title: 'Enlaces a otros sitios', body: 'Enlazamos a WhatsApp, a nuestras redes y a nuestros productos. Esos sitios tienen sus propias condiciones.' },
+				{ title: 'Cambios', body: 'Podemos actualizar estas condiciones. La fecha de la última versión está al inicio de esta página.' },
+				{ title: 'Ley aplicable y contacto', body: 'Estas condiciones se rigen por las leyes del Perú. Si tienes dudas, escríbenos a {email}.' },
+			],
+		},
+		privacy: {
+			metaTitle: 'Política de privacidad | BootLab',
+			title: 'Política de privacidad',
+			lead: 'Qué datos recibimos, para qué los usamos y cómo puedes pedir que los corrijamos o borremos.',
+			sections: [
+				{ title: 'Qué datos recibimos', body: 'Solo los que tú nos envías cuando nos escribes por WhatsApp o por correo: tu nombre, tu número o correo y lo que nos cuentes. El formulario de contacto de este sitio no guarda datos: abre tu propia app de correo.' },
+				{ title: 'Para qué los usamos', body: 'Para responder tu consulta, preparar tu cotización y darte el servicio que contrates. No vendemos ni alquilamos tus datos.' },
+				{ title: 'Cookies y medición', body: 'Este sitio no usa cookies propias ni herramientas de seguimiento o publicidad. Las tipografías se cargan desde Google Fonts, que puede recibir datos técnicos como tu dirección IP.' },
+				{ title: 'Con quién se comparten', body: 'Para comunicarnos contigo usamos servicios como WhatsApp y el correo electrónico, que tienen sus propias políticas. Solo compartimos tus datos con otros si la ley lo exige.' },
+				{ title: 'Cuánto tiempo los guardamos', body: 'Mientras dure la conversación o el servicio, y después solo el tiempo que pidan las obligaciones legales y contables.' },
+				{ title: 'Tus derechos', body: 'Según la Ley N.° 29733, Ley de Protección de Datos Personales del Perú, puedes pedir ver, corregir o borrar tus datos, u oponerte a su uso. Escríbenos a {email} y te respondemos.' },
+				{ title: 'Cambios', body: 'Podemos actualizar esta política. La fecha de la última versión está al inicio de esta página.' },
+			],
+		},
+	},
 	pages: {
 		about: {
 			metaTitle: 'Nosotros | BootLab',

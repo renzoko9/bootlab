@@ -201,6 +201,40 @@ export const en: Dictionary = {
 			loop: ['Consultation', 'Operation', 'Build'],
 		},
 	},
+	legal: {
+		updated: 'Last updated: December 19, 2026',
+		toc: 'On this page',
+		terms: {
+			metaTitle: 'Terms and conditions | BootLab',
+			title: 'Terms and conditions',
+			lead: 'How you can use this site and how we work when you hire us.',
+			sections: [
+				{ title: 'About this site', body: 'bootlab.net is the website of BootLab, a software and AI consultancy in Peru. By using it, you accept these terms.' },
+				{ title: 'Prices', body: 'The prices on this site are a reference and are in soles. Every project is confirmed with a quote after the consultation, and the quote is what counts.' },
+				{ title: 'Payments', body: 'Unless the quote says otherwise, you pay 50% at the start and 50% on delivery. Each quote is valid for 15 days.' },
+				{ title: 'Delivery times', body: 'Delivery times start when we receive the first payment and the content we need from you, such as texts, photos and access.' },
+				{ title: 'Warranty', body: 'We give a 30-day warranty on what we deliver: we fix errors in what we agreed at no cost. Changes or new features are quoted separately.' },
+				{ title: 'Use of the site', body: 'You may not use this site for illegal purposes, try to damage it, or copy its texts, designs or brands without permission.' },
+				{ title: 'Links to other sites', body: 'We link to WhatsApp, our social media and our products. Those sites have their own terms.' },
+				{ title: 'Changes', body: 'We may update these terms. The date of the latest version is at the top of this page.' },
+				{ title: 'Governing law and contact', body: 'These terms follow the laws of Peru. If you have questions, email us at {email}.' },
+			],
+		},
+		privacy: {
+			metaTitle: 'Privacy policy | BootLab',
+			title: 'Privacy policy',
+			lead: 'What data we receive, what we use it for and how you can ask us to correct or delete it.',
+			sections: [
+				{ title: 'What data we receive', body: 'Only what you send us when you write to us by WhatsApp or email: your name, your number or email and what you tell us. The contact form on this site does not store data: it opens your own email app.' },
+				{ title: 'What we use it for', body: 'To answer your question, prepare your quote and provide the service you hire. We do not sell or rent your data.' },
+				{ title: 'Cookies and tracking', body: 'This site does not use its own cookies or any tracking or advertising tools. Fonts load from Google Fonts, which may receive technical data such as your IP address.' },
+				{ title: 'Who we share it with', body: 'To talk with you we use services like WhatsApp and email, which have their own policies. We only share your data with others if the law requires it.' },
+				{ title: 'How long we keep it', body: 'While the conversation or the service lasts, and after that only as long as legal and accounting rules require.' },
+				{ title: 'Your rights', body: 'Under Law No. 29733, the Personal Data Protection Law of Peru, you can ask to see, correct or delete your data, or object to its use. Email us at {email} and we will reply.' },
+				{ title: 'Changes', body: 'We may update this policy. The date of the latest version is at the top of this page.' },
+			],
+		},
+	},
 	pages: {
 		about: {
 			metaTitle: 'About us | BootLab',

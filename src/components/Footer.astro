@@ -36,8 +36,8 @@ const { t, path, catalog, aboutLinks } = useI18n(Astro.currentLocale);
 	<div class="wrap legal">
 		<span class="mono">{t.footer.rights}</span>
 		<span class="links">
-			<a href={path('/')}>{t.footer.terms}</a>
-			<a href={path('/')}>{t.footer.privacy}</a>
+			<a href={path('/terminos')}>{t.footer.terms}</a>
+			<a href={path('/privacidad')}>{t.footer.privacy}</a>
 		</span>
 	</div>
 </footer>
