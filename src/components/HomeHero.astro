@@ -1,10 +1,11 @@
 ---
 /** Hero de la portada: manto de partículas a pantalla casi completa con el trébol que rompe la cima. */
-import { home, diagnosisHref } from '../data/content';
+import { useI18n } from '../i18n';
 import { PETAL_POINTS, cloverPixels } from '../lib/circuits';
 
 const clover = JSON.stringify({ petal: PETAL_POINTS, pixels: cloverPixels() });
-const { hero } = home;
+const { t, consultationHref } = useI18n(Astro.currentLocale);
+const hero = t.home.hero;
 ---
 
 <section id="inicio" class="hero" aria-labelledby="hero-title" data-mantle data-clover={clover}>
@@ -23,14 +24,14 @@ const { hero } = home;
 		</h1>
 		<p class="lead">{hero.lead}</p>
 		<div class="actions">
-			<a class="btn btn-lime" href={diagnosisHref} target="_blank" rel="noopener noreferrer">
+			<a class="btn btn-lime" href={consultationHref} target="_blank" rel="noopener noreferrer">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 					<path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
 				</svg>
 				{hero.primary}
-				<span class="sr-only">(abre WhatsApp)</span>
+				<span class="sr-only">{t.ui.opensWhatsapp}</span>
 			</a>
-			<a class="btn btn-ghost" href={hero.secondary.href}>{hero.secondary.label}</a>
+			<a class="btn btn-ghost" href="#servicios">{hero.secondary}</a>
 		</div>
 	</div>
 </section>
@@ -96,7 +97,7 @@ const { hero } = home;
 		display: grid;
 		justify-items: start;
 		gap: 22px;
-		padding-block: 0 clamp(40px, 7vh, 72px);
+		padding-block: 0 clamp(64px, 11vh, 112px);
 		padding-inline: clamp(0px, 2vw, 32px);
 	}
 	.badge {

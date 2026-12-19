@@ -4,10 +4,11 @@
  * el mismo lenguaje del manto del hero. Sin precios (el usuario los quiere en /precios, no aquí).
  * Las animaciones son CSS y se detienen con prefers-reduced-motion.
  */
-import { serviceBySlug } from '../data/catalog';
-import { home } from '../data/content';
+import { useI18n } from '../i18n';
 
-const { title, lead } = home.services;
+const { t, path, catalog } = useI18n(Astro.currentLocale);
+const { title, lead } = t.home.services;
+const scene = t.home.scenes;
 
 type Art = 'web' | 'flow' | 'system' | 'app' | 'brand' | 'growth';
 const cards: { slug: string; art: Art; span: string }[] = [
@@ -19,7 +20,7 @@ const cards: { slug: string; art: Art; span: string }[] = [
 	{ slug: 'soporte-y-crecimiento', art: 'growth', span: 'wide' },
 ];
 const items = cards.flatMap((c) => {
-	const s = serviceBySlug(c.slug);
+	const s = catalog.serviceBySlug(c.slug);
 	return s ? [{ ...c, title: s.title, short: s.short }] : [];
 });
 
@@ -50,7 +51,7 @@ const growthPath = `M${growth.map((p) => `${p.x} ${p.y}`).join(' L')}`;
 			{
 				items.map((c, i) => (
 					<li class:list={['card', c.span]} data-reveal style={`--d: ${i * 0.06}s`}>
-						<a href={`/servicios/${c.slug}`}>
+						<a href={path(`/servicios/${c.slug}`)}>
 							<div class:list={['art', `art-${c.art}`]} aria-hidden="true">
 								{c.art === 'web' && (
 									<svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid meet">
@@ -76,7 +77,7 @@ const growthPath = `M${growth.map((p) => `${p.x} ${p.y}`).join(' L')}`;
 										<g class="toast">
 											<rect x="452" y="-6" width="140" height="30" rx="8" />
 											<circle cx="470" cy="9" r="4" class="ok" />
-											<text x="482" y="13">Nuevo pedido</text>
+											<text x="482" y="13">{scene.newOrder}</text>
 										</g>
 									</svg>
 								)}
@@ -85,7 +86,7 @@ const growthPath = `M${growth.map((p) => `${p.x} ${p.y}`).join(' L')}`;
 										<g class="node">
 											<rect x="60" y="24" width="200" height="40" rx="20" />
 											<circle cx="84" cy="44" r="7" class="ok" />
-											<text x="100" y="49">Mensaje de WhatsApp</text>
+											<text x="100" y="49">{scene.whatsappMessage}</text>
 										</g>
 										<path d="M160 64 V 166" class="wire" />
 										<g class="chip">
@@ -96,9 +97,9 @@ const growthPath = `M${growth.map((p) => `${p.x} ${p.y}`).join(' L')}`;
 										<path d="M160 254 V 322" class="wire" />
 										<path d="M160 254 C 160 290, 240 290, 240 322" class="wire" />
 										{[
-											[20, 'Pedido'],
-											[115, 'Stock'],
-											[210, 'Factura'],
+											[20, scene.order],
+											[115, scene.stock],
+											[210, scene.invoice],
 										].map(([x, label], k) => (
 											<g class="out" style={`--k:${k}`}>
 												<rect x={Number(x)} y="322" width="90" height="44" rx="12" />
@@ -106,15 +107,15 @@ const growthPath = `M${growth.map((p) => `${p.x} ${p.y}`).join(' L')}`;
 												<text x={Number(x) + 34} y="349">{label}</text>
 											</g>
 										))}
-										<text x="160" y="404" class="caption">Registrado, actualizado y enviado solo</text>
+										<text x="160" y="404" class="caption">{scene.flowCaption}</text>
 									</svg>
 								)}
 								{c.art === 'system' && (
 									<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
 										<rect x="20" y="10" width="280" height="180" rx="12" class="frame" />
-										<text x="40" y="40" class="tab on">Ventas</text>
-										<text x="104" y="40" class="tab">Inventario</text>
-										<text x="186" y="40" class="tab">Caja</text>
+										<text x="40" y="40" class="tab on">{scene.sales}</text>
+										<text x="104" y="40" class="tab">{scene.inventory}</text>
+										<text x="186" y="40" class="tab">{scene.cash}</text>
 										<line x1="40" y1="52" x2="88" y2="52" class="underline" />
 										{barHeights.map((h, k) =>
 											Array.from({ length: h }, (_, j) => (
@@ -137,7 +138,7 @@ const growthPath = `M${growth.map((p) => `${p.x} ${p.y}`).join(' L')}`;
 										<g class="notif">
 											<rect x="94" y="30" width="132" height="34" rx="10" />
 											<circle cx="110" cy="47" r="5" class="ok" />
-											<text x="122" y="51">Pedido en camino</text>
+											<text x="122" y="51">{scene.orderOnTheWay}</text>
 										</g>
 									</svg>
 								)}
@@ -165,7 +166,7 @@ const growthPath = `M${growth.map((p) => `${p.x} ${p.y}`).join(' L')}`;
 										<g class="status">
 											<rect x="30" y="8" width="104" height="28" rx="14" />
 											<circle cx="48" cy="22" r="4" class="ok pulse" />
-											<text x="60" y="26">Operando</text>
+											<text x="60" y="26">{scene.operating}</text>
 										</g>
 									</svg>
 								)}
@@ -174,7 +175,7 @@ const growthPath = `M${growth.map((p) => `${p.x} ${p.y}`).join(' L')}`;
 								<h3>{c.title}</h3>
 								<p>{c.short}</p>
 								<span class="go">
-									Ver servicio
+									{t.ui.viewService}
 									<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
 								</span>
 							</div>
