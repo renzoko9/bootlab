@@ -1,5 +1,6 @@
 ---
-import { groups, services as allServices, type Service } from '../data/catalog';
+import { groupKeys, type Service } from '../data/catalog';
+import { useI18n } from '../i18n';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -10,17 +11,12 @@ interface Props {
 	compact?: boolean;
 	id?: string;
 }
-const {
-	title = 'Servicios',
-	lead,
-	items = allServices,
-	compact = false,
-	id = 'servicios',
-} = Astro.props;
+const { t, path, catalog } = useI18n(Astro.currentLocale);
+const { title = t.ui.services, lead, items = catalog.services, compact = false, id = 'servicios' } = Astro.props;
 const sections = compact
 	? [{ label: '', items }]
-	: (Object.keys(groups) as (keyof typeof groups)[]).map((key) => ({
-			label: groups[key],
+	: groupKeys.map((key) => ({
+			label: catalog.groups[key],
 			items: items.filter((s) => s.group === key),
 		}));
 ---
@@ -38,7 +34,7 @@ const sections = compact
 					<ul class="grid">
 						{sec.items.map((s, i) => (
 							<li data-reveal style={`--d: ${i * 0.05}s`}>
-								<a class="card" href={`/servicios/${s.slug}`}>
+								<a class="card" href={path(`/servicios/${s.slug}`)}>
 									<span class="icon-box">
 										<Icon name={s.icon} size={22} />
 									</span>

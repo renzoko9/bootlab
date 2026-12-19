@@ -1,18 +1,27 @@
 ---
-import { contact, site } from '../data/content';
-import RailBand from './RailBand.astro';
+import { site } from '../data/content';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n(Astro.currentLocale);
+const contact = t.contact;
 ---
 
-<section class="contact" aria-labelledby={contact.id}>
-	<RailBand height={160} flip />
+<section class="contact" aria-labelledby="contacto">
 	<div class="wrap inner">
 		<div class="copy" data-reveal>
-			<h2 id={contact.id} class="h2">{contact.title}</h2>
+			<h2 id="contacto" class="h2">{contact.title}</h2>
 			<p class="lead">{contact.lead}</p>
 			<a class="btn btn-ghost wa" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">{contact.whatsapp}</a>
 		</div>
 
-		<form class="form" data-reveal style="--d: 0.08s" data-email={site.email}>
+		<form
+			class="form"
+			data-reveal
+			style="--d: 0.08s"
+			data-email={site.email}
+			data-subject={contact.mailSubject}
+			data-email-line={contact.mailEmailLine}
+		>
 			<div class="group">
 				<label for="operacion">{contact.messageLabel}</label>
 				<textarea id="operacion" name="operacion" rows="5" placeholder={contact.messagePlaceholder} required></textarea>
@@ -40,10 +49,10 @@ import RailBand from './RailBand.astro';
 		const data = new FormData(form);
 		const message = String(data.get('operacion') ?? '').trim();
 		const email = String(data.get('email') ?? '').trim();
-		const subject = 'Contacto desde la web de BootLab';
+		const subject = form.dataset.subject ?? '';
 		const body = `${message}
 
-Correo de contacto: ${email}`;
+${form.dataset.emailLine ?? ''} ${email}`;
 		window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 	});
 </script>

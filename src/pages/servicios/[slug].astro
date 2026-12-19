@@ -1,63 +1,10 @@
 ---
-import Site from '../../layouts/Site.astro';
-import PageHero from '../../components/PageHero.astro';
-import PlanGrid from '../../components/PlanGrid.astro';
-import Conditions from '../../components/Conditions.astro';
-import ServicesGrid from '../../components/ServicesGrid.astro';
-import Method from '../../components/Method.astro';
-import Contact from '../../components/Contact.astro';
-import { services, type Service } from '../../data/catalog';
+import ServicePage from '../../views/ServicePage.astro';
+import { publishedSlugs, serviceSlugs } from '../../data/catalog';
 
 export function getStaticPaths() {
-	return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+	return publishedSlugs.map((slug) => ({ params: { slug } }));
 }
-
-interface Props {
-	service: Service;
-}
-const { service } = Astro.props;
-const others = services.filter((s) => s.slug !== service.slug);
 ---
 
-<Site title={`${service.title} | BootLab`} description={`${service.lead} ${service.from}.`}>
-	<PageHero
-		title={service.headline}
-		lead={service.lead}
-		icon={service.icon}
-		crumbs={[{ label: 'Servicios' }, { label: service.title }]}
-		primary={{ label: 'Pedir cotización', href: '#contacto' }}
-		secondary={{ label: 'Ver todos los precios', href: '/precios' }}
-	/>
-
-	<section class="plans-section" aria-labelledby="planes">
-		<div class="wrap">
-			<div class="head" data-reveal>
-				<h2 id="planes" class="h2">Planes y precios</h2>
-				<p class="lead">{service.billing} Cada proyecto se confirma con una cotización después del diagnóstico.</p>
-			</div>
-			<PlanGrid plans={service.plans} />
-			<div class="cond">
-				<Conditions />
-			</div>
-		</div>
-	</section>
-
-	<ServicesGrid title="Otros servicios" items={others} compact />
-	<Method />
-	<Contact />
-</Site>
-
-<style>
-	.plans-section {
-		padding-block: clamp(72px, 9vw, 120px);
-	}
-	.head {
-		display: grid;
-		gap: 16px;
-		max-width: 46rem;
-		margin-bottom: 48px;
-	}
-	.cond {
-		margin-top: 40px;
-	}
-</style>
+<ServicePage slug={Astro.params.slug as (typeof serviceSlugs)[number]} />

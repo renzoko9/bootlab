@@ -4,12 +4,14 @@ import Layout from './Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/content';
+import { useI18n } from '../i18n';
 
 interface Props {
 	title: string;
 	description: string;
 }
 const { title, description } = Astro.props;
+const { t } = useI18n(Astro.currentLocale);
 ---
 
 <Layout title={title} description={description}>
@@ -18,7 +20,7 @@ const { title, description } = Astro.props;
 		<slot />
 	</main>
 	<Footer />
-	<a class="wa-fab" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
+	<a class="wa-fab" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label={t.whatsapp.fab}>
 		<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
 			<path
 				d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"

@@ -1,36 +1,51 @@
 ---
-import { groups, services } from '../data/catalog';
-import { about, site, diagnosisHref } from '../data/content';
+import { groupKeys, publishPricingPage } from '../data/catalog';
+import { site } from '../data/content';
+import { localeMeta, locales, switchLocalePath, useI18n } from '../i18n';
 import Icon from './Icon.astro';
 
-const byGroup = (Object.keys(groups) as (keyof typeof groups)[]).map((key) => ({
-	label: groups[key],
-	items: services.filter((s) => s.group === key),
+const { locale, t, path, catalog, aboutLinks, consultationHref } = useI18n(Astro.currentLocale);
+const byGroup = groupKeys
+	.map((key) => ({
+		label: catalog.groups[key],
+		items: catalog.services.filter((s) => s.group === key),
+	}))
+	.filter((g) => g.items.length > 0);
+const pathname = Astro.url.pathname;
+const current = (href: string) => {
+	const target = path(href);
+	return pathname === target || pathname === `${target}/` ? 'page' : undefined;
+};
+/** Selector de idioma: la misma página en cada idioma. */
+const languages = locales.map((l) => ({
+	locale: l,
+	short: localeMeta[l].short,
+	label: localeMeta[l].label,
+	href: switchLocalePath(pathname, l),
+	active: l === locale,
 }));
-const path = Astro.url.pathname;
-const current = (href: string) => (path === href || path === `${href}/` ? 'page' : undefined);
 ---
 
 <header class="header">
 	<div class="wrap inner">
-		<a class="brand" href="/" aria-label="BootLab, ir al inicio">
+		<a class="brand" href={path('/')} aria-label={t.ui.homeLink}>
 			<img src="/favicon.svg" alt="" width="22" height="27" />
 			<span>bootlab</span>
 		</a>
 
-		<nav class="nav" aria-label="Principal">
+		<nav class="nav" aria-label={t.ui.mainNav}>
 			<div class="dd" data-dd>
 				<button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-servicios">
-					Servicios
+					{t.ui.services}
 					<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg>
 				</button>
-				<div class="dd-panel wide" id="dd-servicios">
+				<div class:list={['dd-panel', { wide: byGroup.length > 1 }]} id="dd-servicios">
 					{
 						byGroup.map((g) => (
 							<div class="dd-group">
 								<p class="dd-label mono">{g.label}</p>
 								{g.items.map((s) => (
-									<a class="dd-item" href={`/servicios/${s.slug}`} aria-current={current(`/servicios/${s.slug}`)}>
+									<a class="dd-item" href={path(`/servicios/${s.slug}`)} aria-current={current(`/servicios/${s.slug}`)}>
 										<span class="dd-icon">
 											<Icon name={s.icon} />
 										</span>
@@ -47,13 +62,13 @@ const current = (href: string) => (path === href || path === `${href}/` ? 'page'
 			</div>
 			<div class="dd" data-dd>
 				<button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-nosotros">
-					Nosotros
+					{t.ui.about}
 					<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg>
 				</button>
 				<div class="dd-panel" id="dd-nosotros">
 					{
-						about.links.map((l) => (
-							<a class="dd-item" href={l.href}>
+						aboutLinks.map((l) => (
+							<a class="dd-item" href={path(l.href)}>
 								<span class="dd-icon">
 									<Icon name={l.icon} />
 								</span>
@@ -66,26 +81,51 @@ const current = (href: string) => (path === href || path === `${href}/` ? 'page'
 					}
 				</div>
 			</div>
-			<a class="top" href="/productos" aria-current={current('/productos')}>Productos</a>
-			<a class="top" href="/precios" aria-current={current('/precios')}>Precios</a>
+			<a class="top" href={path('/productos')} aria-current={current('/productos')}>{t.ui.products}</a>
+			{
+				publishPricingPage && (
+					<a class="top" href={path('/precios')} aria-current={current('/precios')}>
+						{t.ui.pricing}
+					</a>
+				)
+			}
 		</nav>
 
 		<div class="actions">
-			<a class="btn btn-lime talk" href={diagnosisHref} target="_blank" rel="noopener noreferrer">
+			<nav class="lang" aria-label={t.ui.language}>
+				{
+					languages.map((l) => (
+						<a href={l.href} hreflang={l.locale} lang={l.locale} aria-current={l.active ? 'true' : undefined} title={l.label}>
+							{l.short}
+						</a>
+					))
+				}
+			</nav>
+			<a class="btn btn-lime talk" href={consultationHref} target="_blank" rel="noopener noreferrer">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9.1 8.4c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.3.6-.1.8-.9 1.6-1.7 1.6-2.8 0-6.2-3.3-6.2-6.1 0-.6.1-1.1.3-1.6z" fill="currentColor"></path></svg>
-				Hablemos<span class="sr-only"> por WhatsApp</span>
+				<span class="talk-label">{t.ui.talk}</span><span class="sr-only"> {t.ui.viaWhatsapp}</span>
 			</a>
 			<details class="mnav">
-				<summary aria-label="Abrir menú">
+				<summary aria-label={t.ui.openMenu}>
 					<span></span><span></span>
 				</summary>
 				<div class="mpanel">
+					<div class="mgroup mlang">
+						<p class="dd-label mono">{t.ui.language}</p>
+						{
+							languages.map((l) => (
+								<a href={l.href} hreflang={l.locale} lang={l.locale} aria-current={l.active ? 'true' : undefined}>
+									{l.label}
+								</a>
+							))
+						}
+					</div>
 					{
 						byGroup.map((g) => (
 							<div class="mgroup">
 								<p class="dd-label mono">{g.label}</p>
 								{g.items.map((s) => (
-									<a href={`/servicios/${s.slug}`}>
+									<a href={path(`/servicios/${s.slug}`)}>
 										<Icon name={s.icon} size={18} />
 										{s.title}
 									</a>
@@ -95,9 +135,9 @@ const current = (href: string) => (path === href || path === `${href}/` ? 'page'
 					}
 					<div class="mgroup">
 						<p class="dd-label mono name">BootLab</p>
-						{about.links.map((l) => <a href={l.href}><Icon name={l.icon} size={18} />{l.title}</a>)}
-						<a href="/productos">Productos</a>
-						<a href="/precios">Precios</a>
+						{aboutLinks.map((l) => <a href={path(l.href)}><Icon name={l.icon} size={18} />{l.title}</a>)}
+						<a href={path('/productos')}>{t.ui.products}</a>
+						{publishPricingPage && <a href={path('/precios')}>{t.ui.pricing}</a>}
 						<a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">{site.whatsapp.label}</a>
 					</div>
 				</div>
@@ -337,6 +377,37 @@ const current = (href: string) => (path === href || path === `${href}/` ? 'page'
 		gap: 10px;
 		margin-left: auto;
 	}
+	/* Selector de idioma: par ES | EN, el idioma actual resaltado. */
+	.lang {
+		display: inline-flex;
+		padding: 3px;
+		border-radius: 8px;
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+	}
+	.lang a {
+		display: grid;
+		place-items: center;
+		min-width: 34px;
+		height: 28px;
+		border-radius: 6px;
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--muted);
+		text-decoration: none;
+		transition:
+			color 0.2s var(--ease-out),
+			background-color 0.2s var(--ease-out);
+	}
+	.lang a:hover {
+		color: var(--text);
+	}
+	.lang a[aria-current] {
+		background: rgba(200, 255, 47, 0.12);
+		color: var(--lime);
+	}
+	.mlang a[aria-current] {
+		color: var(--lime);
+	}
 	.actions .btn {
 		min-height: 36px;
 		padding: 0 14px;
@@ -418,6 +489,30 @@ const current = (href: string) => (path === href || path === `${href}/` ? 'page'
 		}
 		.mnav {
 			display: block;
+		}
+	}
+	/* En móvil el idioma se elige dentro del menú. */
+	@media (max-width: 599px) {
+		.lang {
+			display: none;
+		}
+	}
+	/* Teléfonos muy angostos (320px): el botón de WhatsApp queda solo con el logo. */
+	@media (max-width: 359px) {
+		.actions {
+			gap: 8px;
+		}
+		.actions .talk {
+			width: 40px;
+			padding: 0;
+		}
+		.talk-label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
 		}
 	}
 </style>

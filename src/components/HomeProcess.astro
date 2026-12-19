@@ -2,9 +2,17 @@
 /**
  * "Cómo trabajamos" en la portada: un riel de puntos une los cuatro pasos y una luz lima lo recorre;
  * cada estación se enciende al pasar y tiene su propia escena (mismo lenguaje que el bento de servicios).
- * Usa los textos de `method` y `steps`; /nosotros y las páginas de servicio siguen con Method.astro.
+ * Usa los textos de `method` y `steps`; también se usa en /nosotros (con `id="metodo"`) y en las páginas de servicio.
  */
-import { method, steps } from '../data/content';
+import { useI18n } from '../i18n';
+
+interface Props {
+	/** Ancla de la sección, p. ej. "metodo" en /nosotros. */
+	id?: string;
+}
+const { id } = Astro.props;
+const { t } = useI18n(Astro.currentLocale);
+const { method, steps } = t;
 
 const scan = Array.from({ length: 11 * 5 }, (_, i) => ({ x: 26 + (i % 11) * 21, y: 30 + Math.floor(i / 11) * 21, hot: [13, 26, 38, 47].includes(i) }));
 const pulse = Array.from({ length: 24 }, (_, i) => {
@@ -15,7 +23,7 @@ const pulse = Array.from({ length: 24 }, (_, i) => {
 const orbit = Array.from({ length: 10 }, (_, i) => ({ a: i * 36 }));
 ---
 
-<section class="process" aria-labelledby="process-title">
+<section {id} class="process" aria-labelledby="process-title">
 	<div class="wrap">
 		<div class="head" data-reveal>
 			<h2 id="process-title" class="h2">{method.title}</h2>
@@ -61,7 +69,7 @@ const orbit = Array.from({ length: 10 }, (_, i) => ({ a: i * 36 }));
 										<g class="live">
 											<rect x="170" y="16" width="74" height="24" rx="12" />
 											<circle cx="184" cy="28" r="3.5" />
-											<text x="193" y="32">Estable</text>
+											<text x="193" y="32">{t.home.scenes.stable}</text>
 										</g>
 									</svg>
 								)}
@@ -77,7 +85,7 @@ const orbit = Array.from({ length: 10 }, (_, i) => ({ a: i * 36 }));
 									</svg>
 								)}
 							</div>
-							<span class="num">{step.number}</span>
+							<span class="num">{String(i + 1).padStart(2, '0')}</span>
 							<h3>{step.title}</h3>
 							<p>{step.body}</p>
 							<span class="tag">{step.tag}</span>
@@ -227,7 +235,7 @@ const orbit = Array.from({ length: 10 }, (_, i) => ({ a: i * 36 }));
 		box-shadow: none;
 	}
 
-	/* 01 Diagnóstico: la lupa recorre la rejilla y descubre los puntos calientes */
+	/* 01 Asesoría: la lupa recorre la rejilla y descubre los puntos calientes */
 	.sdot {
 		fill: #2e2e2b;
 	}

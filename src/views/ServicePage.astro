@@ -1,0 +1,390 @@
+---
+/**
+ * Página de un servicio (plantilla de los 6). Hero partido con la escena animada del servicio,
+ * planes con medidor de inversión, condiciones, cómo trabajamos, otros servicios y cierre por WhatsApp.
+ * Mismo lenguaje de puntos y lima que la portada; sin las líneas de riel del diseño anterior.
+ */
+import Site from '../layouts/Site.astro';
+import SplitHero from '../components/SplitHero.astro';
+import ServiceScene from '../components/ServiceScene.astro';
+import PlanGrid from '../components/PlanGrid.astro';
+import Conditions from '../components/Conditions.astro';
+import HomeProcess from '../components/HomeProcess.astro';
+import HomeContact from '../components/HomeContact.astro';
+import type { ServiceSlug } from '../data/catalog';
+import { useI18n } from '../i18n';
+import { sceneBySlug } from '../lib/scenes';
+
+interface Props {
+	slug: ServiceSlug;
+}
+const { t, path, catalog } = useI18n(Astro.currentLocale);
+const service = catalog.serviceBySlug(Astro.props.slug)!;
+const others = catalog.services.filter((s) => s.slug !== service.slug);
+const page = t.pages.service;
+/** Alrededor de la escena flotan los subgrupos de planes (si los hay) o los nombres de los primeros planes. */
+const tags = service.families ? service.families.map((f) => f.title) : service.plans.slice(0, 3).map((p) => p.name);
+---
+
+<Site title={`${service.title} | BootLab`} description={`${service.lead} ${service.from}.`}>
+	<SplitHero
+		crumbs={[{ label: page.crumb, href: '/#servicios' }, { label: service.title }]}
+		kind={{ label: service.title, icon: service.icon }}
+		title={service.headline}
+		lead={service.lead}
+		primary={page.primary}
+		secondary={{ label: page.seePlans, href: '#planes' }}
+		facts={[service.billing, page.freeConsultation, page.replyTime]}
+		tags={tags}
+		chip={service.from}
+	>
+		<ServiceScene art={sceneBySlug[service.slug]} />
+	</SplitHero>
+
+	<section class="plans-section" id="planes" aria-labelledby="planes-title">
+		<div class="wrap">
+			<div class="head" data-reveal>
+				<h2 id="planes-title" class="h2">{page.plansTitle}</h2>
+				<p class="lead">{service.billing} {page.plansNote}</p>
+			</div>
+			{
+				service.families ? (
+					<div class="families">
+						{service.families.map((family, i) => (
+							<section class="family" aria-labelledby={`family-${family.id}`} data-reveal>
+								<header class="family-head">
+									<span class="family-num" aria-hidden="true">
+										{String(i + 1).padStart(2, '0')}
+										<small>/ {String(service.families!.length).padStart(2, '0')}</small>
+									</span>
+									<svg class="family-art" viewBox="0 0 120 84" aria-hidden="true">
+										{family.art === 'page' && (
+											<g>
+												<rect class="frame" x="30" y="4" width="60" height="76" rx="5" />
+												<path class="bar" d="M30 14h60" />
+												<rect class="fill" x="38" y="22" width="30" height="5" rx="2" />
+												<rect class="soft" x="38" y="31" width="44" height="3" rx="1.5" />
+												<rect class="soft" x="38" y="37" width="36" height="3" rx="1.5" />
+												<rect class="cta" x="38" y="46" width="22" height="8" rx="3" />
+												<rect class="soft" x="38" y="62" width="44" height="10" rx="2" />
+											</g>
+										)}
+										{family.art === 'pages' && (
+											<g>
+												<rect class="frame ghost" x="40" y="4" width="54" height="62" rx="5" />
+												<rect class="frame ghost" x="33" y="11" width="54" height="62" rx="5" />
+												<rect class="frame solid" x="26" y="18" width="54" height="62" rx="5" />
+												<path class="bar" d="M26 27h54" />
+												<rect class="fill" x="33" y="34" width="24" height="5" rx="2" />
+												<rect class="soft" x="33" y="44" width="16" height="12" rx="2" />
+												<rect class="soft" x="52" y="44" width="21" height="12" rx="2" />
+												<rect class="soft" x="33" y="61" width="40" height="3" rx="1.5" />
+												<rect class="soft" x="33" y="67" width="30" height="3" rx="1.5" />
+											</g>
+										)}
+										{family.art === 'store' && (
+											<g>
+												<rect class="frame" x="16" y="8" width="76" height="68" rx="5" />
+												<path class="bar" d="M16 18h76" />
+												<rect class="soft" x="24" y="26" width="18" height="16" rx="2" />
+												<rect class="soft" x="45" y="26" width="18" height="16" rx="2" />
+												<rect class="soft" x="66" y="26" width="18" height="16" rx="2" />
+												<rect class="soft" x="24" y="48" width="18" height="16" rx="2" />
+												<rect class="fill" x="45" y="48" width="18" height="16" rx="2" />
+												<rect class="soft" x="66" y="48" width="18" height="16" rx="2" />
+												<g class="cart">
+													<circle class="cart-bg" cx="98" cy="64" r="13" />
+													<path d="M91 59h2.5l2 8h7.5l1.8-6H95" />
+													<circle cx="97" cy="70" r="1.2" />
+													<circle cx="102.5" cy="70" r="1.2" />
+												</g>
+											</g>
+										)}
+									</svg>
+									<h3 id={`family-${family.id}`}>{family.title}</h3>
+									<p class="family-lead">{family.lead}</p>
+									<span class="family-from">{family.from}</span>
+								</header>
+								<PlanGrid
+									plans={family.plans}
+									scale={service.plans}
+									service={service.title}
+									cols={2}
+									headingLevel="h4"
+								/>
+							</section>
+						))}
+					</div>
+				) : (
+					<PlanGrid plans={service.plans} service={service.title} />
+				)
+			}
+			<div class="cond">
+				<Conditions />
+			</div>
+		</div>
+	</section>
+
+	<HomeProcess />
+
+	{
+		others.length > 0 && (
+	<section class="others" aria-labelledby="others-title">
+		<div class="wrap">
+			<div class="head" data-reveal>
+				<h2 id="others-title" class="h2">{page.others}</h2>
+				<p class="lead">{page.othersLead}</p>
+			</div>
+			<ul class="other-grid">
+				{
+					others.map((s, i) => (
+						<li data-reveal style={`--d: ${i * 0.05}s`}>
+							<a href={path(`/servicios/${s.slug}`)}>
+								<div class="mini" aria-hidden="true">
+									<ServiceScene art={sceneBySlug[s.slug]} />
+								</div>
+								<strong>{s.title}</strong>
+								<span class="short">{s.short}</span>
+								<span class="foot">
+									<span>{s.from}</span>
+									<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+								</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+		)
+	}
+
+	<HomeContact />
+</Site>
+
+<style>
+	/* ---------- Planes ---------- */
+	.plans-section,
+	.others {
+		padding-block: clamp(72px, 8vw, 112px);
+	}
+	.head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		align-items: end;
+		gap: 16px 72px;
+		margin-bottom: 40px;
+	}
+	.cond {
+		margin-top: 28px;
+	}
+
+	/* Subgrupos de planes (p. ej. landing, web corporativa, tienda): cabecera a la izquierda, planes a la derecha. */
+	.families {
+		display: grid;
+		gap: 16px;
+	}
+	.family {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr);
+		gap: 20px 40px;
+		align-items: start;
+		padding: clamp(20px, 2.4vw, 32px);
+		border-radius: 24px;
+		background:
+			radial-gradient(60% 120% at 0% 0%, rgba(200, 255, 47, 0.05), transparent 60%),
+			#0e0e0d;
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.family-head {
+		display: grid;
+		justify-items: start;
+		gap: 12px;
+		padding-top: 6px;
+	}
+	.family-num {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 15px;
+		letter-spacing: -0.01em;
+		color: var(--lime);
+		font-variant-numeric: tabular-nums;
+	}
+	.family-num small {
+		margin-left: 4px;
+		font-size: inherit;
+		color: var(--muted);
+	}
+	.family-art {
+		width: 120px;
+		height: 84px;
+		margin: 4px 0 6px;
+		overflow: visible;
+	}
+	.family-art .frame {
+		fill: #121211;
+		stroke: rgba(200, 255, 47, 0.55);
+		stroke-width: 1.2;
+	}
+	.family-art .ghost {
+		fill: #0e0e0d;
+		stroke: rgba(200, 255, 47, 0.22);
+	}
+	.family-art .bar {
+		stroke: rgba(200, 255, 47, 0.3);
+		stroke-width: 1;
+	}
+	.family-art .fill,
+	.family-art .cta {
+		fill: var(--lime);
+	}
+	.family-art .soft {
+		fill: rgba(200, 255, 47, 0.14);
+	}
+	.family-art .cart-bg {
+		fill: var(--lime);
+	}
+	.family-art .cart path {
+		fill: none;
+		stroke: var(--bg);
+		stroke-width: 1.7;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.family-art .cart circle:not(.cart-bg) {
+		fill: var(--bg);
+	}
+	/* El botón de la landing y el producto destacado laten suave. */
+	.family-art .cta,
+	.family-art .fill {
+		animation: family-pulse 2.8s var(--ease-out) infinite;
+	}
+	@keyframes family-pulse {
+		50% {
+			opacity: 0.55;
+		}
+	}
+	.family h3 {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: clamp(24px, 2.4vw, 30px);
+		letter-spacing: -0.035em;
+		line-height: 1.05;
+		color: var(--text);
+	}
+	.family-lead {
+		max-width: 30ch;
+		font-size: 15px;
+		line-height: 1.55;
+	}
+	.family-from {
+		margin-top: 4px;
+		padding: 5px 12px;
+		border-radius: 999px;
+		font-size: 13.5px;
+		font-weight: 600;
+		color: var(--lime);
+		background: rgba(200, 255, 47, 0.08);
+		box-shadow: inset 0 0 0 1px rgba(200, 255, 47, 0.25);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.family-art .cta,
+		.family-art .fill {
+			animation: none;
+		}
+	}
+
+	/* ---------- Otros servicios: cada uno con su mini escena ---------- */
+	.others {
+		border-top: 1px solid var(--line);
+	}
+	.other-grid {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 12px;
+		padding: 0;
+		list-style: none;
+	}
+	.other-grid a {
+		display: grid;
+		align-content: start;
+		gap: 6px;
+		height: 100%;
+		padding: 12px 16px 18px;
+		border-radius: 16px;
+		background: var(--raised);
+		box-shadow: inset 0 0 0 1px var(--line);
+		text-decoration: none;
+		transition: box-shadow 0.3s var(--ease-out);
+	}
+	.other-grid a:hover {
+		box-shadow: inset 0 0 0 1px rgba(200, 255, 47, 0.4);
+	}
+	.mini {
+		position: relative;
+		height: 120px;
+		margin-bottom: 8px;
+		--scene-inset: 8px 4px 0;
+	}
+	.other-grid strong {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 17px;
+		letter-spacing: -0.02em;
+		color: var(--text);
+	}
+	.short {
+		font-size: 14px;
+		line-height: 1.45;
+	}
+	.foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 8px;
+		font-size: 13.5px;
+		font-weight: 600;
+		color: var(--lime);
+	}
+	.foot svg {
+		width: 15px;
+		height: 15px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	@media (max-width: 1099px) {
+		.other-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 899px) {
+		.family {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.head {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	/* Celular: menos relleno en el panel para que las tarjetas de planes tengan ancho. */
+	@media (max-width: 480px) {
+		.family {
+			padding: 14px;
+			border-radius: 20px;
+		}
+		.family-head {
+			padding: 8px 6px 4px;
+		}
+	}
+	@media (max-width: 640px) {
+		.other-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.mini {
+			height: 96px;
+		}
+	}
+</style>

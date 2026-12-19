@@ -1,21 +1,5 @@
 ---
-import Site from '../layouts/Site.astro';
-import HomeHero from '../components/HomeHero.astro';
-import Proof from '../components/Proof.astro';
-import HomeServices from '../components/HomeServices.astro';
-import HomeProcess from '../components/HomeProcess.astro';
-import HomeWhy from '../components/HomeWhy.astro';
-import HomeTeam from '../components/HomeTeam.astro';
-import HomeContact from '../components/HomeContact.astro';
-import { meta } from '../data/content';
+import HomePage from '../views/HomePage.astro';
 ---
 
-<Site title={meta.title} description={meta.description}>
-	<HomeHero />
-	<Proof afterHero />
-	<HomeServices />
-	<HomeProcess />
-	<HomeTeam />
-	<HomeWhy />
-	<HomeContact />
-</Site>
+<HomePage />

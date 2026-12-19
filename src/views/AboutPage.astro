@@ -1,0 +1,54 @@
+---
+/**
+ * Nosotros, con la misma estructura que las páginas de servicio: portada partida con la foto del equipo,
+ * productos propios como prueba, el antes y después de trabajar con BootLab, por qué BootLab,
+ * cómo trabajamos (#metodo) y cierre por WhatsApp.
+ */
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import SplitHero from '../components/SplitHero.astro';
+import Proof from '../components/Proof.astro';
+import Problem from '../components/Problem.astro';
+import HomeWhy from '../components/HomeWhy.astro';
+import HomeProcess from '../components/HomeProcess.astro';
+import HomeContact from '../components/HomeContact.astro';
+import { useI18n } from '../i18n';
+import teamPhoto from '../assets/equipo/equipo-2.jpg';
+
+const { t, products } = useI18n(Astro.currentLocale);
+const about = t.about;
+const page = t.pages.about;
+/** Sobre la foto flotan tres de las razones para elegirnos. */
+const tags = [0, 2, 3].map((i) => about.reasons[i].title);
+---
+
+<Site title={page.metaTitle} description={about.lead}>
+	<SplitHero
+		crumbs={[{ label: page.crumb }]}
+		kind={{ label: page.crumb, icon: 'clover' }}
+		title={about.title}
+		lead={about.lead}
+		primary={page.primary}
+		secondary={{ label: page.secondary, href: '#metodo' }}
+		facts={[page.location, t.pages.service.freeConsultation, t.pages.service.replyTime]}
+		tags={tags}
+		chip={page.productsChip.replace('{count}', String(products.length))}
+		photo
+	>
+		<Image
+			class="stage-photo"
+			src={teamPhoto}
+			alt={t.home.team.pairAlt}
+			widths={[480, 720, 1000, 1400]}
+			sizes="(max-width: 899px) 92vw, 46vw"
+			loading="eager"
+			style="object-position: 50% 38%"
+		/>
+	</SplitHero>
+
+	<Proof />
+	<Problem />
+	<HomeWhy />
+	<HomeProcess id="metodo" />
+	<HomeContact />
+</Site>

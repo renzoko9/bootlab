@@ -1,0 +1,10 @@
+---
+import PricingPage from '../../views/PricingPage.astro';
+import { publishPricingPage } from '../../data/catalog';
+import { localizePath, toLocale } from '../../i18n/routing';
+
+// Mientras /precios esté oculta, su URL lleva a los planes de Webs y tiendas.
+if (!publishPricingPage) return Astro.redirect(`${localizePath('/servicios/webs-y-tiendas', toLocale(Astro.currentLocale))}#planes`);
+---
+
+<PricingPage />

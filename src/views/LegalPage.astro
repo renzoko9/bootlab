@@ -1,0 +1,153 @@
+---
+/**
+ * Términos y Privacidad: cabecera simple, índice fijo a la izquierda en escritorio y el texto en una columna
+ * cómoda de leer. Los textos están en `legal` del diccionario; {email} se vuelve un enlace al correo.
+ */
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/content';
+import { useI18n } from '../i18n';
+
+interface Props {
+	doc: 'terms' | 'privacy';
+}
+const { t } = useI18n(Astro.currentLocale);
+const legal = t.legal;
+const page = legal[Astro.props.doc];
+const sections = page.sections.map((s, i) => {
+	const [before, after] = s.body.split('{email}');
+	return { id: `s${i + 1}`, title: s.title, before, after };
+});
+---
+
+<Site title={page.metaTitle} description={page.lead}>
+	<PageHero title={page.title} lead={page.lead} crumbs={[{ label: page.title }]} />
+
+	<div class="wrap legal">
+		<nav class="toc" aria-label={legal.toc}>
+			<p>{legal.toc}</p>
+			<ol>
+				{
+					sections.map((s) => (
+						<li>
+							<a href={`#${s.id}`}>{s.title}</a>
+						</li>
+					))
+				}
+			</ol>
+		</nav>
+
+		<article>
+			<p class="updated">{legal.updated}</p>
+			{
+				sections.map((s, i) => (
+					<section id={s.id}>
+						<h2>
+							<span>{String(i + 1).padStart(2, '0')}</span>
+							{s.title}
+						</h2>
+						<p>
+							{s.before}
+							{s.after !== undefined && (
+								<>
+									<a href={`mailto:${site.email}`}>{site.email}</a>
+									{s.after}
+								</>
+							)}
+						</p>
+					</section>
+				))
+			}
+		</article>
+	</div>
+</Site>
+
+<style>
+	.legal {
+		display: grid;
+		grid-template-columns: minmax(0, 260px) minmax(0, 720px);
+		gap: 64px;
+		padding-block: 48px clamp(72px, 8vw, 112px);
+	}
+	.toc {
+		position: sticky;
+		top: 96px;
+		align-self: start;
+	}
+	.toc p {
+		margin-bottom: 12px;
+		font-size: 13.5px;
+		font-weight: 600;
+		color: var(--text);
+	}
+	.toc ol {
+		display: grid;
+		gap: 2px;
+		padding: 0;
+		list-style: none;
+		border-left: 1px solid var(--line);
+	}
+	.toc a {
+		display: block;
+		margin-left: -1px;
+		padding: 6px 0 6px 14px;
+		border-left: 1px solid transparent;
+		font-size: 14px;
+		color: var(--muted);
+		text-decoration: none;
+		transition:
+			color 0.2s var(--ease-out),
+			border-color 0.2s var(--ease-out);
+	}
+	.toc a:hover {
+		color: var(--text);
+		border-left-color: var(--lime);
+	}
+	.updated {
+		margin-bottom: 8px;
+		font-size: 14px;
+		color: var(--muted);
+	}
+	section {
+		padding-block: 26px;
+		border-bottom: 1px solid var(--line);
+	}
+	section:last-child {
+		border-bottom: 0;
+	}
+	h2 {
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+		margin-bottom: 10px;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 21px;
+		letter-spacing: -0.02em;
+		color: var(--text);
+	}
+	h2 span {
+		font-size: 14px;
+		color: var(--lime);
+		font-variant-numeric: tabular-nums;
+	}
+	article p:not(.updated) {
+		max-width: 64ch;
+		font-size: 16px;
+		line-height: 1.7;
+		color: var(--body);
+	}
+	article a {
+		color: var(--lime);
+	}
+	@media (max-width: 899px) {
+		.legal {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 24px;
+			padding-top: 24px;
+		}
+		.toc {
+			display: none;
+		}
+	}
+</style>

@@ -1,7 +1,7 @@
 ---
 import type { IconName } from '../data/catalog';
+import { useI18n } from '../i18n';
 import Icon from './Icon.astro';
-import RailBand from './RailBand.astro';
 
 interface Props {
 	title: string;
@@ -12,18 +12,19 @@ interface Props {
 	secondary?: { label: string; href: string };
 }
 const { title, lead, crumbs = [], icon, primary, secondary } = Astro.props;
+const { t, path } = useI18n(Astro.currentLocale);
 ---
 
 <section class="page-hero">
 	<div class="wrap inner">
 		{
 			crumbs.length > 0 && (
-				<nav class="crumbs mono" aria-label="Ruta">
-					<a href="/">Inicio</a>
+				<nav class="crumbs mono" aria-label={t.ui.breadcrumb}>
+					<a href={path('/')}>{t.ui.home}</a>
 					{crumbs.map((c) => (
 						<>
 							<span aria-hidden="true">/</span>
-							{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+							{c.href ? <a href={path(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
 						</>
 					))}
 				</nav>
@@ -43,14 +44,13 @@ const { title, lead, crumbs = [], icon, primary, secondary } = Astro.props;
 		{
 			(primary || secondary) && (
 				<div class="actions">
-					{primary && <a class="btn btn-lime" href={primary.href}>{primary.label}</a>}
-					{secondary && <a class="btn btn-ghost" href={secondary.href}>{secondary.label}</a>}
+					{primary && <a class="btn btn-lime" href={path(primary.href)}>{primary.label}</a>}
+					{secondary && <a class="btn btn-ghost" href={path(secondary.href)}>{secondary.label}</a>}
 				</div>
 			)
 		}
 		<slot />
 	</div>
-	<RailBand height={140} />
 </section>
 
 <style>
@@ -67,10 +67,8 @@ const { title, lead, crumbs = [], icon, primary, secondary } = Astro.props;
 	.crumbs {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px;
-		font-size: 12px;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		gap: 6px 10px;
+		font-size: 13.5px;
 		color: var(--muted);
 	}
 	.crumbs a {
