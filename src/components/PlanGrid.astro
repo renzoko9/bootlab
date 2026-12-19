@@ -359,4 +359,14 @@ const quoteHref = (plan: Plan) => whatsappLink(t.whatsapp.quote.replace('{plan}'
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
+	@media (max-width: 480px) {
+		.plan {
+			padding: 20px 18px;
+		}
+		.quote {
+			gap: 8px;
+			padding: 0 14px;
+			white-space: nowrap;
+		}
+	}
 </style>

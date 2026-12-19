@@ -306,4 +306,25 @@ const { t, path, consultationHref } = useI18n(Astro.currentLocale);
 			margin-bottom: 18px;
 		}
 	}
+	/* En pantallas angostas las dos etiquetas de arriba no caben lado a lado: la segunda baja. */
+	@media (max-width: 520px) {
+		.tag {
+			padding: 6px 10px;
+			font-size: 12px;
+		}
+		.tag-0 {
+			top: 14px;
+			left: 14px;
+		}
+		.tag-1 {
+			top: 50px;
+			right: auto;
+			left: 14px;
+		}
+		/* Sube sobre el chip lima para no tocarlo. */
+		.tag-2 {
+			right: 14px;
+			bottom: 44px;
+		}
+	}
 </style>
