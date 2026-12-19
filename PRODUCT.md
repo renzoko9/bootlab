@@ -66,7 +66,7 @@ Lo que una consultora vecina no puede afirmar con la misma verdad. Todos los pun
 
 ## Evidence on Hand
 
-- **Productos propios (únicas pruebas publicables):** Navora (costos y trámites de importación, `navorape.com`), CuentaPe (ventas por Yape y efectivo, `cuentape.site`), Lageria (inventario desde el celular, `lageria.app`), Banned Snacks (frutos secos con tienda en línea, `bannednuts.com`). Logos en `public/logos/`.
+- **Productos propios (únicas pruebas publicables):** Navora (costos y trámites de importación, `navorape.com`), CuentaPe (ventas por Yape y efectivo, `cuentape.site`), Lageria (inventario desde el celular, `lageria.app`), Banned Snacks (frutos secos con tienda virtual, `bannednuts.com`). Logos en `public/logos/`.
 - **No existen** casos de clientes, testimonios ni cifras de resultados publicables. No inventar ninguno; si se necesita prueba social, usar los productos.
 - Compromiso publicado: "Te respondemos en menos de 15 minutos" (WhatsApp).
 
