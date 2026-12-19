@@ -18,7 +18,7 @@ const proof = t.proof;
 				products.map((p) => (
 					<li>
 						<a href={p.url} target="_blank" rel="noopener noreferrer">
-							<img src={p.logo.src} alt="" width={p.logo.width} height={p.logo.height} loading="lazy" />
+							<img src={p.logo.src} alt="" width={p.logo.width} height={p.logo.height} loading="lazy" class:list={{ wordmark: p.wordmark === 'image' }} />
 							{p.wordmark !== 'image' && <span>{p.name}</span>}
 							{p.wordmark === 'image' && <span class="sr-only">{p.name}</span>}
 						</a>
@@ -94,6 +94,11 @@ const proof = t.proof;
 		height: 30px;
 		width: auto;
 		border-radius: 7px;
+	}
+	/* Banned Snacks trae el nombre dentro del logo: a 30px no se lee, así que ocupa casi todo el alto. */
+	.logos img.wordmark {
+		height: 58px;
+		border-radius: 0;
 	}
 	.sr-only {
 		position: absolute;
