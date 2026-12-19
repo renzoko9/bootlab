@@ -1,40 +1,42 @@
 ---
-import { services } from '../data/catalog';
-import { about, site } from '../data/content';
+import { site } from '../data/content';
+import { useI18n } from '../i18n';
+
+const { t, path, catalog, aboutLinks } = useI18n(Astro.currentLocale);
 ---
 
 <footer class="footer">
 	<div class="wrap cols">
 		<div class="about">
-			<a class="brand" href="/">
+			<a class="brand" href={path('/')}>
 				<img src="/favicon.svg" alt="" width="21" height="26" />
 				<span>bootlab</span>
 			</a>
-			<p>Consultora de software e IA para tu negocio. Mejoramos lo que ya usas o construimos lo que falta, y lo operamos contigo.</p>
+			<p>{t.footer.tagline}</p>
 		</div>
-		<nav aria-label="Servicios">
-			<p class="label mono">Servicios</p>
-			{services.map((s) => <a href={`/servicios/${s.slug}`}>{s.title}</a>)}
+		<nav aria-label={t.footer.services}>
+			<p class="label mono">{t.footer.services}</p>
+			{catalog.services.map((s) => <a href={path(`/servicios/${s.slug}`)}>{s.title}</a>)}
 		</nav>
 		<nav aria-label="BootLab">
 			<p class="label mono name">BootLab</p>
-			{about.links.map((l) => <a href={l.href}>{l.title}</a>)}
-			<a href="/productos">Productos</a>
-			<a href="/precios">Precios</a>
-			<a href="/contacto">Tarjeta digital</a>
+			{aboutLinks.map((l) => <a href={path(l.href)}>{l.title}</a>)}
+			<a href={path('/productos')}>{t.ui.products}</a>
+			<a href={path('/precios')}>{t.ui.pricing}</a>
+			<a href={path('/contacto')}>{t.footer.digitalCard}</a>
 		</nav>
-		<nav aria-label="Contacto">
-			<p class="label mono">Contacto</p>
+		<nav aria-label={t.footer.contact}>
+			<p class="label mono">{t.footer.contact}</p>
 			<a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">{site.whatsapp.label}</a>
 			<a href={`mailto:${site.email}`}>{site.email}</a>
 			{site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
 		</nav>
 	</div>
 	<div class="wrap legal">
-		<span class="mono">© 2026 BootLab · Perú</span>
+		<span class="mono">{t.footer.rights}</span>
 		<span class="links">
-			<a href="/">Términos</a>
-			<a href="/">Privacidad</a>
+			<a href={path('/')}>{t.footer.terms}</a>
+			<a href={path('/')}>{t.footer.privacy}</a>
 		</span>
 	</div>
 </footer>
