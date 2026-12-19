@@ -1,5 +1,8 @@
 ---
-import { problem } from '../data/content';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n(Astro.currentLocale);
+const problem = t.problem;
 ---
 
 <section class="problem" aria-labelledby="problema-title">

@@ -1,11 +1,15 @@
 ---
-import { method, steps } from '../data/content';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n(Astro.currentLocale);
+const method = t.method;
+const steps = t.steps;
 ---
 
-<section class="method" aria-labelledby={method.id}>
+<section class="method" aria-labelledby="metodo">
 	<div class="wrap">
 		<div class="head" data-reveal>
-			<h2 id={method.id} class="h2">{method.title}</h2>
+			<h2 id="metodo" class="h2">{method.title}</h2>
 			<p class="lead">{method.lead}</p>
 		</div>
 
@@ -14,7 +18,7 @@ import { method, steps } from '../data/content';
 				steps.map((step, i) => (
 					<li class:list={['step', { last: i === steps.length - 1 }]} data-reveal style={`--d: ${i * 0.08}s`}>
 						<span class="node" aria-hidden="true" />
-						<span class="num mono">{step.number}</span>
+						<span class="num mono">{String(i + 1).padStart(2, '0')}</span>
 						<h3>{step.title}</h3>
 						<p>{step.body}</p>
 						<span class="tag mono">{step.tag}</span>

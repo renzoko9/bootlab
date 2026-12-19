@@ -1,11 +1,13 @@
 ---
-import { products, proof } from '../data/content';
+import { useI18n } from '../i18n';
 
 interface Props {
 	/** Recibe la banda verde del hero de la portada y la funde hacia el fondo. */
 	afterHero?: boolean;
 }
 const { afterHero = false } = Astro.props;
+const { t, products } = useI18n(Astro.currentLocale);
+const proof = t.proof;
 ---
 
 <section class:list={['proof', { 'after-hero': afterHero }]} aria-label={proof.title}>

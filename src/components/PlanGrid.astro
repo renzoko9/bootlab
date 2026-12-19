@@ -1,19 +1,21 @@
 ---
 import type { Plan } from '../data/catalog';
+import { useI18n } from '../i18n';
 
 interface Props {
 	plans: Plan[];
 	/** Destino del boton de cada plan. */
 	cta?: { label: string; href: string };
 }
-const { plans, cta = { label: 'Cotizar', href: '#contacto' } } = Astro.props;
+const { t } = useI18n(Astro.currentLocale);
+const { plans, cta = { label: t.ui.quote, href: '#contacto' } } = Astro.props;
 ---
 
 <ul class="plans">
 	{
 		plans.map((plan, i) => (
 			<li class:list={['plan', { featured: plan.featured }]} data-reveal style={`--d: ${(i % 3) * 0.06}s`}>
-				{plan.featured && <span class="badge mono">Más elegida</span>}
+				{plan.featured && <span class="badge mono">{t.ui.mostChosenPlan}</span>}
 				<h3>{plan.name}</h3>
 				<p class="price">
 					<span>{plan.price}</span>
