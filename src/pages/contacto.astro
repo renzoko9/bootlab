@@ -44,13 +44,13 @@ const links: { label: string; hint: string; href: string; external: boolean; ico
 ---
 
 <Layout
-	title="BOOTLAB | Tarjeta de contacto"
-	description="Contacto y redes de BOOTLAB, laboratorio de software: web, LinkedIn, TikTok, correo y nuestros proyectos."
+	title="Tarjeta de contacto | BootLab"
+	description="Contacto y redes de BootLab, laboratorio de software: web, LinkedIn, TikTok, correo y nuestros proyectos."
 >
 	<main class="page">
 		<header class="id" data-reveal>
 			<img src="/favicon.svg" alt="" width="42" height="51" />
-			<h1>BOOTLAB</h1>
+			<h1>BootLab</h1>
 			<p class="tagline mono">{card.tagline}</p>
 			<span class="stem" aria-hidden="true"><i class="ring"></i></span>
 		</header>
@@ -127,7 +127,7 @@ const links: { label: string; hint: string; href: string; external: boolean; ico
 		const { url = '', text = '', copied = '' } = button.dataset;
 		try {
 			if (navigator.share) {
-				await navigator.share({ title: 'BOOTLAB', text, url });
+				await navigator.share({ title: 'BootLab', text, url });
 			} else {
 				await navigator.clipboard.writeText(url);
 				if (status) status.textContent = copied;
@@ -230,13 +230,12 @@ const links: { label: string; hint: string; href: string; external: boolean; ico
 		justify-content: center;
 		gap: 10px;
 	}
+	/* En mayúsculas y minúsculas normales: respeta la escritura "BootLab". */
 	h2 {
 		margin-bottom: 14px;
-		font-family: var(--font-mono);
-		font-size: 13px;
-		font-weight: 500;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
+		font-family: var(--font-sans);
+		font-size: 14px;
+		font-weight: 600;
 		color: var(--lime);
 	}
 	.tiles {

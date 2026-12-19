@@ -1,98 +1,423 @@
 ---
-const nav = [
-	{ href: '#ramas', label: 'Ramas' },
-	{ href: '#porque', label: 'Por qué BOOTLAB' },
-	{ href: '#metodo', label: 'Cómo trabajamos' },
-];
+import { groups, services } from '../data/catalog';
+import { about, site, diagnosisHref } from '../data/content';
+import Icon from './Icon.astro';
+
+const byGroup = (Object.keys(groups) as (keyof typeof groups)[]).map((key) => ({
+	label: groups[key],
+	items: services.filter((s) => s.group === key),
+}));
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href || path === `${href}/` ? 'page' : undefined);
 ---
 
 <header class="header">
-	<div class="stage header-inner">
-		<a href="#inicio" class="brand" aria-label="BOOTLAB, inicio">
-			<img src="/favicon.svg" alt="" width="33" height="40" />
-			<span>BOOTLAB</span>
+	<div class="wrap inner">
+		<a class="brand" href="/" aria-label="BootLab, ir al inicio">
+			<img src="/favicon.svg" alt="" width="22" height="27" />
+			<span>bootlab</span>
 		</a>
-		<nav class="desktop-nav" aria-label="Principal">
-			{nav.map((n) => <a href={n.href}>{n.label}</a>)}
+
+		<nav class="nav" aria-label="Principal">
+			<div class="dd" data-dd>
+				<button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-servicios">
+					Servicios
+					<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg>
+				</button>
+				<div class="dd-panel wide" id="dd-servicios">
+					{
+						byGroup.map((g) => (
+							<div class="dd-group">
+								<p class="dd-label mono">{g.label}</p>
+								{g.items.map((s) => (
+									<a class="dd-item" href={`/servicios/${s.slug}`} aria-current={current(`/servicios/${s.slug}`)}>
+										<span class="dd-icon">
+											<Icon name={s.icon} />
+										</span>
+										<span>
+											<strong>{s.title}</strong>
+											<small>{s.short}</small>
+										</span>
+									</a>
+								))}
+							</div>
+						))
+					}
+				</div>
+			</div>
+			<div class="dd" data-dd>
+				<button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-nosotros">
+					Nosotros
+					<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg>
+				</button>
+				<div class="dd-panel" id="dd-nosotros">
+					{
+						about.links.map((l) => (
+							<a class="dd-item" href={l.href}>
+								<span class="dd-icon">
+									<Icon name={l.icon} />
+								</span>
+								<span>
+									<strong>{l.title}</strong>
+									<small>{l.short}</small>
+								</span>
+							</a>
+						))
+					}
+				</div>
+			</div>
+			<a class="top" href="/productos" aria-current={current('/productos')}>Productos</a>
+			<a class="top" href="/precios" aria-current={current('/precios')}>Precios</a>
 		</nav>
+
 		<div class="actions">
-			<a href="#contacto" class="btn btn-lime cta">Hablemos</a>
+			<a class="btn btn-lime talk" href={diagnosisHref} target="_blank" rel="noopener noreferrer">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9.1 8.4c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.3.6-.1.8-.9 1.6-1.7 1.6-2.8 0-6.2-3.3-6.2-6.1 0-.6.1-1.1.3-1.6z" fill="currentColor"></path></svg>
+				Hablemos<span class="sr-only"> por WhatsApp</span>
+			</a>
+			<details class="mnav">
+				<summary aria-label="Abrir menú">
+					<span></span><span></span>
+				</summary>
+				<div class="mpanel">
+					{
+						byGroup.map((g) => (
+							<div class="mgroup">
+								<p class="dd-label mono">{g.label}</p>
+								{g.items.map((s) => (
+									<a href={`/servicios/${s.slug}`}>
+										<Icon name={s.icon} size={18} />
+										{s.title}
+									</a>
+								))}
+							</div>
+						))
+					}
+					<div class="mgroup">
+						<p class="dd-label mono name">BootLab</p>
+						{about.links.map((l) => <a href={l.href}><Icon name={l.icon} size={18} />{l.title}</a>)}
+						<a href="/productos">Productos</a>
+						<a href="/precios">Precios</a>
+						<a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">{site.whatsapp.label}</a>
+					</div>
+				</div>
+			</details>
 		</div>
 	</div>
 </header>
 
+<script>
+	// Los desplegables ya abren con hover y foco por CSS; aqui solo se sincroniza aria-expanded,
+	// el clic (pantallas tactiles) y el cierre con Escape o al hacer clic fuera.
+	const dds = [...document.querySelectorAll<HTMLElement>('[data-dd]')];
+	const setOpen = (dd: HTMLElement, open: boolean) => {
+		dd.toggleAttribute('data-open', open);
+		dd.querySelector('button')?.setAttribute('aria-expanded', String(open));
+	};
+	dds.forEach((dd) => {
+		const btn = dd.querySelector('button');
+		btn?.addEventListener('click', () => {
+			const open = !dd.hasAttribute('data-open');
+			dds.forEach((other) => setOpen(other, false));
+			setOpen(dd, open);
+		});
+		dd.addEventListener('mouseenter', () => btn?.setAttribute('aria-expanded', 'true'));
+		dd.addEventListener('mouseleave', () => {
+			if (!dd.hasAttribute('data-open')) btn?.setAttribute('aria-expanded', 'false');
+		});
+	});
+	document.addEventListener('click', (e) => {
+		dds.forEach((dd) => {
+			if (!dd.contains(e.target as Node)) setOpen(dd, false);
+		});
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key !== 'Escape') return;
+		dds.forEach((dd) => {
+			if (dd.hasAttribute('data-open') || dd.matches(':focus-within')) {
+				setOpen(dd, false);
+				dd.querySelector('button')?.focus();
+			}
+		});
+		const menu = document.querySelector<HTMLDetailsElement>('.mnav');
+		if (menu) menu.open = false;
+	});
+	// Cerrar el menu movil al elegir un destino
+	document.querySelectorAll('.mpanel a').forEach((a) =>
+		a.addEventListener('click', () => {
+			const menu = document.querySelector<HTMLDetailsElement>('.mnav');
+			if (menu) menu.open = false;
+		}),
+	);
+</script>
+
 <style>
 	.header {
-		border-bottom: 1px solid #1e1e1c;
-		background: rgba(10, 10, 10, 0.86);
-		backdrop-filter: blur(10px);
 		position: sticky;
 		top: 0;
-		z-index: 20;
+		z-index: 50;
+		background: rgba(10, 10, 10, 0.82);
+		backdrop-filter: blur(12px) saturate(140%);
+		border-bottom: 1px solid var(--line);
 	}
-	.header-inner {
+	.inner {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		height: 88px;
-		padding-inline: 4.1667%;
+		gap: 36px;
+		height: 64px;
 	}
 	.brand {
-		display: flex;
+		display: inline-flex;
 		align-items: center;
 		gap: 10px;
 		text-decoration: none;
+		color: var(--text);
+		font-family: var(--font-logo);
+		font-weight: 800;
+		font-size: 23px;
+		line-height: 1;
+		letter-spacing: -0.05em;
 	}
 	.brand img {
-		height: 40px;
+		height: 24px;
 		width: auto;
-		display: block;
 	}
-	.brand span {
-		font-family: var(--font-display);
-		font-size: 30px;
-		line-height: 1;
-		letter-spacing: 0.01em;
-		color: var(--text);
-	}
-	.desktop-nav {
+
+	.nav {
 		display: flex;
-		gap: 28px;
+		align-items: center;
+		gap: 4px;
+		height: 100%;
+	}
+	.top,
+	.dd-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		height: 36px;
+		padding: 0 12px;
+		border: 0;
+		border-radius: 6px;
+		background: none;
+		font: inherit;
 		font-size: 15px;
-	}
-	.desktop-nav a {
-		text-decoration: none;
 		color: var(--body);
-		transition: color 0.2s;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			color 0.2s var(--ease-out),
+			background-color 0.2s var(--ease-out);
 	}
-	.desktop-nav a:hover {
+	.top:hover,
+	.dd-btn:hover,
+	.dd[data-open] .dd-btn,
+	.top[aria-current='page'] {
+		color: var(--text);
+		background: rgba(255, 255, 255, 0.04);
+	}
+	.dd-btn svg {
+		width: 12px;
+		height: 12px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		transition: transform 0.2s var(--ease-out);
+	}
+
+	.dd {
+		position: relative;
+		display: flex;
+		align-items: center;
+		height: 100%;
+	}
+	.dd-panel {
+		position: absolute;
+		top: calc(100% - 6px);
+		left: -8px;
+		display: grid;
+		gap: 2px;
+		min-width: 300px;
+		padding: 8px;
+		border-radius: 10px;
+		background: #111110;
+		box-shadow:
+			inset 0 0 0 1px var(--line-strong),
+			0 24px 48px rgba(0, 0, 0, 0.55);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(-4px);
+		transition:
+			opacity 0.18s var(--ease-out),
+			transform 0.18s var(--ease-out),
+			visibility 0s linear 0.18s;
+	}
+	.dd-panel.wide {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+		min-width: 640px;
+	}
+	.dd[data-open] .dd-panel,
+	.dd:focus-within .dd-panel {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		transition-delay: 0s;
+	}
+	@media (hover: hover) {
+		.dd:hover .dd-panel {
+			opacity: 1;
+			visibility: visible;
+			transform: none;
+			transition-delay: 0s;
+		}
+		.dd:hover .dd-btn svg {
+			transform: rotate(180deg);
+		}
+	}
+	.dd[data-open] .dd-btn svg {
+		transform: rotate(180deg);
+	}
+	.dd-group {
+		display: grid;
+		align-content: start;
+		gap: 2px;
+	}
+	/* El nombre siempre se escribe "BootLab", también en las etiquetas en mayúsculas. */
+	.dd-label.name {
+		text-transform: none;
+	}
+	.dd-label {
+		padding: 8px 10px 6px;
+		font-size: 11px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	.dd-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 10px;
+		border-radius: 8px;
+		text-decoration: none;
+		transition: background-color 0.15s var(--ease-out);
+	}
+	.dd-item:hover,
+	.dd-item:focus-visible,
+	.dd-item[aria-current='page'] {
+		background: rgba(255, 255, 255, 0.05);
+	}
+	.dd-icon {
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 7px;
+		color: var(--lime);
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+		background: var(--bg);
+	}
+	.dd-item strong {
+		display: block;
+		font-size: 14.5px;
+		font-weight: 500;
 		color: var(--text);
 	}
-	.cta {
-		height: 44px;
-		padding: 0 24px;
+	.dd-item small {
+		display: block;
+		margin-top: 2px;
+		font-size: 13px;
+		line-height: 1.35;
+		color: var(--muted);
 	}
+
 	.actions {
 		display: flex;
 		align-items: center;
 		gap: 10px;
+		margin-left: auto;
 	}
+	.actions .btn {
+		min-height: 36px;
+		padding: 0 14px;
+		font-size: 14px;
+	}
+	.talk svg {
+		width: 17px;
+		height: 17px;
+	}
+
+	/* Menu movil */
+	.mnav {
+		display: none;
+		position: relative;
+	}
+	.mnav summary {
+		display: grid;
+		place-content: center;
+		gap: 5px;
+		width: 38px;
+		height: 34px;
+		border-radius: 6px;
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+		cursor: pointer;
+		list-style: none;
+	}
+	.mnav summary::-webkit-details-marker {
+		display: none;
+	}
+	.mnav summary span {
+		display: block;
+		width: 16px;
+		height: 1.5px;
+		background: var(--text);
+		transition: transform 0.2s var(--ease-out);
+	}
+	.mnav[open] summary span:first-child {
+		transform: translateY(3.25px) rotate(45deg);
+	}
+	.mnav[open] summary span:last-child {
+		transform: translateY(-3.25px) rotate(-45deg);
+	}
+	/* El blur del encabezado crea un bloque contenedor: el panel se mide desde el encabezado. */
+	.mpanel {
+		position: fixed;
+		top: 100%;
+		left: 0;
+		right: 0;
+		height: calc(100dvh - 64px);
+		overflow-y: auto;
+		padding: 16px var(--gutter) 48px;
+		background: var(--bg);
+		border-top: 1px solid var(--line);
+	}
+	.mgroup {
+		display: grid;
+		padding: 12px 0;
+		border-bottom: 1px solid var(--line);
+	}
+	.mgroup .dd-label {
+		padding-inline: 0;
+	}
+	.mgroup a {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 12px 0;
+		font-size: 17px;
+		color: var(--text);
+		text-decoration: none;
+	}
+	.mgroup a :global(.icon) {
+		color: var(--lime);
+	}
+
 	@media (max-width: 1023px) {
-		.desktop-nav {
+		.nav {
 			display: none;
 		}
-		.header-inner {
-			height: 72px;
-			padding-inline: 20px;
-		}
-	}
-	@media (max-width: 380px) {
-		.cta {
-			padding: 0 16px;
-		}
-		.brand span {
-			font-size: 26px;
+		.mnav {
+			display: block;
 		}
 	}
 </style>
