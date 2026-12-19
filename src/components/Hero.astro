@@ -1,47 +1,27 @@
 ---
-import { hero } from '../data/content';
-import { HERO, PETAL_POINTS, cloverPixels, cloverTransform, heroTraces } from '../lib/circuits';
+import { hero, rails } from '../data/content';
+import { PETAL_POINTS, cloverPixels } from '../lib/circuits';
 
-const traces = Object.values(heroTraces());
-const pixels = cloverPixels();
+const clover = JSON.stringify({ petal: PETAL_POINTS, pixels: cloverPixels() });
+const railData = JSON.stringify(rails);
 ---
 
-<section id="inicio" class="hero stage" aria-labelledby="hero-title">
-	<svg
-		class="circuits"
-		viewBox={`0 0 ${HERO.width} ${HERO.height}`}
-		aria-hidden="true"
-		focusable="false"
-	>
-		<defs>
-			<linearGradient id="hero-trace-fade" gradientUnits="userSpaceOnUse" x1="0" y1="440" x2="0" y2={HERO.height}>
-				<stop offset="0" stop-color="#c8ff2f" stop-opacity="1"></stop>
-				<stop offset="1" stop-color="#c8ff2f" stop-opacity="0.45"></stop>
-			</linearGradient>
-		</defs>
-		<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-			{traces.map((d) => <path d={d} stroke="#c8ff2f" stroke-opacity="0.1" stroke-width="10" />)}
-			{traces.map((d) => <path d={d} stroke="url(#hero-trace-fade)" stroke-width="3" />)}
-		</g>
-		<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#c8ff2f" stroke-width="3.5">
-			{traces.map((d, i) => <path class="pulse" style={`animation-delay: -${i * 4}s`} pathLength="1000" d={d} />)}
-		</g>
-		<g transform={cloverTransform} fill="#c8ff2f">
-			<polygon points={PETAL_POINTS}></polygon>
-			<polygon transform="rotate(-90)" points={PETAL_POINTS}></polygon>
-			<polygon transform="rotate(180)" points={PETAL_POINTS}></polygon>
-			{pixels.map((p) => <rect x={p.x} y={p.y} width={p.width} height={p.height} fill-opacity={p.opacity} />)}
-		</g>
-	</svg>
+<section id="inicio" class="hero" aria-labelledby="hero-title" data-hero3d data-clover={clover} data-rails={railData}>
+	<div class="scene" aria-hidden="true">
+		<img class="fallback" src="/favicon.svg" alt="" width="98" height="120" />
+		<canvas data-scene></canvas>
+		<div class="fade"></div>
+	</div>
+	<div class="rail-tip" data-rail-tip data-show="false" aria-hidden="true">
+		<i></i>
+		<div class="card"><strong></strong><span></span></div>
+	</div>
 
-	<span class="rail" aria-hidden="true"><i class="ring"></i><i class="line"></i></span>
-	<div class="copy">
-		<img class="mobile-mark" src="/favicon.svg" alt="" width="98" height="120" />
-		<p class="eyebrow mono">{hero.eyebrow}</p>
-		<h1 id="hero-title">{hero.title}</h1>
-		<p class="intro">
-			{hero.intro.map((part) => ('strong' in part ? <strong>{part.text}</strong> : part.text))}
-		</p>
+	<div class="wrap copy">
+		<h1 id="hero-title">
+			{hero.title.map((line) => <span>{line}</span>)}
+		</h1>
+		<p class="lead">{hero.lead}</p>
 		<div class="actions">
 			<a class="btn btn-lime" href={hero.primary.href}>{hero.primary.label}</a>
 			<a class="btn btn-ghost" href={hero.secondary.href}>{hero.secondary.label}</a>
@@ -49,169 +29,162 @@ const pixels = cloverPixels();
 	</div>
 </section>
 
+<script>
+	const section = document.querySelector<HTMLElement>('[data-hero3d]');
+	if (section) {
+		import('../scripts/hero3d')
+			.then(({ mountHero }) => mountHero(section))
+			.catch(() => {
+				/* Sin WebGL o sin red: queda el trebol estatico. */
+			});
+	}
+</script>
+
 <style>
 	.hero {
-		aspect-ratio: 1440 / 900;
-		/* El marco del diseno incluye la cabecera (88px): el hero sube por debajo de ella. */
-		margin-top: -88px;
+		position: relative;
+		isolation: isolate;
+		min-height: clamp(680px, calc(100svh - 64px), 940px);
+		display: flex;
+		align-items: flex-end;
+		overflow: hidden;
 	}
-	.circuits {
+	.scene {
 		position: absolute;
 		inset: 0;
+		z-index: -1;
+	}
+	canvas {
+		display: block;
 		width: 100%;
 		height: 100%;
+		opacity: 0;
+		transition: opacity 1.2s var(--ease-out);
+	}
+	:global(.is-3d) canvas {
+		opacity: 1;
+	}
+	.fallback {
+		position: absolute;
+		left: 31%;
+		top: 42%;
+		height: 240px;
+		width: auto;
+		transform: translate(-50%, -50%);
+		transition: opacity 0.6s var(--ease-out);
+	}
+	:global(.is-3d) .fallback {
+		opacity: 0;
+	}
+	.fade {
+		position: absolute;
+		inset: 0;
 		pointer-events: none;
-	}
-	.pulse {
-		stroke-dasharray: 16 984;
-		animation: flow 12s linear infinite;
-	}
-	@keyframes flow {
-		from {
-			stroke-dashoffset: 1000;
-		}
-		to {
-			stroke-dashoffset: 0;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.pulse {
-			display: none;
-		}
+		background:
+			linear-gradient(0deg, var(--bg) 6%, rgba(10, 10, 10, 0.7) 22%, transparent 48%),
+			linear-gradient(90deg, var(--bg) 0%, transparent 14%, transparent 86%, var(--bg) 100%);
 	}
 
 	.copy {
-		position: absolute;
-		left: 54.1667%;
-		top: 16.6667%;
-		width: 25.694%;
-	}
-	.mobile-mark {
-		display: none;
-	}
-	.eyebrow {
-		font-size: clamp(11px, 0.9cqw, 13px);
-		color: var(--muted);
-		margin-bottom: 1.25cqw;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 22px;
+		padding-bottom: clamp(56px, 9vh, 96px);
+		text-align: right;
 	}
 	h1 {
+		display: flex;
+		flex-direction: column;
 		font-family: var(--font-display);
-		font-weight: 400;
-		text-transform: uppercase;
-		font-size: clamp(34px, 4.444cqw, 64px);
-		line-height: 0.96;
+		font-weight: 500;
+		font-size: clamp(48px, 7vw, 96px);
+		line-height: 0.92;
+		letter-spacing: -0.045em;
 		color: var(--text);
-		margin-bottom: 1.667cqw;
 	}
-	.intro {
-		font-size: clamp(14px, 1.25cqw, 18px);
-		line-height: 1.55;
-		margin-bottom: 2.2cqw;
-	}
-	.intro strong {
-		color: var(--text);
-		font-weight: 600;
+	.copy .lead {
+		max-width: 34rem;
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: flex-end;
 		gap: 12px;
+		margin-top: 4px;
 	}
 
-	.rail {
-		display: none;
+	/* Etiqueta del riel bajo el puntero */
+	.rail-tip {
+		position: absolute;
+		left: 0;
+		top: 0;
+		z-index: 2;
+		pointer-events: none;
+		opacity: 0;
+		transition:
+			opacity 0.25s var(--ease-out),
+			transform 0.15s var(--ease-out);
+	}
+	.rail-tip[data-show='true'] {
+		opacity: 1;
+	}
+	.rail-tip i {
+		position: absolute;
+		width: 12px;
+		height: 12px;
+		transform: translate(-50%, -50%) rotate(45deg);
+		background: var(--lime);
+		box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.9);
+	}
+	.rail-tip .card {
+		position: absolute;
+		left: 0;
+		bottom: 22px;
+		transform: translateX(-50%);
+		width: 220px;
+		padding: 12px 14px;
+		border-radius: 6px;
+		background: rgba(15, 15, 14, 0.94);
+		box-shadow:
+			inset 0 0 0 1px var(--line-strong),
+			0 12px 32px rgba(0, 0, 0, 0.5);
+	}
+	.rail-tip strong {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		font-weight: 500;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--lime);
+	}
+	.rail-tip span {
+		display: block;
+		margin-top: 6px;
+		font-size: 13.5px;
+		line-height: 1.4;
+		color: var(--body);
 	}
 
-	/* Escritorio estrecho: el texto se ensancha dentro del recuadro que forman los carriles */
-	@media (max-width: 1249px) {
-		.copy {
-			left: 52%;
-			width: 27.5%;
-		}
-		.actions .btn {
-			height: 44px;
-			padding: 0 18px;
-			font-size: 14px;
-		}
-	}
-
-	/* Compacto: el trebol queda arriba y un carril baja por la izquierda */
-	@media (max-width: 1023px) {
+	@media (max-width: 899px) {
 		.hero {
-			aspect-ratio: auto;
-			margin-top: 0;
-			padding: 24px 20px 40px var(--rail-pad);
-			overflow: hidden;
+			min-height: 760px;
 		}
-		.circuits {
-			display: none;
+		.fallback {
+			left: 50%;
+			top: 30%;
+			height: 180px;
 		}
 		.copy {
-			position: static;
-			width: auto;
-			max-width: 36rem;
+			align-items: flex-start;
+			text-align: left;
 		}
-		.mobile-mark {
-			display: block;
-			height: clamp(110px, 24vw, 170px);
-			width: auto;
-			margin: 12px 0 28px;
+		.actions {
+			justify-content: flex-start;
 		}
-		.rail {
-			position: absolute;
-			left: var(--rail);
-			top: 0;
-			bottom: 0;
-			display: block;
-		}
-		.rail .ring {
-			position: absolute;
-			left: 0;
-			top: 92px;
-			width: 14px;
-			height: 14px;
-			border-radius: 50%;
-			border: 3px solid var(--lime);
-			background: var(--bg);
-			transform: translate(-50%, -50%);
-		}
-		.rail .line {
-			position: absolute;
-			left: 0;
-			top: 92px;
-			bottom: 0;
-			width: 3px;
-			transform: translateX(-50%);
-			background: rgba(200, 255, 47, 0.45);
-			box-shadow: 0 0 0 3.5px rgba(200, 255, 47, 0.08);
-		}
-		.eyebrow {
-			font-size: 13px;
-			margin-bottom: 14px;
-		}
-		/* Tablet: el trebol pasa a la derecha del texto */
-		@media (min-width: 700px) {
-			.copy {
-				max-width: 56%;
-			}
-			.mobile-mark {
-				position: absolute;
-				right: 48px;
-				top: 48px;
-				height: clamp(200px, 30vw, 300px);
-				margin: 0;
-			}
-			.hero {
-				padding-top: 56px;
-			}
-		}
-		h1 {
-			font-size: clamp(40px, 9vw, 64px);
-			margin-bottom: 20px;
-		}
-		.intro {
-			font-size: 17px;
-			margin-bottom: 28px;
+		.fade {
+			background: linear-gradient(0deg, var(--bg) 30%, rgba(10, 10, 10, 0.6) 48%, transparent 66%);
 		}
 	}
 </style>

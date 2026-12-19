@@ -1,0 +1,114 @@
+---
+/** Cierre de la portada: diagnóstico gratis por WhatsApp con el mensaje ya escrito. */
+import { home, site, diagnosisHref } from '../data/content';
+
+const { title, lead, button, note } = home.contact;
+---
+
+<section id="contacto" class="contact" aria-labelledby="contact-title">
+	<div class="wrap">
+		<div class="panel" data-reveal>
+			<div class="copy">
+				<h2 id="contact-title">{title}</h2>
+				<p>{lead}</p>
+			</div>
+			<div class="chat">
+				<div class="bubble">
+					{site.diagnosis}
+				</div>
+				<a class="send" href={diagnosisHref} target="_blank" rel="noopener noreferrer">
+					<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+						<path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+						<path d="M9.1 8.4c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.3.6-.1.8-.9 1.6-1.7 1.6-2.8 0-6.2-3.3-6.2-6.1 0-.6.1-1.1.3-1.6z" fill="currentColor"></path>
+					</svg>
+					{button}
+					<span class="sr-only">(abre WhatsApp)</span>
+				</a>
+				<small class="note">{note}</small>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.contact {
+		padding-block: clamp(72px, 9vw, 120px);
+	}
+	.panel {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		align-items: center;
+		gap: 40px 64px;
+		padding: clamp(28px, 5vw, 64px);
+		border-radius: 24px;
+		background: var(--lime);
+		color: var(--bg);
+	}
+	/* El anillo de foco global es lima: sobre el panel lima se dibuja en negro. */
+	.panel :focus-visible {
+		outline-color: var(--bg);
+	}
+	.copy {
+		display: grid;
+		gap: 16px;
+	}
+	h2 {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: clamp(40px, 5.2vw, 72px);
+		line-height: 0.96;
+		letter-spacing: -0.04em;
+	}
+	.copy p {
+		max-width: 30rem;
+		font-size: 18px;
+		line-height: 1.5;
+	}
+	.chat {
+		display: grid;
+		gap: 12px;
+	}
+	.bubble {
+		justify-self: end;
+		max-width: 400px;
+		padding: 12px 14px 8px;
+		border-radius: 14px 14px 4px 14px;
+		background: rgba(255, 255, 255, 0.6);
+		font-size: 16px;
+		line-height: 1.45;
+	}
+	.send {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		min-height: 56px;
+		border-radius: 12px;
+		background: var(--bg);
+		color: var(--lime);
+		font-weight: 600;
+		font-size: 16px;
+		text-decoration: none;
+		transition: transform 0.2s var(--ease-out);
+	}
+	.send:hover {
+		transform: translateY(-1px);
+	}
+	.send svg {
+		width: 20px;
+		height: 20px;
+	}
+	.note {
+		text-align: center;
+		font-size: 13px;
+		opacity: 0.7;
+	}
+	@media (max-width: 860px) {
+		.panel {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.bubble {
+			justify-self: stretch;
+		}
+	}
+</style>

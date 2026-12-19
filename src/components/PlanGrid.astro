@@ -1,0 +1,132 @@
+---
+import type { Plan } from '../data/catalog';
+
+interface Props {
+	plans: Plan[];
+	/** Destino del boton de cada plan. */
+	cta?: { label: string; href: string };
+}
+const { plans, cta = { label: 'Cotizar', href: '#contacto' } } = Astro.props;
+---
+
+<ul class="plans">
+	{
+		plans.map((plan, i) => (
+			<li class:list={['plan', { featured: plan.featured }]} data-reveal style={`--d: ${(i % 3) * 0.06}s`}>
+				{plan.featured && <span class="badge mono">Más elegida</span>}
+				<h3>{plan.name}</h3>
+				<p class="price">
+					<span>{plan.price}</span>
+					{plan.recurring && <small>{plan.recurring}</small>}
+				</p>
+				<p class="desc">{plan.desc}</p>
+				<a class="go mono" href={cta.href}>
+					{cta.label}
+					<span aria-hidden="true">→</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.plans {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+		padding: 0;
+		list-style: none;
+	}
+	.plan {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 26px 24px 22px;
+		border-radius: 10px;
+		background: var(--raised);
+		box-shadow: inset 0 0 0 1px var(--line);
+		transition: box-shadow 0.25s var(--ease-out);
+	}
+	.plan:hover {
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+	}
+	.plan.featured {
+		background:
+			radial-gradient(90% 70% at 100% 0%, rgba(200, 255, 47, 0.07), transparent 70%),
+			var(--raised);
+		box-shadow: inset 0 0 0 1px var(--lime-dim);
+	}
+	.badge {
+		position: absolute;
+		top: -10px;
+		left: 20px;
+		padding: 4px 8px;
+		border-radius: 4px;
+		font-size: 10.5px;
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--bg);
+		background: var(--lime);
+	}
+	h3 {
+		font-size: 18px;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		color: var(--text);
+	}
+	.price {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 10px;
+		font-variant-numeric: tabular-nums;
+	}
+	.price span {
+		font-size: clamp(24px, 2.2vw, 30px);
+		font-weight: 500;
+		letter-spacing: -0.025em;
+		line-height: 1.1;
+		color: var(--text);
+	}
+	.featured .price span {
+		color: var(--lime);
+	}
+	.price small {
+		font-size: 14px;
+		color: var(--body);
+	}
+	.desc {
+		font-size: 15px;
+		line-height: 1.5;
+		color: var(--body);
+	}
+	.go {
+		display: inline-flex;
+		gap: 8px;
+		margin-top: auto;
+		padding-top: 12px;
+		font-size: 12px;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--lime);
+	}
+	.go span {
+		transition: transform 0.25s var(--ease-out);
+	}
+	.go:hover span {
+		transform: translateX(4px);
+	}
+	@media (max-width: 1023px) {
+		.plans {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 599px) {
+		.plans {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

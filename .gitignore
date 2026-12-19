@@ -26,3 +26,13 @@ pnpm-debug.log*
 
 .vercel
 .env*
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+# Impeccable: estado local de hooks y del modo live
+**/.impeccable/hook.cache.json
+.impeccable/live/
+# Taste Skill: capturas de la revisión en navegador
+.taste-skill/
+# Playwright: reportes y resultados de tests
+test-results/
+playwright-report/

@@ -1,0 +1,179 @@
+---
+/** Hero de la portada: manto de partículas a pantalla casi completa con el trébol que rompe la cima. */
+import { home, diagnosisHref } from '../data/content';
+import { PETAL_POINTS, cloverPixels } from '../lib/circuits';
+
+const clover = JSON.stringify({ petal: PETAL_POINTS, pixels: cloverPixels() });
+const { hero } = home;
+---
+
+<section id="inicio" class="hero" aria-labelledby="hero-title" data-mantle data-clover={clover}>
+	<div class="scene" aria-hidden="true">
+		<canvas data-mantle-canvas></canvas>
+	</div>
+	<div class="frame" aria-hidden="true"></div>
+
+	<div class="wrap copy">
+		<p class="badge">
+			<span class="dot" aria-hidden="true"></span>
+			<span>{hero.badgeNote}</span>
+		</p>
+		<h1 id="hero-title">
+			{hero.title.map((line) => <span>{line}</span>)}
+		</h1>
+		<p class="lead">{hero.lead}</p>
+		<div class="actions">
+			<a class="btn btn-lime" href={diagnosisHref} target="_blank" rel="noopener noreferrer">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+				</svg>
+				{hero.primary}
+				<span class="sr-only">(abre WhatsApp)</span>
+			</a>
+			<a class="btn btn-ghost" href={hero.secondary.href}>{hero.secondary.label}</a>
+		</div>
+	</div>
+</section>
+
+<script>
+	const section = document.querySelector<HTMLElement>('[data-mantle]');
+	if (section) {
+		// three.js (unos 130 kB) se carga cuando el navegador queda libre, fuera del camino crítico.
+		const load = () =>
+			import('../scripts/mantle')
+				.then(({ mountMantle }) => mountMantle(section))
+				.catch((error) => {
+					/* Sin WebGL: queda el degradado de fondo y el texto. */
+					if (import.meta.env.DEV) console.error(error);
+				});
+		if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1200 });
+		else setTimeout(load, 200);
+	}
+</script>
+
+<style>
+	.hero {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		align-items: flex-end;
+		min-height: max(640px, calc(100svh - 64px));
+		overflow: hidden;
+		background:
+			radial-gradient(90% 50% at 50% 110%, rgba(200, 255, 47, 0.2), transparent 70%),
+			linear-gradient(180deg, #000 0%, #000 44%, #0b2600 58%, #1d5400 74%, #2b7300 100%);
+	}
+	.scene {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		mask-image: linear-gradient(#000 82%, transparent);
+	}
+	canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	/* Líneas verticales del marco, como guías de la retícula. */
+	.frame {
+		position: absolute;
+		inset: 0 max(var(--gutter), calc((100% - var(--page)) / 2));
+		z-index: -1;
+		border-inline: 1px solid rgba(255, 255, 255, 0.06);
+		pointer-events: none;
+	}
+	/* Sombra suave detrás del bloque de texto para que el párrafo no compita con las cuentas. */
+	.copy::before {
+		content: '';
+		position: absolute;
+		inset: -80px -120px -40px -160px;
+		z-index: -1;
+		background: radial-gradient(60% 65% at 30% 60%, rgba(10, 10, 10, 0.5), transparent 75%);
+		pointer-events: none;
+	}
+	.copy {
+		position: relative;
+		display: grid;
+		justify-items: start;
+		gap: 22px;
+		padding-block: 0 clamp(40px, 7vh, 72px);
+		padding-inline: clamp(0px, 2vw, 32px);
+	}
+	.badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 6px 12px;
+		border-radius: 6px;
+		background: rgba(10, 10, 10, 0.55);
+		box-shadow: inset 0 0 0 1px rgba(200, 255, 47, 0.28);
+		backdrop-filter: blur(6px);
+		font-size: 14px;
+		color: var(--text);
+	}
+	.dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--lime);
+		box-shadow: 0 0 0 4px rgba(200, 255, 47, 0.16);
+	}
+	h1 {
+		display: grid;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: clamp(38px, 6vw, 88px);
+		line-height: 0.98;
+		letter-spacing: -0.045em;
+		color: var(--text);
+		text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+	}
+	.lead {
+		max-width: 560px;
+		font-size: 17px;
+		line-height: 1.55;
+		color: rgba(243, 244, 238, 0.82);
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.actions .btn-ghost {
+		box-shadow: inset 0 0 0 1px rgba(243, 244, 238, 0.35);
+		background: rgba(0, 0, 0, 0.25);
+	}
+	.actions svg {
+		width: 17px;
+		height: 17px;
+	}
+	@media (max-width: 760px) {
+		.hero {
+			min-height: max(620px, calc(100svh - 64px));
+		}
+		.frame {
+			display: none;
+		}
+		.badge {
+			font-size: 12.5px;
+		}
+		.copy {
+			gap: 18px;
+		}
+		.lead {
+			font-size: 16px;
+		}
+		/* En móvil el secundario pasa a enlace de texto para que ambas acciones quepan en una fila. */
+		.actions {
+			align-items: center;
+			gap: 6px 18px;
+		}
+		.actions .btn-ghost {
+			min-height: 0;
+			padding: 0;
+			box-shadow: none;
+			text-decoration: underline;
+			text-underline-offset: 4px;
+		}
+	}
+</style>

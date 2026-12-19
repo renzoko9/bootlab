@@ -1,30 +1,21 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Hero from '../components/Hero.astro';
-import Track from '../components/Track.astro';
-import Branches from '../components/Branches.astro';
-import Why from '../components/Why.astro';
-import Products from '../components/Products.astro';
-import Method from '../components/Method.astro';
-import Contact from '../components/Contact.astro';
+import Site from '../layouts/Site.astro';
+import HomeHero from '../components/HomeHero.astro';
+import Proof from '../components/Proof.astro';
+import HomeServices from '../components/HomeServices.astro';
+import HomeProcess from '../components/HomeProcess.astro';
+import HomeWhy from '../components/HomeWhy.astro';
+import HomeTeam from '../components/HomeTeam.astro';
+import HomeContact from '../components/HomeContact.astro';
+import { meta } from '../data/content';
 ---
 
-<Layout
-	title="BOOTLAB | Laboratorio de software"
-	description="Convertimos tu operación en software: productos para industrias concretas y soluciones a medida, todos impulsados con IA."
->
-	<Header />
-	<main>
-		<Hero />
-		<Track>
-			<Branches />
-			<Why />
-			<Products />
-			<Method />
-		</Track>
-		<Contact />
-	</main>
-	<Footer />
-</Layout>
+<Site title={meta.title} description={meta.description}>
+	<HomeHero />
+	<Proof afterHero />
+	<HomeServices />
+	<HomeProcess />
+	<HomeTeam />
+	<HomeWhy />
+	<HomeContact />
+</Site>

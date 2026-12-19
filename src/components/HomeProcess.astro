@@ -1,0 +1,424 @@
+---
+/**
+ * "Cómo trabajamos" en la portada: un riel de puntos une los cuatro pasos y una luz lima lo recorre;
+ * cada estación se enciende al pasar y tiene su propia escena (mismo lenguaje que el bento de servicios).
+ * Usa los textos de `method` y `steps`; /nosotros y las páginas de servicio siguen con Method.astro.
+ */
+import { method, steps } from '../data/content';
+
+const scan = Array.from({ length: 11 * 5 }, (_, i) => ({ x: 26 + (i % 11) * 21, y: 30 + Math.floor(i / 11) * 21, hot: [13, 26, 38, 47].includes(i) }));
+const pulse = Array.from({ length: 24 }, (_, i) => {
+	const x = 20 + i * 9.6;
+	const beat = i === 10 ? -34 : i === 11 ? 26 : i === 12 ? -14 : 0;
+	return { x, y: 82 + beat + Math.sin(i * 0.9) * 2.5 };
+});
+const orbit = Array.from({ length: 10 }, (_, i) => ({ a: i * 36 }));
+---
+
+<section class="process" aria-labelledby="process-title">
+	<div class="wrap">
+		<div class="head" data-reveal>
+			<h2 id="process-title" class="h2">{method.title}</h2>
+			<p class="lead">{method.lead}</p>
+		</div>
+
+		<div class="track-wrap">
+		<span class="rail" aria-hidden="true"><span class="light"></span></span>
+		<ol class="track">
+			{
+				steps.map((step, i) => (
+					<li class="station" data-reveal style={`--d: ${i * 0.08}s; --i: ${i}`}>
+						<span class="node" aria-hidden="true" />
+						<div class="card">
+							<div class="scene" aria-hidden="true">
+								{i === 0 && (
+									<svg viewBox="0 0 260 150">
+										{scan.map((d) => (
+											<circle cx={d.x} cy={d.y} r="3.2" class:list={['sdot', { hot: d.hot }]} />
+										))}
+										<g class="lens">
+											<circle cx="0" cy="0" r="22" />
+											<path d="M16 16 L28 28" />
+										</g>
+									</svg>
+								)}
+								{i === 1 && (
+									<svg viewBox="0 0 260 150">
+										{[0, 1, 2, 3].map((k) => (
+											<rect x={70 + (k % 2) * 6} y={112 - k * 26} width="120" height="20" rx="5" class="block" style={`--k:${k}`} />
+										))}
+										{[0, 1, 2].map((k) => (
+											<circle cx={92 + k * 38} cy={18} r="3" class="spark" style={`--k:${k}`} />
+										))}
+									</svg>
+								)}
+								{i === 2 && (
+									<svg viewBox="0 0 260 150">
+										<line x1="14" x2="246" y1="82" y2="82" class="base" />
+										{pulse.map((p, k) => (
+											<circle cx={p.x} cy={p.y} r="3.4" class="beat" style={`--k:${k}`} />
+										))}
+										<g class="live">
+											<rect x="170" y="16" width="74" height="24" rx="12" />
+											<circle cx="184" cy="28" r="3.5" />
+											<text x="193" y="32">Estable</text>
+										</g>
+									</svg>
+								)}
+								{i === 3 && (
+									<svg viewBox="0 0 260 150">
+										<circle cx="130" cy="75" r="52" class="ring" />
+										<g class="orbit">
+											{orbit.map((o) => (
+												<circle cx={130 + Math.cos((o.a * Math.PI) / 180) * 52} cy={75 + Math.sin((o.a * Math.PI) / 180) * 52} r="3.4" class="odot" />
+											))}
+										</g>
+										<image href="/favicon.svg" x="108" y="48" width="44" height="54" />
+									</svg>
+								)}
+							</div>
+							<span class="num">{step.number}</span>
+							<h3>{step.title}</h3>
+							<p>{step.body}</p>
+							<span class="tag">{step.tag}</span>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+		</div>
+	</div>
+</section>
+
+<style>
+	.process {
+		padding-block: clamp(72px, 8vw, 112px);
+		border-top: 1px solid var(--line);
+	}
+	.head {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		align-items: end;
+		gap: 20px 72px;
+		margin-bottom: 56px;
+	}
+
+	.track-wrap {
+		--cycle: 8s;
+		position: relative;
+	}
+	.track {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 14px;
+		padding: 0;
+		list-style: none;
+	}
+	/* Riel de puntos con una luz que lo recorre */
+	.rail {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 7px;
+		height: 2px;
+		background-image: radial-gradient(circle, #3a3a36 1px, transparent 1.5px);
+		background-size: 8px 2px;
+		overflow: hidden;
+	}
+	.light {
+		position: absolute;
+		top: 0;
+		left: -20%;
+		width: 20%;
+		height: 100%;
+		background: linear-gradient(90deg, transparent, var(--lime), transparent);
+		filter: drop-shadow(0 0 6px rgba(200, 255, 47, 0.8));
+		animation: travel var(--cycle) linear infinite;
+	}
+	@keyframes travel {
+		to {
+			left: 100%;
+		}
+	}
+	.station {
+		position: relative;
+		display: grid;
+		gap: 22px;
+	}
+	.node {
+		position: relative;
+		z-index: 1;
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		background: var(--bg);
+		box-shadow: inset 0 0 0 2px #3a3a36;
+		animation: station var(--cycle) linear infinite;
+		animation-delay: calc(var(--i) * var(--cycle) / 4.6);
+	}
+	@keyframes station {
+		0%,
+		16% {
+			background: var(--lime);
+			box-shadow:
+				inset 0 0 0 2px var(--lime),
+				0 0 0 6px rgba(200, 255, 47, 0.15);
+		}
+		30%,
+		100% {
+			background: var(--bg);
+			box-shadow: inset 0 0 0 2px #3a3a36;
+		}
+	}
+	.card {
+		display: grid;
+		align-content: start;
+		gap: 8px;
+		height: 100%;
+		padding: 18px 22px 24px;
+		border-radius: 18px;
+		background:
+			radial-gradient(120% 80% at 50% 0%, rgba(200, 255, 47, 0.05), transparent 60%),
+			var(--raised);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.scene {
+		height: 150px;
+		margin-bottom: 8px;
+	}
+	.scene svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		font-family: var(--font-sans);
+	}
+	.num {
+		font-size: 13px;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--lime);
+	}
+	h3 {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 22px;
+		letter-spacing: -0.03em;
+		color: var(--text);
+	}
+	.card p {
+		font-size: 15px;
+		line-height: 1.5;
+	}
+	.tag {
+		justify-self: start;
+		margin-top: 8px;
+		padding: 4px 10px;
+		border-radius: 999px;
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--text);
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+	}
+	.station:first-of-type .tag {
+		background: var(--lime);
+		color: var(--bg);
+		box-shadow: none;
+	}
+
+	/* 01 Diagnóstico: la lupa recorre la rejilla y descubre los puntos calientes */
+	.sdot {
+		fill: #2e2e2b;
+	}
+	.sdot.hot {
+		fill: var(--lime);
+		animation: hot 4s ease-in-out infinite;
+	}
+	@keyframes hot {
+		0%,
+		20% {
+			opacity: 0.25;
+		}
+		45%,
+		100% {
+			opacity: 1;
+		}
+	}
+	.lens circle {
+		fill: rgba(200, 255, 47, 0.06);
+		stroke: var(--text);
+		stroke-width: 2;
+	}
+	.lens path {
+		stroke: var(--text);
+		stroke-width: 3;
+		stroke-linecap: round;
+	}
+	.lens {
+		animation: lens 4s ease-in-out infinite;
+	}
+	@keyframes lens {
+		0% {
+			transform: translate(40px, 45px);
+		}
+		50% {
+			transform: translate(200px, 90px);
+		}
+		100% {
+			transform: translate(40px, 45px);
+		}
+	}
+
+	/* 02 Construcción: bloques que se apilan por entregas */
+	.block {
+		fill: #161615;
+		stroke: #3a3a36;
+		animation: stack 4.8s var(--ease-out) infinite;
+		animation-delay: calc(var(--k) * 0.35s);
+	}
+	.block:nth-of-type(4) {
+		fill: var(--lime);
+		stroke: var(--lime);
+	}
+	@keyframes stack {
+		0% {
+			opacity: 0;
+			transform: translateY(-18px);
+		}
+		18%,
+		85% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+		100% {
+			opacity: 0;
+			transform: translateY(0);
+		}
+	}
+	.spark {
+		fill: var(--lime);
+		animation: spark 2.4s ease-in-out infinite;
+		animation-delay: calc(var(--k) * 0.3s);
+	}
+	@keyframes spark {
+		50% {
+			opacity: 0.2;
+		}
+	}
+
+	/* 03 Operación: un pulso estable que sigue */
+	.base {
+		stroke: #1f1f1d;
+	}
+	.beat {
+		fill: var(--lime);
+		animation: beat 2.4s linear infinite;
+		animation-delay: calc(var(--k) * 0.1s);
+	}
+	@keyframes beat {
+		0%,
+		100% {
+			opacity: 0.2;
+		}
+		10% {
+			opacity: 1;
+		}
+		40% {
+			opacity: 0.35;
+		}
+	}
+	.live rect {
+		fill: #161615;
+		stroke: #2e2e2b;
+	}
+	.live circle {
+		fill: var(--lime);
+	}
+	.live text {
+		fill: var(--text);
+		font-size: 12px;
+	}
+
+	/* 04 Producto: el trébol con puntos en órbita */
+	.ring {
+		fill: none;
+		stroke: #262624;
+		stroke-dasharray: 2 6;
+	}
+	.odot {
+		fill: var(--lime);
+	}
+	.orbit {
+		transform-origin: 130px 75px;
+		animation: orbit 12s linear infinite;
+	}
+	@keyframes orbit {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.process * {
+			animation: none !important;
+		}
+		.light {
+			display: none;
+		}
+	}
+
+	@media (max-width: 1099px) {
+		.track {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 28px 14px;
+		}
+		.rail,
+		.node {
+			display: none;
+		}
+	}
+	/* En móvil el riel pasa a ser vertical, a la izquierda de las tarjetas */
+	@media (max-width: 760px) {
+		.head {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.track {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 16px;
+			padding-left: 30px;
+		}
+		.rail {
+			display: block;
+			left: 7px;
+			right: auto;
+			top: 8px;
+			bottom: 8px;
+			width: 2px;
+			height: auto;
+			background-size: 2px 8px;
+		}
+		.light {
+			left: 0;
+			top: -20%;
+			width: 100%;
+			height: 20%;
+			background: linear-gradient(180deg, transparent, var(--lime), transparent);
+			animation-name: travel-down;
+		}
+		@keyframes travel-down {
+			to {
+				top: 100%;
+			}
+		}
+		.station {
+			gap: 0;
+		}
+		.node {
+			display: block;
+			position: absolute;
+			left: -30px;
+			top: 18px;
+		}
+	}
+</style>

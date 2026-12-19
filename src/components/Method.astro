@@ -1,165 +1,136 @@
 ---
-import { sections, steps } from '../data/content';
-import { LANE_X } from '../lib/circuits';
-import SectionIntro from './SectionIntro.astro';
-
-const { number, id, title, lead } = sections.method;
-
-/** Convierte una coordenada X del diseno base (1440px) a % del ancho del escenario. */
-const pct = (x: number) => `${((x / 1440) * 100).toFixed(3)}%`;
-
-/**
- * Cada paso se engancha a un carril con un nodo y un tramo corto hacia su texto.
- * `text` es el borde izquierdo del texto y `end` donde termina el tramo (diseno base).
- */
-const placements = [
-	{ lane: LANE_X.center, end: 760, text: 776, width: 370 },
-	{ lane: LANE_X.right, end: 1150, text: 770, width: 360 },
-	{ lane: LANE_X.center, end: 684, text: 310, width: 360 },
-	{ lane: LANE_X.left, end: 290, text: 310, width: 360 },
-];
+import { method, steps } from '../data/content';
 ---
 
-<section class="method" aria-labelledby={id}>
-	<SectionIntro {number} {id} {title} {lead} />
+<section class="method" aria-labelledby={method.id}>
+	<div class="wrap">
+		<div class="head" data-reveal>
+			<h2 id={method.id} class="h2">{method.title}</h2>
+			<p class="lead">{method.lead}</p>
+		</div>
 
-	<ol class="steps">
-		{
-			steps.map((step, i) => {
-				const p = placements[i];
-				const from = Math.min(p.lane, p.end);
-				return (
-					<li
-						class:list={['step', { hot: step.highlight }]}
-						data-reveal
-						style={`--lane: ${pct(p.lane)}; --from: ${pct(from)}; --span: ${pct(Math.abs(p.end - p.lane))}; --end: ${pct(p.end)}; --text: ${pct(p.text)}; --width: ${pct(p.width)}`}
-					>
-						<span class="wire" aria-hidden="true">
-							<i class="ring"></i>
-							<i class="stub"></i>
-							<i class="end"></i>
-						</span>
-						<div class="body">
-							<div class="top">
-								<span class="num">{step.number}</span>
-								<h3>{step.title}</h3>
-							</div>
-							<p>{step.body}</p>
-							<span class="tag mono">{step.tag}</span>
-						</div>
+		<ol class="steps">
+			{
+				steps.map((step, i) => (
+					<li class:list={['step', { last: i === steps.length - 1 }]} data-reveal style={`--d: ${i * 0.08}s`}>
+						<span class="node" aria-hidden="true" />
+						<span class="num mono">{step.number}</span>
+						<h3>{step.title}</h3>
+						<p>{step.body}</p>
+						<span class="tag mono">{step.tag}</span>
 					</li>
-				);
-			})
-		}
-	</ol>
+				))
+			}
+		</ol>
+	</div>
 </section>
 
 <style>
 	.method {
-		padding-block: 20px 0;
+		padding-block: clamp(96px, 12vw, 160px);
+		border-top: 1px solid var(--line);
+	}
+	.head {
+		display: grid;
+		gap: 20px;
+		max-width: 44rem;
+	}
+	.h2 {
+		scroll-margin-top: 96px;
 	}
 	.steps {
-		margin-top: 100px;
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 32px;
+		margin-top: 64px;
 		padding: 0;
 		list-style: none;
 	}
+	/* El riel que une los pasos */
+	.steps::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 6px;
+		height: 2px;
+		background: linear-gradient(90deg, var(--line-strong) 0%, var(--line-strong) 72%, var(--lime) 100%);
+	}
 	.step {
 		position: relative;
-		min-height: 150px;
-		margin-bottom: 110px;
-	}
-	.body {
-		margin-left: var(--text);
-		width: var(--width);
-	}
-	.top {
 		display: flex;
-		align-items: center;
-		gap: 14px;
-		height: 44px;
+		flex-direction: column;
+		gap: 10px;
+		padding-top: 36px;
 	}
-	.num {
-		font-family: var(--font-display);
-		font-size: 34px;
-		line-height: 1;
-		color: var(--text);
-	}
-	.hot .num {
-		color: var(--lime);
-	}
-	h3 {
-		font-size: 22px;
-		font-weight: 600;
-		color: var(--text);
-	}
-	.body p {
-		margin: 8px 0 10px;
-		font-size: 16px;
-		line-height: 1.5;
-	}
-	.tag {
-		font-size: 12px;
-		color: var(--muted);
-	}
-
-	/* Nodo en el carril, tramo corto y punta cuadrada hacia el texto */
-	.wire {
+	.node {
 		position: absolute;
-		inset: 0 0 auto 0;
-		height: 44px;
-	}
-	.ring {
-		position: absolute;
-		left: var(--lane);
-		top: 22px;
+		top: 0;
+		left: 0;
 		width: 14px;
 		height: 14px;
 		border-radius: 50%;
-		border: 3px solid var(--lime);
 		background: var(--bg);
-		transform: translate(-50%, -50%);
+		box-shadow: inset 0 0 0 3px var(--line-strong);
 	}
-	.stub {
-		position: absolute;
-		left: var(--from);
-		width: var(--span);
-		top: 21px;
-		height: 2px;
-		background: rgba(200, 255, 47, 0.6);
+	.last .node {
+		box-shadow: inset 0 0 0 3px var(--lime);
 	}
-	.end {
-		position: absolute;
-		left: var(--end);
-		top: 22px;
-		width: 6px;
-		height: 6px;
+	.num {
+		font-size: 12.5px;
+		color: var(--muted);
+	}
+	.last .num {
+		color: var(--lime);
+	}
+	h3 {
+		font-size: 24px;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		color: var(--text);
+	}
+	p {
+		font-size: 15.5px;
+		line-height: 1.5;
+	}
+	.tag {
+		align-self: flex-start;
+		margin-top: 6px;
+		padding: 5px 9px;
+		border-radius: 4px;
+		font-size: 11.5px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--text);
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+	}
+	.last .tag {
+		color: var(--bg);
 		background: var(--lime);
-		transform: translate(-50%, -50%);
+		box-shadow: none;
 	}
-
-	@media (max-width: 1023px) {
-		.method {
-			padding-block: 8px 40px;
-		}
+	@media (max-width: 899px) {
 		.steps {
-			margin-top: 32px;
-			padding-inline: var(--rail-pad) 20px;
+			grid-template-columns: 1fr;
+			gap: 36px;
+			padding-left: 32px;
+		}
+		.steps::before {
+			left: 6px;
+			right: auto;
+			top: 0;
+			bottom: 0;
+			width: 2px;
+			height: auto;
+			background: linear-gradient(180deg, var(--line-strong) 0%, var(--line-strong) 72%, var(--lime) 100%);
 		}
 		.step {
-			min-height: 0;
-			margin-bottom: 36px;
+			padding-top: 0;
 		}
-		/* Un nodo sobre el carril en cada paso; sin tramo lateral */
-		.ring {
-			left: calc(var(--rail) - var(--rail-pad));
-		}
-		.stub,
-		.end {
-			display: none;
-		}
-		.body {
-			margin-left: 0;
-			width: auto;
+		.node {
+			left: -32px;
+			top: 2px;
 		}
 	}
 </style>

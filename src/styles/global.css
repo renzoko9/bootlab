@@ -1,22 +1,24 @@
 :root {
+	/* Marca: lima sobre negro. Los nombres se conservan porque /contacto los usa. */
 	--lime: #c8ff2f;
+	--lime-dim: rgba(200, 255, 47, 0.45);
 	--bg: #0a0a0a;
+	--raised: #0f0f0e;
+	--card: #121211;
 	--text: #f3f4ee;
-	--body: #b5b5ad;
+	--body: #a9aaa3;
 	--muted: #8c8c90;
-	--card: #111110;
-	--line: #2a2a27;
-	--line-strong: #3e3e3e;
-	--font-display: 'Anton', sans-serif;
-	--font-sans: 'Space Grotesk', system-ui, sans-serif;
-	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
-	/* Geometria de los tres carriles, en % del ancho del escenario (diseno base 1440px) */
-	--lane-1: 17.361%;
-	--lane-2: 50%;
-	--lane-3: 82.639%;
-	/* Layout compacto (<1024px): un solo carril a la izquierda */
-	--rail: 16px;
-	--rail-pad: 44px;
+	--line: #1f1f1d;
+	--line-strong: #2e2e2b;
+	/* Títulos: Geist (elegida por el usuario entre 3 propuestas). El wordmark "bootlab" sigue en Bricolage. */
+	--font-display: 'Geist', 'Host Grotesk', system-ui, sans-serif;
+	--font-logo: 'Bricolage Grotesque', 'Host Grotesk', system-ui, sans-serif;
+	--font-sans: 'Host Grotesk', system-ui, sans-serif;
+	/* Antes era JetBrains Mono; el usuario la descartó. El nombre se conserva porque muchas etiquetas lo usan. */
+	--font-mono: 'Host Grotesk', system-ui, sans-serif;
+	--page: 1280px;
+	--gutter: clamp(20px, 4vw, 48px);
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
@@ -28,29 +30,40 @@
 html {
 	scroll-behavior: smooth;
 	background: var(--bg);
+	color-scheme: dark;
 }
 
 body {
 	margin: 0;
-	background-color: var(--bg);
-	background-image: radial-gradient(rgba(200, 255, 47, 0.04) 1px, transparent 1.5px);
-	background-size: 24px 24px;
+	background: var(--bg);
 	color: var(--body);
 	font-family: var(--font-sans);
-	font-size: 16px;
-	line-height: 1.6;
+	font-size: 17px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
 	overflow-x: hidden;
+}
+
+::selection {
+	background: var(--lime);
+	color: var(--bg);
 }
 
 a {
 	color: inherit;
 }
 
+p,
+li {
+	text-wrap: pretty;
+}
+
 h1,
 h2,
 h3,
 p,
-ul {
+ul,
+ol {
 	margin: 0;
 }
 
@@ -59,62 +72,95 @@ ul {
 	outline-offset: 3px;
 }
 
-/* Escenario centrado de 1440px max; todo lo que debe alinearse con los carriles vive dentro */
-.stage {
-	position: relative;
-	width: 100%;
-	max-width: 1440px;
-	margin: 0 auto;
-	container-type: inline-size;
-}
-
-/* Rejilla de 3 columnas cuyos centros coinciden con los carriles */
-.cols {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	column-gap: 6.818%;
-	padding-inline: 4.1667%;
+/* Contenedor de lectura */
+.wrap {
+	width: min(100% - 2 * var(--gutter), var(--page));
+	margin-inline: auto;
 }
 
 .mono {
 	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
 }
 
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Titulares de seccion */
+.h2 {
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: clamp(36px, 4.4vw, 60px);
+	line-height: 1;
+	letter-spacing: -0.04em;
+	color: var(--text);
+	text-wrap: balance;
+}
+.lead {
+	max-width: 40rem;
+	font-size: clamp(17px, 1.4vw, 19px);
+	line-height: 1.5;
+	color: var(--body);
+}
+
+/* Botones: etiquetas cortas en mono, como acciones de una herramienta */
 .btn {
 	display: inline-flex;
 	align-items: center;
-	height: 50px;
-	padding: 0 22px;
-	border-radius: 999px;
-	font-size: 15px;
+	justify-content: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 16px;
+	border-radius: 6px;
+	font-family: var(--font-sans);
+	font-size: 14.5px;
 	font-weight: 600;
+	letter-spacing: -0.005em;
 	text-decoration: none;
 	white-space: nowrap;
+	transition:
+		background-color 0.2s var(--ease-out),
+		box-shadow 0.2s var(--ease-out),
+		color 0.2s var(--ease-out),
+		transform 0.12s var(--ease-out);
+}
+.btn:active {
+	transform: translateY(1px);
 }
 button.btn {
 	border: 0;
-	font-family: inherit;
 	cursor: pointer;
 }
 .btn-lime {
 	background: var(--lime);
 	color: var(--bg);
 }
+.btn-lime:hover {
+	background: #d6ff5e;
+}
 .btn-ghost {
 	background: transparent;
-	box-shadow: inset 0 0 0 1px var(--line-strong);
 	color: var(--text);
-	font-weight: 500;
+	box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.btn-ghost:hover {
+	box-shadow: inset 0 0 0 1px var(--lime-dim);
 }
 
-/* Entrada por scroll: solo si JS esta activo y el usuario no pidio menos movimiento */
+/* Entrada por scroll: solo con JS y si el usuario no pidio menos movimiento */
 @media (prefers-reduced-motion: no-preference) {
 	.js [data-reveal] {
 		opacity: 0;
-		transform: translateY(34px);
+		transform: translateY(24px);
 		transition:
-			opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-			transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+			opacity 0.8s var(--ease-out),
+			transform 0.8s var(--ease-out);
 		transition-delay: var(--d, 0s);
 	}
 	.js [data-reveal].in {

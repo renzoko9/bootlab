@@ -1,0 +1,592 @@
+---
+/**
+ * Servicios de la portada en un bento: cada tarjeta tiene una mini escena viva hecha de puntos y lima,
+ * el mismo lenguaje del manto del hero. Sin precios (el usuario los quiere en /precios, no aquí).
+ * Las animaciones son CSS y se detienen con prefers-reduced-motion.
+ */
+import { serviceBySlug } from '../data/catalog';
+import { home } from '../data/content';
+
+const { title, lead } = home.services;
+
+type Art = 'web' | 'flow' | 'system' | 'app' | 'brand' | 'growth';
+const cards: { slug: string; art: Art; span: string }[] = [
+	{ slug: 'webs-y-tiendas', art: 'web', span: 'wide' },
+	{ slug: 'automatizacion-ia', art: 'flow', span: 'tall' },
+	{ slug: 'sistemas-a-medida', art: 'system', span: '' },
+	{ slug: 'apps-moviles', art: 'app', span: '' },
+	{ slug: 'diseno-y-marca', art: 'brand', span: '' },
+	{ slug: 'soporte-y-crecimiento', art: 'growth', span: 'wide' },
+];
+const items = cards.flatMap((c) => {
+	const s = serviceBySlug(c.slug);
+	return s ? [{ ...c, title: s.title, short: s.short }] : [];
+});
+
+// Puntos para las "imágenes" de producto de la tienda.
+const productDots = (x0: number, y0: number) =>
+	Array.from({ length: 7 * 4 }, (_, i) => ({ cx: x0 + 14 + (i % 7) * 18, cy: y0 + 14 + Math.floor(i / 7) * 14, o: 0.12 + ((i * 37) % 10) / 40 }));
+// Barras de puntos del panel de sistemas.
+const barHeights = [3, 5, 4, 6, 5, 7, 6, 8];
+// Rejilla de píxeles (como la cuarta hoja del trébol).
+const pixels = Array.from({ length: 8 * 5 }, (_, i) => ({ x: 30 + (i % 8) * 22, y: 40 + Math.floor(i / 8) * 22, d: ((i % 8) + Math.floor(i / 8)) * 0.12 }));
+// Línea de crecimiento hecha de puntos.
+const growth = Array.from({ length: 34 }, (_, i) => {
+	const x = 40 + i * 17;
+	const y = 160 - i * 3.1 - Math.sin(i * 0.7) * 9;
+	return { x, y: Math.round(y * 10) / 10 };
+});
+const growthPath = `M${growth.map((p) => `${p.x} ${p.y}`).join(' L')}`;
+---
+
+<section id="servicios" class="services" aria-labelledby="services-title">
+	<div class="wrap">
+		<div class="head" data-reveal>
+			<h2 id="services-title" class="h2">{title}</h2>
+			<p class="lead">{lead}</p>
+		</div>
+
+		<ul class="bento">
+			{
+				items.map((c, i) => (
+					<li class:list={['card', c.span]} data-reveal style={`--d: ${i * 0.06}s`}>
+						<a href={`/servicios/${c.slug}`}>
+							<div class:list={['art', `art-${c.art}`]} aria-hidden="true">
+								{c.art === 'web' && (
+									<svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid meet">
+										<rect x="40" y="14" width="560" height="200" rx="12" class="frame" />
+										<circle cx="62" cy="34" r="4" class="mute" />
+										<circle cx="78" cy="34" r="4" class="mute" />
+										<circle cx="94" cy="34" r="4" class="mute" />
+										<rect x="118" y="26" width="220" height="16" rx="8" class="field" />
+										{[0, 1, 2].map((k) => (
+											<g>
+												<rect x={70 + k * 180} y="60" width="150" height="132" rx="8" class="field" />
+												{productDots(70 + k * 180, 60).map((d) => (
+													<circle cx={d.cx} cy={d.cy} r="2.6" class="dot" style={`opacity:${d.o}`} />
+												))}
+												<rect x={84 + k * 180} y="134" width="90" height="7" rx="3.5" class="line" />
+												<rect x={84 + k * 180} y="148" width="56" height="7" rx="3.5" class="line dim" />
+												<rect x={84 + k * 180} y="166" width="64" height="16" rx="8" class:list={['buy', { hot: k === 1 }]} />
+											</g>
+										))}
+										<g class="cursor">
+											<path d="M0 0 L0 17 L5 13 L8.5 20 L11 19 L7.6 12 L13 12 Z" />
+										</g>
+										<g class="toast">
+											<rect x="452" y="-6" width="140" height="30" rx="8" />
+											<circle cx="470" cy="9" r="4" class="ok" />
+											<text x="482" y="13">Nuevo pedido</text>
+										</g>
+									</svg>
+								)}
+								{c.art === 'flow' && (
+									<svg viewBox="0 0 320 440" preserveAspectRatio="xMidYMid meet">
+										<g class="node">
+											<rect x="60" y="24" width="200" height="40" rx="20" />
+											<circle cx="84" cy="44" r="7" class="ok" />
+											<text x="100" y="49">Mensaje de WhatsApp</text>
+										</g>
+										<path d="M160 64 V 166" class="wire" />
+										<g class="chip">
+											<rect x="116" y="166" width="88" height="88" rx="22" />
+											<image href="/favicon.svg" x="140" y="183" width="40" height="49" />
+										</g>
+										<path d="M160 254 C 160 290, 80 290, 80 322" class="wire" />
+										<path d="M160 254 V 322" class="wire" />
+										<path d="M160 254 C 160 290, 240 290, 240 322" class="wire" />
+										{[
+											[20, 'Pedido'],
+											[115, 'Stock'],
+											[210, 'Factura'],
+										].map(([x, label], k) => (
+											<g class="out" style={`--k:${k}`}>
+												<rect x={Number(x)} y="322" width="90" height="44" rx="12" />
+												<path d={`M${Number(x) + 14} 344 l5 5 l9 -10`} class="check" />
+												<text x={Number(x) + 34} y="349">{label}</text>
+											</g>
+										))}
+										<text x="160" y="404" class="caption">Registrado, actualizado y enviado solo</text>
+									</svg>
+								)}
+								{c.art === 'system' && (
+									<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+										<rect x="20" y="10" width="280" height="180" rx="12" class="frame" />
+										<text x="40" y="40" class="tab on">Ventas</text>
+										<text x="104" y="40" class="tab">Inventario</text>
+										<text x="186" y="40" class="tab">Caja</text>
+										<line x1="40" y1="52" x2="88" y2="52" class="underline" />
+										{barHeights.map((h, k) =>
+											Array.from({ length: h }, (_, j) => (
+												<circle cx={52 + k * 30} cy={168 - j * 13} r="4.2" class="bar" style={`--j:${j};--k:${k}`} />
+											)),
+										)}
+									</svg>
+								)}
+								{c.art === 'app' && (
+									<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+										<rect x="112" y="6" width="96" height="190" rx="18" class="frame" />
+										<rect x="144" y="14" width="32" height="7" rx="3.5" class="mute" />
+										{[0, 1, 2, 3].map((k) => (
+											<g>
+												<circle cx="132" cy={78 + k * 28} r="7" class="dot" style="opacity:.35" />
+												<rect x="146" y={73 + k * 28} width="46" height="5" rx="2.5" class="line" />
+												<rect x="146" y={82 + k * 28} width="30" height="4" rx="2" class="line dim" />
+											</g>
+										))}
+										<g class="notif">
+											<rect x="94" y="30" width="132" height="34" rx="10" />
+											<circle cx="110" cy="47" r="5" class="ok" />
+											<text x="122" y="51">Pedido en camino</text>
+										</g>
+									</svg>
+								)}
+								{c.art === 'brand' && (
+									<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+										{pixels.map((p) => (
+											<rect x={p.x} y={p.y} width="16" height="16" rx="2" class="px" style={`--d:${p.d}s`} />
+										))}
+										<text x="222" y="104" class="aa">Aa</text>
+										<circle cx="232" cy="136" r="9" class="sw lime" />
+										<circle cx="256" cy="136" r="9" class="sw ink" />
+										<circle cx="280" cy="136" r="9" class="sw paper" />
+									</svg>
+								)}
+								{c.art === 'growth' && (
+									<svg viewBox="0 0 640 200" preserveAspectRatio="xMidYMid meet">
+										{[50, 90, 130, 170].map((y) => (
+											<line x1="30" x2="610" y1={y} y2={y} class="grid" />
+										))}
+										{growth.map((p, k) => (
+											<circle cx={p.x} cy={p.y} r="3.4" class="gdot" style={`--k:${k}`} />
+										))}
+										<path d={growthPath} class="gline" />
+										<circle r="6" class="runner" style={`offset-path: path('${growthPath}')`} />
+										<g class="status">
+											<rect x="30" y="8" width="104" height="28" rx="14" />
+											<circle cx="48" cy="22" r="4" class="ok pulse" />
+											<text x="60" y="26">Operando</text>
+										</g>
+									</svg>
+								)}
+							</div>
+							<div class="copy">
+								<h3>{c.title}</h3>
+								<p>{c.short}</p>
+								<span class="go">
+									Ver servicio
+									<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+								</span>
+							</div>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.services {
+		padding-block: clamp(72px, 8vw, 112px);
+	}
+	.head {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		align-items: end;
+		gap: 20px 72px;
+		margin-bottom: 44px;
+	}
+
+	.bento {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+		padding: 0;
+		list-style: none;
+	}
+	.card.wide {
+		grid-column: span 2;
+	}
+	.card.tall {
+		grid-row: span 2;
+	}
+	.card a {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
+		border-radius: 18px;
+		background:
+			radial-gradient(120% 80% at 50% 0%, rgba(200, 255, 47, 0.05), transparent 60%),
+			var(--raised);
+		box-shadow: inset 0 0 0 1px var(--line);
+		text-decoration: none;
+		transition: box-shadow 0.35s var(--ease-out);
+	}
+	.card a:hover {
+		box-shadow: inset 0 0 0 1px rgba(200, 255, 47, 0.4);
+	}
+	/* La escena ocupa una caja fija y el SVG se ajusta dentro: nunca invade el texto. */
+	.art {
+		position: relative;
+		height: 230px;
+	}
+	.tall .art {
+		flex: 1;
+		height: auto;
+		min-height: 360px;
+	}
+	.art svg {
+		position: absolute;
+		inset: 18px 18px 4px;
+		width: calc(100% - 36px);
+		height: calc(100% - 22px);
+		overflow: visible;
+		font-family: var(--font-sans);
+	}
+	.copy {
+		display: grid;
+		gap: 6px;
+		padding: 18px 24px 22px;
+	}
+	h3 {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 22px;
+		letter-spacing: -0.03em;
+		color: var(--text);
+	}
+	.copy p {
+		font-size: 15px;
+		line-height: 1.5;
+	}
+	.go {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: 8px;
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--text);
+	}
+	.go svg {
+		width: 15px;
+		height: 15px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: transform 0.3s var(--ease-out);
+	}
+	.card a:hover .go svg {
+		transform: translateX(3px);
+	}
+
+	/* Piezas comunes de las escenas */
+	.frame {
+		fill: #0c0c0b;
+		stroke: #262624;
+	}
+	.field {
+		fill: #161615;
+	}
+	.mute {
+		fill: #2e2e2b;
+	}
+	.line {
+		fill: #3a3a36;
+	}
+	.line.dim {
+		fill: #262624;
+	}
+	.dot {
+		fill: var(--lime);
+	}
+	.ok {
+		fill: var(--lime);
+	}
+	text {
+		fill: var(--text);
+		font-size: 13px;
+	}
+
+	/* Web: el cursor hace clic en "Comprar" y entra un pedido */
+	.buy {
+		fill: #262624;
+	}
+	.buy.hot {
+		fill: var(--lime);
+	}
+	.cursor path {
+		fill: var(--text);
+		stroke: #0a0a0a;
+		stroke-width: 1.2;
+	}
+	.cursor {
+		transform: translate(300px, 176px);
+		animation: cursor 5s var(--ease-out) infinite;
+	}
+	@keyframes cursor {
+		0% {
+			transform: translate(560px, 110px);
+		}
+		35%,
+		55% {
+			transform: translate(300px, 176px);
+		}
+		42% {
+			transform: translate(300px, 176px) scale(0.85);
+		}
+		100% {
+			transform: translate(560px, 110px);
+		}
+	}
+	.toast rect {
+		fill: #1a1a18;
+		stroke: rgba(200, 255, 47, 0.45);
+	}
+	.toast {
+		animation: toast 5s var(--ease-out) infinite;
+	}
+	@keyframes toast {
+		0%,
+		40% {
+			opacity: 0;
+			transform: translateY(-10px);
+		}
+		48%,
+		85% {
+			opacity: 1;
+			transform: translateY(28px);
+		}
+		100% {
+			opacity: 0;
+			transform: translateY(28px);
+		}
+	}
+
+	/* Automatización: el mensaje pasa por la IA y se reparte */
+	.node rect,
+	.out rect {
+		fill: #161615;
+		stroke: #2e2e2b;
+	}
+	.chip rect {
+		fill: #0f1a04;
+		stroke: rgba(200, 255, 47, 0.6);
+		filter: drop-shadow(0 0 18px rgba(200, 255, 47, 0.35));
+	}
+	.wire {
+		fill: none;
+		stroke: rgba(200, 255, 47, 0.55);
+		stroke-width: 1.6;
+		stroke-dasharray: 4 7;
+		animation: march 1.4s linear infinite;
+	}
+	@keyframes march {
+		to {
+			stroke-dashoffset: -22;
+		}
+	}
+	.check {
+		fill: none;
+		stroke: var(--lime);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.out {
+		animation: pop 3.6s var(--ease-out) infinite;
+		animation-delay: calc(var(--k) * 0.25s);
+	}
+	@keyframes pop {
+		0%,
+		30% {
+			opacity: 0.35;
+		}
+		45%,
+		90% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0.35;
+		}
+	}
+	.caption {
+		font-size: 12px;
+		fill: var(--muted);
+		text-anchor: middle;
+	}
+
+	/* Sistemas: barras de puntos que se llenan */
+	.tab {
+		font-size: 12px;
+		fill: var(--muted);
+	}
+	.tab.on {
+		fill: var(--text);
+	}
+	.underline {
+		stroke: var(--lime);
+		stroke-width: 2;
+	}
+	.bar {
+		fill: var(--lime);
+		animation: fill 3.2s ease-in-out infinite;
+		animation-delay: calc(var(--j) * 0.08s + var(--k) * 0.05s);
+	}
+	@keyframes fill {
+		0%,
+		100% {
+			opacity: 0.15;
+		}
+		40%,
+		70% {
+			opacity: 0.95;
+		}
+	}
+
+	/* App: llega una notificación */
+	.notif rect {
+		fill: #1a1a18;
+		stroke: rgba(200, 255, 47, 0.45);
+	}
+	.notif text {
+		font-size: 10px;
+	}
+	.notif {
+		animation: notif 4.2s var(--ease-out) infinite;
+	}
+	@keyframes notif {
+		0%,
+		15% {
+			opacity: 0;
+			transform: translateY(-14px);
+		}
+		28%,
+		80% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+		100% {
+			opacity: 0;
+			transform: translateY(0);
+		}
+	}
+
+	/* Diseño: la rejilla de píxeles se enciende en ola */
+	.px {
+		fill: var(--lime);
+		animation: px 3s ease-in-out infinite;
+		animation-delay: var(--d);
+	}
+	@keyframes px {
+		0%,
+		100% {
+			opacity: 0.12;
+		}
+		50% {
+			opacity: 0.9;
+		}
+	}
+	.aa {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 44px;
+		letter-spacing: -0.04em;
+	}
+	.sw {
+		stroke: #3a3a36;
+	}
+	.sw.lime {
+		fill: var(--lime);
+	}
+	.sw.ink {
+		fill: #0a0a0a;
+	}
+	.sw.paper {
+		fill: #f3f4ee;
+	}
+
+	/* Soporte: crecimiento continuo y estado operando */
+	.grid {
+		stroke: #1f1f1d;
+	}
+	.gdot {
+		fill: var(--lime);
+		opacity: calc(0.25 + var(--k) * 0.022);
+	}
+	.gline {
+		fill: none;
+		stroke: rgba(200, 255, 47, 0.25);
+		stroke-width: 1.4;
+	}
+	.runner {
+		fill: var(--lime);
+		filter: drop-shadow(0 0 8px rgba(200, 255, 47, 0.8));
+		offset-distance: 0%;
+		animation: run 6s ease-in-out infinite;
+	}
+	@keyframes run {
+		to {
+			offset-distance: 100%;
+		}
+	}
+	.status rect {
+		fill: #161615;
+		stroke: #2e2e2b;
+	}
+	.pulse {
+		animation: pulse 1.8s ease-in-out infinite;
+	}
+	@keyframes pulse {
+		50% {
+			opacity: 0.35;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.art * {
+			animation: none !important;
+		}
+		.toast,
+		.notif {
+			opacity: 1;
+			transform: translateY(28px);
+		}
+		.notif {
+			transform: none;
+		}
+		.runner {
+			offset-distance: 100%;
+		}
+	}
+
+	@media (max-width: 1099px) {
+		.bento {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.card.tall {
+			grid-row: span 1;
+		}
+	}
+	@media (max-width: 760px) {
+		.head {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.bento {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.card.wide {
+			grid-column: auto;
+		}
+		.art {
+			height: 200px;
+		}
+		.tall .art {
+			min-height: 320px;
+		}
+	}
+</style>

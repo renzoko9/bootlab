@@ -1,0 +1,225 @@
+---
+/**
+ * Quiénes somos: el equipo como protagonista (sección propia, separada de "Por qué BootLab").
+ * Retratos verticales grandes; sin foto se dibuja una silueta de puntos en el lenguaje del sitio.
+ * Los datos viven en `home.team.members` (content.ts).
+ */
+import { home } from '../data/content';
+
+const { title, lead, members } = home.team;
+
+// Silueta de puntos: cabeza y hombros dentro de un marco 120 × 160.
+const silhouette: { x: number; y: number; o: number }[] = [];
+for (let y = 6; y < 160; y += 6) {
+	for (let x = 6; x < 120; x += 6) {
+		const head = (x - 60) ** 2 + (y - 54) ** 2 <= 24 ** 2;
+		const body = y > 92 && ((x - 60) / 50) ** 2 + ((y - 150) / 58) ** 2 <= 1;
+		if (head || body) silhouette.push({ x, y, o: head ? 0.55 : 0.32 + ((x * 7 + y) % 5) * 0.04 });
+	}
+}
+---
+
+<section id="nosotros" class="team-section" aria-labelledby="team-title">
+	<div class="wrap">
+		<div class="head" data-reveal>
+			<h2 id="team-title" class="h2">{title}</h2>
+			<p class="lead">{lead}</p>
+		</div>
+
+		<ul class="team">
+			{
+				members.map((m, i) => (
+					<li class="person" data-reveal style={`--d: ${i * 0.07}s`}>
+						<figure>
+							<div class="portrait">
+								{m.photo ? (
+									<img src={m.photo} alt={`Retrato de ${m.name}`} width="600" height="800" loading="lazy" />
+								) : (
+									<svg class="placeholder" viewBox="0 0 120 160" role="img" aria-label="Foto pendiente">
+										{silhouette.map((d) => (
+											<circle cx={d.x} cy={d.y} r="1.9" style={`opacity:${d.o}`} />
+										))}
+									</svg>
+								)}
+								<span class="shade" aria-hidden="true" />
+							</div>
+							<figcaption>
+								<strong>{m.name}</strong>
+								<span class="role">{m.role}</span>
+								{m.bio && <p>{m.bio}</p>}
+								{m.linkedin && (
+									<a class="linkedin" href={m.linkedin} target="_blank" rel="noopener noreferrer">
+										<svg viewBox="0 0 24 24" aria-hidden="true">
+											<path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-4.5a2.5 2.5 0 0 1 5 0v4.5M10.5 11v6.5" />
+										</svg>
+										LinkedIn<span class="sr-only"> de {m.name}</span>
+									</a>
+								)}
+							</figcaption>
+						</figure>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.team-section {
+		padding-block: clamp(72px, 8vw, 112px);
+		border-top: 1px solid var(--line);
+		background:
+			radial-gradient(60% 50% at 80% 0%, rgba(200, 255, 47, 0.05), transparent 70%),
+			linear-gradient(180deg, var(--raised), var(--bg) 70%);
+	}
+	.head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+		align-items: end;
+		gap: 20px 72px;
+		margin-bottom: 48px;
+	}
+
+	.team {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 16px;
+		padding: 0;
+		list-style: none;
+	}
+	figure {
+		display: grid;
+		gap: 16px;
+		margin: 0;
+	}
+	.portrait {
+		position: relative;
+		overflow: hidden;
+		aspect-ratio: 3 / 4;
+		border-radius: 18px;
+		background:
+			radial-gradient(80% 60% at 50% 25%, rgba(200, 255, 47, 0.08), transparent 70%),
+			var(--card);
+		box-shadow: inset 0 0 0 1px var(--line);
+		transition: box-shadow 0.4s var(--ease-out);
+	}
+	.portrait img,
+	.placeholder {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.6s var(--ease-out);
+	}
+	.placeholder {
+		inset: 12% 10% 0;
+		width: 80%;
+		height: 88%;
+	}
+	.placeholder circle {
+		fill: var(--lime);
+	}
+	.shade {
+		position: absolute;
+		inset: auto 0 0;
+		height: 35%;
+		background: linear-gradient(transparent, rgba(10, 10, 10, 0.55));
+		pointer-events: none;
+	}
+	.person:hover .portrait {
+		box-shadow:
+			inset 0 0 0 1px rgba(200, 255, 47, 0.55),
+			0 18px 40px rgba(0, 0, 0, 0.35);
+	}
+	.person:hover .portrait img,
+	.person:hover .placeholder {
+		transform: scale(1.04);
+	}
+	figcaption {
+		display: grid;
+		gap: 4px;
+	}
+	figcaption strong {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 19px;
+		letter-spacing: -0.025em;
+		color: var(--text);
+	}
+	.role {
+		font-size: 14.5px;
+		font-weight: 600;
+		color: var(--lime);
+	}
+	figcaption p {
+		margin-top: 4px;
+		font-size: 14.5px;
+		line-height: 1.5;
+	}
+	/* Ojo: no usar la clase "in"; es la que agrega motion.ts a los elementos revelados. */
+	.linkedin {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: 6px;
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--text);
+		text-decoration: none;
+	}
+	.linkedin svg {
+		width: 18px;
+		height: 18px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.portrait,
+		.portrait img,
+		.placeholder {
+			transition: none;
+		}
+		.person:hover .portrait img,
+		.person:hover .placeholder {
+			transform: none;
+		}
+	}
+
+	/* Tablet: 3 + 2, con la segunda fila centrada. */
+	@media (max-width: 1099px) {
+		.team {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 28px 16px;
+		}
+		.person {
+			flex: 0 0 calc((100% - 32px) / 3);
+		}
+	}
+	@media (max-width: 760px) {
+		.head {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		/* En móvil el equipo se desliza en fila: retratos grandes y sin tarjetas huérfanas. */
+		.team {
+			display: flex;
+			flex-wrap: nowrap;
+			justify-content: flex-start;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			margin-right: calc(-1 * var(--gutter));
+			padding-right: var(--gutter);
+			scrollbar-width: none;
+		}
+		.person {
+			flex: 0 0 72%;
+			scroll-snap-align: start;
+		}
+	}
+</style>

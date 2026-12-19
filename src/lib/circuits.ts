@@ -1,5 +1,5 @@
 /**
- * Geometria del trebol y de los tres circuitos (ramas).
+ * Geometria del trebol y de los tres circuitos (pilares).
  * Todo esta en unidades del diseno base de 1440px de ancho; los SVG escalan con viewBox.
  */
 import logoSource from '../../docs/logo-dark.svg?raw';

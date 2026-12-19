@@ -1,69 +1,125 @@
 ---
-import { site } from '../data/content';
+import { services } from '../data/catalog';
+import { about, site } from '../data/content';
 ---
 
 <footer class="footer">
-	<div class="stage inner">
-		<span class="brand">
-			<img src="/favicon.svg" alt="" width="21" height="26" />
-			<span class="name">BOOTLAB</span>
-			<span class="mono year">© 2026</span>
-		</span>
-		<span class="links">
+	<div class="wrap cols">
+		<div class="about">
+			<a class="brand" href="/">
+				<img src="/favicon.svg" alt="" width="21" height="26" />
+				<span>bootlab</span>
+			</a>
+			<p>Consultora de software e IA para tu negocio. Mejoramos lo que ya usas o construimos lo que falta, y lo operamos contigo.</p>
+		</div>
+		<nav aria-label="Servicios">
+			<p class="label mono">Servicios</p>
+			{services.map((s) => <a href={`/servicios/${s.slug}`}>{s.title}</a>)}
+		</nav>
+		<nav aria-label="BootLab">
+			<p class="label mono name">BootLab</p>
+			{about.links.map((l) => <a href={l.href}>{l.title}</a>)}
+			<a href="/productos">Productos</a>
+			<a href="/precios">Precios</a>
+			<a href="/contacto">Tarjeta digital</a>
+		</nav>
+		<nav aria-label="Contacto">
+			<p class="label mono">Contacto</p>
+			<a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">{site.whatsapp.label}</a>
 			<a href={`mailto:${site.email}`}>{site.email}</a>
-				<a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">{site.whatsapp.label}</a>
-				{site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
-			<a href="/contacto">Tarjeta</a>
-				<a href="#inicio">Términos</a>
-			<a href="#inicio">Privacidad</a>
+			{site.socials.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
+		</nav>
+	</div>
+	<div class="wrap legal">
+		<span class="mono">© 2026 BootLab · Perú</span>
+		<span class="links">
+			<a href="/">Términos</a>
+			<a href="/">Privacidad</a>
 		</span>
 	</div>
 </footer>
 
 <style>
 	.footer {
-		border-top: 1px solid #1e1e1c;
+		border-top: 1px solid var(--line);
 		color: var(--muted);
-		font-size: 14px;
+		font-size: 14.5px;
 	}
-	.inner {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: center;
-		gap: 16px;
-		min-height: 160px;
-		padding-inline: 4.1667%;
+	.cols {
+		display: grid;
+		grid-template-columns: 1.4fr repeat(3, 1fr);
+		gap: 40px;
+		padding-block: 64px 48px;
+	}
+	.about p {
+		max-width: 22rem;
+		margin-top: 16px;
+		line-height: 1.55;
 	}
 	.brand {
 		display: inline-flex;
 		align-items: center;
 		gap: 10px;
+		text-decoration: none;
+		color: var(--text);
+		font-family: var(--font-logo);
+		font-weight: 800;
+		font-size: 22px;
+		line-height: 1;
+		letter-spacing: -0.05em;
 	}
 	.brand img {
-		height: 26px;
+		height: 24px;
 		width: auto;
 	}
-	.name {
-		font-family: var(--font-display);
-		font-size: 20px;
-		line-height: 1;
+	nav {
+		display: grid;
+		align-content: start;
+		gap: 10px;
+	}
+	/* El nombre siempre se escribe "BootLab", también en las etiquetas en mayúsculas. */
+	.label.name {
+		text-transform: none;
+	}
+	.label {
+		margin-bottom: 6px;
+		font-size: 11px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	nav a,
+	.links a {
+		color: var(--body);
+		text-decoration: none;
+		transition: color 0.2s var(--ease-out);
+	}
+	nav a:hover,
+	.links a:hover {
 		color: var(--text);
 	}
-	.year {
+	.legal {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 16px;
+		padding-block: 24px 96px;
+		border-top: 1px solid var(--line);
+		font-size: 13px;
+	}
+	.legal .mono {
 		font-size: 12px;
 	}
 	.links {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 24px;
+		gap: 20px;
 	}
-	.links a {
-		color: var(--body);
-	}
-	@media (max-width: 1023px) {
-		.inner {
-			padding-inline: 20px;
+	@media (max-width: 899px) {
+		.cols {
+			grid-template-columns: 1fr 1fr;
+		}
+		.about {
+			grid-column: 1 / -1;
 		}
 	}
 </style>
