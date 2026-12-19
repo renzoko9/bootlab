@@ -1,5 +1,6 @@
 ---
 /** Hero de la portada: manto de partículas a pantalla casi completa con el trébol que rompe la cima. */
+import WhatsAppIcon from './WhatsAppIcon.astro';
 import { useI18n } from '../i18n';
 import { PETAL_POINTS, cloverPixels } from '../lib/circuits';
 
@@ -25,9 +26,7 @@ const hero = t.home.hero;
 		<p class="lead">{hero.lead}</p>
 		<div class="actions">
 			<a class="btn btn-lime" href={consultationHref} target="_blank" rel="noopener noreferrer">
-				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-					<path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
-				</svg>
+				<WhatsAppIcon size={17} />
 				{hero.primary}
 				<span class="sr-only">{t.ui.opensWhatsapp}</span>
 			</a>
