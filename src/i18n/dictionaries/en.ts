@@ -8,9 +8,10 @@ import type { Dictionary } from './types';
 
 export const en: Dictionary = {
 	meta: {
-		title: 'Software and AI Agency | BootLab',
-		description: 'Software and artificial intelligence consultancy: custom development, automation and AI built on the tools your business already uses.',
-		ogImageAlt: 'BootLab: software and AI consultancy for your business',
+		title: 'Software and AI Lab | BootLab',
+		description:
+			'Software and AI lab in Peru. We build landing pages, company websites and online stores for your business. Book your free consultation on WhatsApp.',
+		ogImageAlt: 'BootLab: software and AI lab for your business',
 	},
 	whatsapp: {
 		message: 'Hi, I would like to book a free consultation for my business.',
@@ -42,7 +43,7 @@ export const en: Dictionary = {
 		visit: 'Visit',
 	},
 	footer: {
-		tagline: 'Software and AI consultancy for your business. We improve the tools you already use or build what is missing, and we run them with you.',
+		tagline: 'Software and AI lab for your business. We improve the tools you already use or build what is missing, and we run them with you.',
 		services: 'Services',
 		contact: 'Contact',
 		digitalCard: 'Digital card',
@@ -56,7 +57,7 @@ export const en: Dictionary = {
 	},
 	about: {
 		title: 'A lab that builds, runs and stays with you.',
-		lead: 'We are a software and AI consultancy for your business. We improve the tools you already use or build what is missing, and we run them with you.',
+		lead: 'We are a software and AI lab for your business. We improve the tools you already use or build what is missing, and we run them with you.',
 		whyTitle: 'Why BootLab',
 		reasons: [
 			{
@@ -209,7 +210,7 @@ export const en: Dictionary = {
 			title: 'Terms and conditions',
 			lead: 'How you can use this site and how we work when you hire us.',
 			sections: [
-				{ title: 'About this site', body: 'bootlab.net is the website of BootLab, a software and AI consultancy in Peru. By using it, you accept these terms.' },
+				{ title: 'About this site', body: 'bootlab.net is the website of BootLab, a software and AI lab in Peru. By using it, you accept these terms.' },
 				{ title: 'Prices', body: 'The prices on this site are a reference and are in soles. Every project is confirmed with a quote after the consultation, and the quote is what counts.' },
 				{ title: 'Payments', body: 'Unless the quote says otherwise, you pay 50% at the start and 50% on delivery. Each quote is valid for 15 days.' },
 				{ title: 'Delivery times', body: 'Delivery times start when we receive the first payment and the content we need from you, such as texts, photos and access.' },
@@ -258,6 +259,8 @@ export const en: Dictionary = {
 			tabsLabel: 'Price categories',
 		},
 		service: {
+			/** Antes del precio de entrada en la descripción para buscadores: "Planes desde S/ 900." */
+			plansFrom: 'Plans',
 			crumb: 'Services',
 			primary: 'Book your free consultation',
 			seePlans: 'See plans',
@@ -273,7 +276,7 @@ export const en: Dictionary = {
 			metaTitle: 'Contact card | BootLab',
 			metaDescription: 'BootLab contact and social media, a software lab: website, LinkedIn, TikTok, email and our projects.',
 			title: 'Contact and social media',
-			tagline: 'Software and AI consultancy',
+			tagline: 'Software and AI lab',
 			save: 'Save contact',
 			share: 'Share',
 			qrRegion: 'QR code',
@@ -282,7 +285,7 @@ export const en: Dictionary = {
 			mail: { label: 'Email us', hint: 'Gmail, Outlook or another app' },
 			projects: 'BootLab projects',
 			open: 'Open',
-			shareText: 'BootLab, software and AI consultancy for your business.',
+			shareText: 'BootLab, software and AI lab for your business.',
 			copied: 'Link copied',
 			website: 'Go to website',
 			homeLabel: 'Back to the BootLab home page',

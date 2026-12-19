@@ -5,10 +5,10 @@
  */
 export const es = {
 	meta: {
-		title: 'Agencia de Software e IA | BootLab',
+		title: 'Laboratorio de Software e IA | BootLab',
 		description:
-			'Consultora de software e inteligencia artificial: desarrollo a medida, automatización e IA sobre lo que tu negocio ya usa.',
-		ogImageAlt: 'BootLab: consultora de software e IA para tu negocio',
+			'Laboratorio de software e IA en Perú. Creamos landing pages, webs corporativas y tiendas virtuales para tu negocio. Agenda tu asesoría gratis por WhatsApp.',
+		ogImageAlt: 'BootLab: laboratorio de software e IA para tu negocio',
 	},
 	whatsapp: {
 		/** Mensaje con el que se abre WhatsApp desde los botones de asesoría. */
@@ -42,7 +42,7 @@ export const es = {
 		visit: 'Visitar',
 	},
 	footer: {
-		tagline: 'Consultora de software e IA para tu negocio. Mejoramos lo que ya usas o construimos lo que falta, y lo operamos contigo.',
+		tagline: 'Laboratorio de software e IA para tu negocio. Mejoramos lo que ya usas o construimos lo que falta, y lo operamos contigo.',
 		services: 'Servicios',
 		contact: 'Contacto',
 		digitalCard: 'Tarjeta digital',
@@ -56,7 +56,7 @@ export const es = {
 	},
 	about: {
 		title: 'Un laboratorio que construye, opera y se queda.',
-		lead: 'Somos una consultora de software e IA para tu negocio. Mejoramos lo que ya usas o construimos lo que falta, y lo operamos contigo.',
+		lead: 'Somos un laboratorio de software e IA para tu negocio. Mejoramos lo que ya usas o construimos lo que falta, y lo operamos contigo.',
 		whyTitle: 'Por qué BootLab',
 		reasons: [
 			{
@@ -214,7 +214,7 @@ export const es = {
 			title: 'Términos y condiciones',
 			lead: 'Cómo puedes usar este sitio y cómo trabajamos cuando contratas un servicio con nosotros.',
 			sections: [
-				{ title: 'Sobre este sitio', body: 'bootlab.net es el sitio de BootLab, consultora de software e IA en Perú. Al usarlo, aceptas estas condiciones.' },
+				{ title: 'Sobre este sitio', body: 'bootlab.net es el sitio de BootLab, laboratorio de software e IA en Perú. Al usarlo, aceptas estas condiciones.' },
 				{ title: 'Precios', body: 'Los precios publicados son referenciales y están en soles. Cada proyecto se confirma con una cotización después de la asesoría, y vale lo que diga esa cotización.' },
 				{ title: 'Pagos', body: 'Salvo que la cotización diga otra cosa, se paga 50% al iniciar y 50% al entregar. Cada cotización es válida por 15 días.' },
 				{ title: 'Plazos de entrega', body: 'Los plazos se cuentan desde que recibimos el primer pago y el contenido que necesitamos de ti, como textos, fotos y accesos.' },
@@ -265,6 +265,8 @@ export const es = {
 			tabsLabel: 'Categorías de precios',
 		},
 		service: {
+			/** Antes del precio de entrada en la descripción para buscadores: "Planes desde S/ 900." */
+			plansFrom: 'Planes',
 			crumb: 'Servicios',
 			primary: 'Agenda tu asesoría gratis',
 			seePlans: 'Ver planes',
@@ -280,7 +282,7 @@ export const es = {
 			metaTitle: 'Tarjeta de contacto | BootLab',
 			metaDescription: 'Contacto y redes de BootLab, laboratorio de software: web, LinkedIn, TikTok, correo y nuestros proyectos.',
 			title: 'Contacto y redes',
-			tagline: 'Consultora de software e IA',
+			tagline: 'Laboratorio de software e IA',
 			save: 'Guardar contacto',
 			share: 'Compartir',
 			qrRegion: 'Código QR',
@@ -289,7 +291,7 @@ export const es = {
 			mail: { label: 'Escribirnos', hint: 'Gmail, Outlook u otra app' },
 			projects: 'Proyectos de BootLab',
 			open: 'Abrir',
-			shareText: 'BootLab, consultora de software e IA para tu negocio.',
+			shareText: 'BootLab, laboratorio de software e IA para tu negocio.',
 			copied: 'Enlace copiado',
 			/** Barra superior: vuelve a la web. */
 			website: 'Ir a la web',
