@@ -1,0 +1,309 @@
+---
+/**
+ * Portada partida de las páginas internas (servicios, nosotros): migas, etiqueta, título, texto, botón de
+ * asesoría por WhatsApp, enlace secundario y datos breves a la izquierda; a la derecha un escenario enmarcado
+ * con lo que pase la página en el slot (escena animada, foto), etiquetas flotantes y un chip lima.
+ */
+import Icon from './Icon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import type { IconName } from '../data/catalog';
+import { useI18n } from '../i18n';
+
+interface Props {
+	/** Migas después de "Inicio"; la última es la página actual (sin href). */
+	crumbs: { label: string; href?: string }[];
+	/** Etiqueta sobre el título, con un ícono o el trébol de la marca. */
+	kind: { label: string; icon: IconName | 'clover' };
+	title: string;
+	lead: string;
+	/** Texto del botón de asesoría por WhatsApp. */
+	primary: string;
+	secondary: { label: string; href: string };
+	facts: string[];
+	/** Etiquetas que flotan sobre el escenario (máximo 3). */
+	tags?: string[];
+	/** Chip lima en la esquina del escenario. */
+	chip?: string;
+	/** El escenario recibe una foto a sangre en lugar de una escena con margen. */
+	photo?: boolean;
+}
+const { crumbs, kind, title, lead, primary, secondary, facts, tags = [], chip, photo = false } = Astro.props;
+const { t, path, consultationHref } = useI18n(Astro.currentLocale);
+---
+
+<section class="hero" aria-labelledby="page-title">
+	<span class="dots" aria-hidden="true"></span>
+	<div class="wrap grid">
+		<div class="copy" data-reveal>
+			<nav class="crumbs" aria-label={t.ui.breadcrumb}>
+				<a href={path('/')}>{t.ui.home}</a>
+				{
+					crumbs.map((c) => (
+						<>
+							<span aria-hidden="true">/</span>
+							{c.href ? <a href={path(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+						</>
+					))
+				}
+			</nav>
+			<p class="kind">
+				<span class="kind-icon">
+					{kind.icon === 'clover' ? <img src="/favicon.svg" alt="" width="15" height="18" /> : <Icon name={kind.icon} size={18} />}
+				</span>
+				{kind.label}
+			</p>
+			<h1 id="page-title">{title}</h1>
+			<p class="lead">{lead}</p>
+			<div class="actions">
+				<a class="btn btn-lime" href={consultationHref} target="_blank" rel="noopener noreferrer">
+					<WhatsAppIcon size={17} />
+					{primary}
+					<span class="sr-only">{t.ui.opensWhatsapp}</span>
+				</a>
+				<a class="btn btn-ghost" href={secondary.href.startsWith('#') ? secondary.href : path(secondary.href)}>{secondary.label}</a>
+			</div>
+			<ul class="facts">
+				{facts.map((fact) => <li>{fact}</li>)}
+			</ul>
+		</div>
+		<div class:list={['stage', { photo }]} data-reveal style="--d: 0.1s">
+			<slot />
+			{
+				tags.slice(0, 3).map((name, i) => (
+					<span class:list={['tag', `tag-${i}`]} aria-hidden="true">
+						<i />
+						{name}
+					</span>
+				))
+			}
+			{chip && <span class="chip">{chip}</span>}
+		</div>
+	</div>
+</section>
+
+<style>
+	/* ---------- Hero partido: texto a la izquierda, escena del servicio a la derecha ---------- */
+	.hero {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(48px, 6vw, 88px) clamp(56px, 7vw, 104px);
+		background:
+			radial-gradient(50% 60% at 78% 40%, rgba(200, 255, 47, 0.08), transparent 70%),
+			linear-gradient(180deg, var(--bg), var(--raised));
+		border-bottom: 1px solid var(--line);
+	}
+	.dots {
+		position: absolute;
+		inset: 0;
+		background-image: radial-gradient(circle, rgba(200, 255, 47, 0.14) 1.1px, transparent 1.5px);
+		background-size: 20px 20px;
+		mask-image: radial-gradient(55% 70% at 78% 45%, #000 20%, transparent 75%);
+		pointer-events: none;
+	}
+	.grid {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: center;
+		gap: 40px 64px;
+	}
+	.copy {
+		display: grid;
+		justify-items: start;
+		gap: 18px;
+	}
+	.crumbs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 10px;
+		font-size: 13.5px;
+		color: var(--muted);
+	}
+	.crumbs a {
+		text-decoration: none;
+	}
+	.crumbs a:hover {
+		color: var(--text);
+	}
+	.crumbs [aria-current] {
+		color: var(--lime);
+	}
+	.kind {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 5px 14px 5px 5px;
+		border-radius: 999px;
+		background: rgba(15, 15, 14, 0.8);
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--text);
+	}
+	.kind-icon {
+		display: grid;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		background: rgba(200, 255, 47, 0.1);
+		color: var(--lime);
+	}
+	h1 {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: clamp(38px, 4.6vw, 66px);
+		line-height: 1;
+		letter-spacing: -0.045em;
+		color: var(--text);
+		text-wrap: balance;
+	}
+	.lead {
+		max-width: 34rem;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 4px;
+	}
+	.actions svg {
+		width: 17px;
+		height: 17px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linejoin: round;
+	}
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 22px;
+		margin-top: 6px;
+		padding: 0;
+		list-style: none;
+		font-size: 14px;
+		color: var(--body);
+	}
+	.facts li {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+	}
+	.facts li::before {
+		content: '';
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--lime);
+	}
+	.stage {
+		position: relative;
+		height: clamp(340px, 32vw, 440px);
+		border-radius: 24px;
+		background:
+			radial-gradient(80% 70% at 50% 40%, rgba(200, 255, 47, 0.07), transparent 70%),
+			var(--card);
+		box-shadow:
+			inset 0 0 0 1px var(--line-strong),
+			0 40px 80px rgba(0, 0, 0, 0.35);
+		--scene-inset: 64px 28px 64px;
+	}
+	/* Etiquetas con los planes, flotando suave alrededor de la escena. */
+	.tag {
+		position: absolute;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 7px 12px;
+		border-radius: 999px;
+		background: rgba(22, 22, 21, 0.92);
+		box-shadow:
+			inset 0 0 0 1px var(--line-strong),
+			0 12px 26px rgba(0, 0, 0, 0.35);
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--text);
+		white-space: nowrap;
+		animation: float 6s ease-in-out infinite;
+	}
+	.tag i {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--lime);
+	}
+	.tag-0 {
+		top: 18px;
+		left: 22px;
+	}
+	.tag-1 {
+		top: 18px;
+		right: 22px;
+		animation-delay: -2s;
+	}
+	.tag-2 {
+		right: 22px;
+		bottom: 18px;
+		animation-delay: -4s;
+	}
+	@keyframes float {
+		50% {
+			transform: translateY(-5px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tag {
+			animation: none;
+		}
+	}
+	.chip {
+		position: absolute;
+		left: 20px;
+		bottom: -18px;
+		padding: 10px 16px;
+		border-radius: 12px;
+		background: var(--lime);
+		color: var(--bg);
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 18px;
+		letter-spacing: -0.02em;
+		box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+	}
+
+	/* Con foto: la imagen llena el marco y un velo oscuro deja leer las etiquetas. */
+	.stage.photo {
+		overflow: visible;
+	}
+	.stage.photo :global(img.stage-photo) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border-radius: 24px;
+		object-fit: cover;
+	}
+	.stage.photo::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 24px;
+		background: linear-gradient(180deg, rgba(10, 10, 10, 0.35), transparent 30%, transparent 70%, rgba(10, 10, 10, 0.45));
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+		pointer-events: none;
+	}
+	.stage.photo .tag,
+	.stage.photo .chip {
+		z-index: 1;
+	}
+	@media (max-width: 899px) {
+		.grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.stage {
+			height: clamp(260px, 62vw, 400px);
+			margin-bottom: 18px;
+		}
+	}
+</style>

@@ -4,9 +4,8 @@
  * planes con medidor de inversión, condiciones, cómo trabajamos, otros servicios y cierre por WhatsApp.
  * Mismo lenguaje de puntos y lima que la portada; sin las líneas de riel del diseño anterior.
  */
-import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import Site from '../layouts/Site.astro';
-import Icon from '../components/Icon.astro';
+import SplitHero from '../components/SplitHero.astro';
 import ServiceScene from '../components/ServiceScene.astro';
 import PlanGrid from '../components/PlanGrid.astro';
 import Conditions from '../components/Conditions.astro';
@@ -19,7 +18,7 @@ import { sceneBySlug } from '../lib/scenes';
 interface Props {
 	slug: ServiceSlug;
 }
-const { t, path, catalog, consultationHref } = useI18n(Astro.currentLocale);
+const { t, path, catalog } = useI18n(Astro.currentLocale);
 const service = catalog.serviceBySlug(Astro.props.slug)!;
 const others = catalog.services.filter((s) => s.slug !== service.slug);
 const page = t.pages.service;
@@ -28,49 +27,19 @@ const tags = service.families ? service.families.map((f) => f.title) : service.p
 ---
 
 <Site title={`${service.title} | BootLab`} description={`${service.lead} ${service.from}.`}>
-	<section class="hero" aria-labelledby="service-title">
-		<span class="dots" aria-hidden="true"></span>
-		<div class="wrap grid">
-			<div class="copy" data-reveal>
-				<nav class="crumbs" aria-label={t.ui.breadcrumb}>
-					<a href={path('/')}>{t.ui.home}</a>
-					<span aria-hidden="true">/</span>
-					<a href={path('/#servicios')}>{page.crumb}</a>
-					<span aria-hidden="true">/</span>
-					<span aria-current="page">{service.title}</span>
-				</nav>
-				<p class="kind">
-					<span class="kind-icon"><Icon name={service.icon} size={18} /></span>
-					{service.title}
-				</p>
-				<h1 id="service-title">{service.headline}</h1>
-				<p class="lead">{service.lead}</p>
-				<div class="actions">
-					<a class="btn btn-lime" href={consultationHref} target="_blank" rel="noopener noreferrer">
-						<WhatsAppIcon size={17} />
-						{page.primary}
-						<span class="sr-only">{t.ui.opensWhatsapp}</span>
-					</a>
-					<a class="btn btn-ghost" href="#planes">{page.seePlans}</a>
-				</div>
-				<ul class="facts">
-					<li>{service.billing}</li>
-					<li>{page.freeConsultation}</li>
-					<li>{page.replyTime}</li>
-				</ul>
-			</div>
-			<div class="stage" data-reveal style="--d: 0.1s">
-				<ServiceScene art={sceneBySlug[service.slug]} />
-				{tags.map((name, i) => (
-					<span class:list={['tag', `tag-${i}`]} aria-hidden="true">
-						<i />
-						{name}
-					</span>
-				))}
-				<span class="from">{service.from}</span>
-			</div>
-		</div>
-	</section>
+	<SplitHero
+		crumbs={[{ label: page.crumb, href: '/#servicios' }, { label: service.title }]}
+		kind={{ label: service.title, icon: service.icon }}
+		title={service.headline}
+		lead={service.lead}
+		primary={page.primary}
+		secondary={{ label: page.seePlans, href: '#planes' }}
+		facts={[service.billing, page.freeConsultation, page.replyTime]}
+		tags={tags}
+		chip={service.from}
+	>
+		<ServiceScene art={sceneBySlug[service.slug]} />
+	</SplitHero>
 
 	<section class="plans-section" id="planes" aria-labelledby="planes-title">
 		<div class="wrap">
@@ -194,196 +163,6 @@ const tags = service.families ? service.families.map((f) => f.title) : service.p
 </Site>
 
 <style>
-	/* ---------- Hero partido: texto a la izquierda, escena del servicio a la derecha ---------- */
-	.hero {
-		position: relative;
-		overflow: hidden;
-		padding-block: clamp(48px, 6vw, 88px) clamp(56px, 7vw, 104px);
-		background:
-			radial-gradient(50% 60% at 78% 40%, rgba(200, 255, 47, 0.08), transparent 70%),
-			linear-gradient(180deg, var(--bg), var(--raised));
-		border-bottom: 1px solid var(--line);
-	}
-	.dots {
-		position: absolute;
-		inset: 0;
-		background-image: radial-gradient(circle, rgba(200, 255, 47, 0.14) 1.1px, transparent 1.5px);
-		background-size: 20px 20px;
-		mask-image: radial-gradient(55% 70% at 78% 45%, #000 20%, transparent 75%);
-		pointer-events: none;
-	}
-	.grid {
-		position: relative;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		align-items: center;
-		gap: 40px 64px;
-	}
-	.copy {
-		display: grid;
-		justify-items: start;
-		gap: 18px;
-	}
-	.crumbs {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px 10px;
-		font-size: 13.5px;
-		color: var(--muted);
-	}
-	.crumbs a {
-		text-decoration: none;
-	}
-	.crumbs a:hover {
-		color: var(--text);
-	}
-	.crumbs [aria-current] {
-		color: var(--lime);
-	}
-	.kind {
-		display: inline-flex;
-		align-items: center;
-		gap: 10px;
-		padding: 5px 14px 5px 5px;
-		border-radius: 999px;
-		background: rgba(15, 15, 14, 0.8);
-		box-shadow: inset 0 0 0 1px var(--line-strong);
-		font-size: 14px;
-		font-weight: 600;
-		color: var(--text);
-	}
-	.kind-icon {
-		display: grid;
-		place-items: center;
-		width: 30px;
-		height: 30px;
-		border-radius: 50%;
-		background: rgba(200, 255, 47, 0.1);
-		color: var(--lime);
-	}
-	h1 {
-		font-family: var(--font-display);
-		font-weight: 600;
-		font-size: clamp(38px, 4.6vw, 66px);
-		line-height: 1;
-		letter-spacing: -0.045em;
-		color: var(--text);
-		text-wrap: balance;
-	}
-	.lead {
-		max-width: 34rem;
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
-		margin-top: 4px;
-	}
-	.actions svg {
-		width: 17px;
-		height: 17px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 1.8;
-		stroke-linejoin: round;
-	}
-	.facts {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px 22px;
-		margin-top: 6px;
-		padding: 0;
-		list-style: none;
-		font-size: 14px;
-		color: var(--body);
-	}
-	.facts li {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-	}
-	.facts li::before {
-		content: '';
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--lime);
-	}
-	.stage {
-		position: relative;
-		height: clamp(340px, 32vw, 440px);
-		border-radius: 24px;
-		background:
-			radial-gradient(80% 70% at 50% 40%, rgba(200, 255, 47, 0.07), transparent 70%),
-			var(--card);
-		box-shadow:
-			inset 0 0 0 1px var(--line-strong),
-			0 40px 80px rgba(0, 0, 0, 0.35);
-		--scene-inset: 64px 28px 64px;
-	}
-	/* Etiquetas con los planes, flotando suave alrededor de la escena. */
-	.tag {
-		position: absolute;
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		padding: 7px 12px;
-		border-radius: 999px;
-		background: rgba(22, 22, 21, 0.92);
-		box-shadow:
-			inset 0 0 0 1px var(--line-strong),
-			0 12px 26px rgba(0, 0, 0, 0.35);
-		font-size: 13px;
-		font-weight: 600;
-		color: var(--text);
-		white-space: nowrap;
-		animation: float 6s ease-in-out infinite;
-	}
-	.tag i {
-		width: 7px;
-		height: 7px;
-		border-radius: 50%;
-		background: var(--lime);
-	}
-	.tag-0 {
-		top: 18px;
-		left: 22px;
-	}
-	.tag-1 {
-		top: 18px;
-		right: 22px;
-		animation-delay: -2s;
-	}
-	.tag-2 {
-		right: 22px;
-		bottom: 18px;
-		animation-delay: -4s;
-	}
-	@keyframes float {
-		50% {
-			transform: translateY(-5px);
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.tag {
-			animation: none;
-		}
-	}
-	.from {
-		position: absolute;
-		left: 20px;
-		bottom: -18px;
-		padding: 10px 16px;
-		border-radius: 12px;
-		background: var(--lime);
-		color: var(--bg);
-		font-family: var(--font-display);
-		font-weight: 600;
-		font-size: 18px;
-		letter-spacing: -0.02em;
-		box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
-	}
-
 	/* ---------- Planes ---------- */
 	.plans-section,
 	.others {
@@ -586,13 +365,8 @@ const tags = service.families ? service.families.map((f) => f.title) : service.p
 		.family {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.grid,
 		.head {
 			grid-template-columns: minmax(0, 1fr);
-		}
-		.stage {
-			height: clamp(260px, 62vw, 400px);
-			margin-bottom: 18px;
 		}
 	}
 	@media (max-width: 640px) {
