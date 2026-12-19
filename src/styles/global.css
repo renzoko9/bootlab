@@ -33,6 +33,11 @@ html {
 	color-scheme: dark;
 }
 
+/* Las anclas (#planes, #porque, #metodo) no quedan tapadas por la cabecera fija. */
+section[id] {
+	scroll-margin-top: 72px;
+}
+
 body {
 	margin: 0;
 	background: var(--bg);

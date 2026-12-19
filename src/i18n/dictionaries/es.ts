@@ -209,8 +209,12 @@ export const es = {
 		about: {
 			metaTitle: 'Nosotros | BootLab',
 			crumb: 'Nosotros',
-			primary: 'Hablemos',
-			secondary: 'Ver servicios',
+			primary: 'Agenda tu asesoría gratis',
+			secondary: 'Cómo trabajamos',
+			/** Dato breve bajo los botones, junto a la asesoría gratis y el tiempo de respuesta. */
+			location: 'Equipo en Perú',
+			/** Chip sobre la foto; {count} es la cantidad de productos propios. */
+			productsChip: '{count} productos propios',
 		},
 		products: {
 			metaTitle: 'Productos | BootLab',

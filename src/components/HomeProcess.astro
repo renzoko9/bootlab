@@ -2,10 +2,15 @@
 /**
  * "Cómo trabajamos" en la portada: un riel de puntos une los cuatro pasos y una luz lima lo recorre;
  * cada estación se enciende al pasar y tiene su propia escena (mismo lenguaje que el bento de servicios).
- * Usa los textos de `method` y `steps`; /nosotros y las páginas de servicio siguen con Method.astro.
+ * Usa los textos de `method` y `steps`; también se usa en /nosotros (con `id="metodo"`) y en las páginas de servicio.
  */
 import { useI18n } from '../i18n';
 
+interface Props {
+	/** Ancla de la sección, p. ej. "metodo" en /nosotros. */
+	id?: string;
+}
+const { id } = Astro.props;
 const { t } = useI18n(Astro.currentLocale);
 const { method, steps } = t;
 
@@ -18,7 +23,7 @@ const pulse = Array.from({ length: 24 }, (_, i) => {
 const orbit = Array.from({ length: 10 }, (_, i) => ({ a: i * 36 }));
 ---
 
-<section class="process" aria-labelledby="process-title">
+<section {id} class="process" aria-labelledby="process-title">
 	<div class="wrap">
 		<div class="head" data-reveal>
 			<h2 id="process-title" class="h2">{method.title}</h2>

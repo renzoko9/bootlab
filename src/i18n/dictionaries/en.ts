@@ -205,8 +205,10 @@ export const en: Dictionary = {
 		about: {
 			metaTitle: 'About us | BootLab',
 			crumb: 'About us',
-			primary: "Let's talk",
-			secondary: 'See services',
+			primary: 'Book your free consultation',
+			secondary: 'How we work',
+			location: 'Team based in Peru',
+			productsChip: '{count} products of our own',
 		},
 		products: {
 			metaTitle: 'Products | BootLab',
