@@ -266,6 +266,7 @@ const links: { label: string; hint: string; href: string; external: boolean; ico
 	/* ---------- Página: una columna en el celular, dos en escritorio ---------- */
 	.page {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 36px;
 		max-width: 560px;
 		margin: 0 auto;
@@ -545,6 +546,12 @@ const links: { label: string; hint: string; href: string; external: boolean; ico
 	@media (max-width: 420px) {
 		.lang {
 			display: none;
+		}
+	}
+	/* Teléfonos angostos: los dos botones no caben lado a lado. */
+	@media (max-width: 379px) {
+		.actions {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

@@ -103,7 +103,7 @@ const languages = locales.map((l) => ({
 			</nav>
 			<a class="btn btn-lime talk" href={consultationHref} target="_blank" rel="noopener noreferrer">
 				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M9.1 8.4c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.3.6-.1.8-.9 1.6-1.7 1.6-2.8 0-6.2-3.3-6.2-6.1 0-.6.1-1.1.3-1.6z" fill="currentColor"></path></svg>
-				{t.ui.talk}<span class="sr-only"> {t.ui.viaWhatsapp}</span>
+				<span class="talk-label">{t.ui.talk}</span><span class="sr-only"> {t.ui.viaWhatsapp}</span>
 			</a>
 			<details class="mnav">
 				<summary aria-label={t.ui.openMenu}>
@@ -495,6 +495,24 @@ const languages = locales.map((l) => ({
 	@media (max-width: 599px) {
 		.lang {
 			display: none;
+		}
+	}
+	/* Teléfonos muy angostos (320px): el botón de WhatsApp queda solo con el logo. */
+	@media (max-width: 359px) {
+		.actions {
+			gap: 8px;
+		}
+		.actions .talk {
+			width: 40px;
+			padding: 0;
+		}
+		.talk-label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
 		}
 	}
 </style>
