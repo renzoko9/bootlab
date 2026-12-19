@@ -1,0 +1,321 @@
+---
+/**
+ * Por qué BootLab: las cuatro razones, separadas del equipo a pedido del usuario.
+ * Cada razón lleva una mini escena de puntos (mismo lenguaje que servicios y proceso), siempre con hechos
+ * verdaderos: los productos son los reales y no se muestran cifras.
+ */
+import { about, home, products } from '../data/content';
+
+const { title, lead } = home.why;
+const scenes = ['products', 'reuse', 'measure', 'loop'] as const;
+// Rejilla de módulos ya probados (escena "Reutilizamos lo probado").
+const modules = Array.from({ length: 9 }, (_, i) => ({ x: 24 + (i % 3) * 26, y: 30 + Math.floor(i / 3) * 26, on: [1, 3, 5, 7].includes(i) }));
+// Medidor en arco hecho de puntos (escena "IA aplicada y medible").
+const gauge = Array.from({ length: 19 }, (_, i) => {
+	const a = Math.PI + (i / 18) * Math.PI;
+	return { x: 130 + Math.cos(a) * 62, y: 104 + Math.sin(a) * 62, k: i };
+});
+// Ciclo de acompañamiento.
+const loopNodes = [
+	{ a: -90, label: 'Diagnóstico' },
+	{ a: 30, label: 'Operación' },
+	{ a: 150, label: 'Construcción' },
+];
+---
+
+<section id="porque" class="why-section" aria-labelledby="why-title">
+	<div class="wrap">
+		<div class="head" data-reveal>
+			<h2 id="why-title" class="h2">{title}</h2>
+			<p class="lead">{lead}</p>
+		</div>
+		<ul class="reasons">
+			{
+				about.reasons.map((r, i) => (
+					<li class="reason" data-reveal style={`--d: ${i * 0.06}s`}>
+						<div class="scene" aria-hidden="true">
+							{scenes[i] === 'products' && (
+								<div class="tiles">
+									{products.map((p, k) => (
+										<span class="tile" style={`--k:${k}`}>
+											<img src={p.logo.src} alt="" width={p.logo.width} height={p.logo.height} loading="lazy" />
+											<i class="live" />
+										</span>
+									))}
+								</div>
+							)}
+							{scenes[i] === 'reuse' && (
+								<svg viewBox="0 0 260 130">
+									{modules.map((m) => (
+										<rect x={m.x} y={m.y} width="20" height="20" rx="4" class:list={['mod', { on: m.on }]} />
+									))}
+									<path d="M108 66 H 162" class="carry" />
+									<rect x="174" y="30" width="72" height="72" rx="10" class="target" />
+									<rect x="190" y="46" width="20" height="20" rx="4" class="mod" />
+									<rect x="214" y="46" width="20" height="20" rx="4" class="mod" />
+									<rect x="190" y="70" width="20" height="20" rx="4" class="mod" />
+									<rect x="50" y="56" width="20" height="20" rx="4" class="moving" />
+								</svg>
+							)}
+							{scenes[i] === 'measure' && (
+								<svg viewBox="0 0 260 130">
+									{gauge.map((g) => (
+										<circle cx={g.x} cy={g.y} r="4" class="gdot" style={`--k:${g.k}`} />
+									))}
+									<text x="130" y="100" class="glabel">Medible</text>
+									<text x="130" y="120" class="gsub">horas y tiempos de respuesta</text>
+								</svg>
+							)}
+							{scenes[i] === 'loop' && (
+								<svg viewBox="0 0 260 130">
+									<circle cx="130" cy="64" r="44" class="track" />
+									<circle r="5" class="runner" />
+									{loopNodes.map((n) => {
+										const x = 130 + Math.cos((n.a * Math.PI) / 180) * 44;
+										const y = 64 + Math.sin((n.a * Math.PI) / 180) * 44;
+										return (
+											<g>
+												<circle cx={x} cy={y} r="6" class="lnode" />
+												<text x={x + (n.a === 30 ? 12 : n.a === 150 ? -12 : 0)} y={n.a === -90 ? y - 12 : y + 4} class:list={['llabel', n.a === 30 ? 'start' : n.a === 150 ? 'end' : 'mid']}>
+													{n.label}
+												</text>
+											</g>
+										);
+									})}
+								</svg>
+							)}
+						</div>
+						<strong>{r.title}</strong>
+						<p>{r.body}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.why-section {
+		padding-block: clamp(72px, 8vw, 112px);
+		border-top: 1px solid var(--line);
+	}
+	.head {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		align-items: end;
+		gap: 20px 72px;
+		margin-bottom: 44px;
+	}
+	.reasons {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 14px;
+		padding: 0;
+		list-style: none;
+	}
+	.reason {
+		display: grid;
+		align-content: start;
+		gap: 8px;
+		padding: 16px 20px 24px;
+		border-radius: 18px;
+		background:
+			radial-gradient(120% 80% at 50% 0%, rgba(200, 255, 47, 0.05), transparent 60%),
+			var(--raised);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.scene {
+		height: 130px;
+		margin-bottom: 10px;
+	}
+	.scene svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		font-family: var(--font-sans);
+	}
+	.reason strong {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 20px;
+		letter-spacing: -0.025em;
+		color: var(--text);
+	}
+	.reason p {
+		font-size: 15px;
+		line-height: 1.55;
+	}
+
+	/* Producto propio: los productos reales, cada uno "en vivo" */
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+		height: 100%;
+	}
+	.tile {
+		position: relative;
+		display: grid;
+		place-items: center;
+		border-radius: 10px;
+		background: #161615;
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.tile img {
+		height: 30px;
+		width: auto;
+		max-width: 78%;
+		object-fit: contain;
+		filter: grayscale(1) brightness(1.6);
+		opacity: 0.8;
+	}
+	.live {
+		position: absolute;
+		top: 7px;
+		right: 7px;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--lime);
+		animation: live 1.8s ease-in-out infinite;
+		animation-delay: calc(var(--k) * 0.3s);
+	}
+	@keyframes live {
+		50% {
+			opacity: 0.25;
+			box-shadow: 0 0 0 4px rgba(200, 255, 47, 0.12);
+		}
+	}
+
+	/* Reutilizamos lo probado: un módulo probado viaja al proyecto nuevo */
+	.mod {
+		fill: #262624;
+	}
+	.mod.on {
+		fill: rgba(200, 255, 47, 0.45);
+	}
+	.target {
+		fill: none;
+		stroke: #3a3a36;
+		stroke-dasharray: 3 5;
+	}
+	.carry {
+		stroke: rgba(200, 255, 47, 0.5);
+		stroke-width: 1.6;
+		stroke-dasharray: 3 6;
+		animation: carry 1.2s linear infinite;
+	}
+	@keyframes carry {
+		to {
+			stroke-dashoffset: -18;
+		}
+	}
+	.moving {
+		fill: var(--lime);
+		animation: move 3.6s var(--ease-out) infinite;
+	}
+	@keyframes move {
+		0%,
+		12% {
+			transform: translate(0, 0);
+		}
+		60%,
+		88% {
+			transform: translate(164px, 14px);
+		}
+		100% {
+			transform: translate(164px, 14px);
+			opacity: 0;
+		}
+	}
+
+	/* IA aplicada y medible: el medidor se llena */
+	.gdot {
+		fill: var(--lime);
+		animation: gauge 3.6s ease-in-out infinite;
+		animation-delay: calc(var(--k) * 0.07s);
+	}
+	@keyframes gauge {
+		0%,
+		100% {
+			opacity: 0.15;
+		}
+		45%,
+		80% {
+			opacity: 1;
+		}
+	}
+	.glabel {
+		fill: var(--text);
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 18px;
+		text-anchor: middle;
+	}
+	.gsub {
+		fill: var(--muted);
+		font-size: 11px;
+		text-anchor: middle;
+	}
+
+	/* Acompañamiento continuo: el ciclo no se detiene */
+	.track {
+		fill: none;
+		stroke: #2e2e2b;
+		stroke-dasharray: 2 5;
+	}
+	.runner {
+		fill: var(--lime);
+		filter: drop-shadow(0 0 6px rgba(200, 255, 47, 0.8));
+		offset-path: path('M130 20 A44 44 0 1 1 129.99 20');
+		animation: loop 6s linear infinite;
+	}
+	@keyframes loop {
+		from {
+			offset-distance: 0%;
+		}
+		to {
+			offset-distance: 100%;
+		}
+	}
+	.lnode {
+		fill: var(--bg);
+		stroke: var(--lime);
+		stroke-width: 2;
+	}
+	.llabel {
+		fill: var(--text);
+		font-size: 11px;
+	}
+	.llabel.mid {
+		text-anchor: middle;
+	}
+	.llabel.end {
+		text-anchor: end;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.reasons * {
+			animation: none !important;
+		}
+		.moving {
+			transform: translate(164px, 14px);
+		}
+	}
+
+	@media (max-width: 1099px) {
+		.reasons {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 760px) {
+		.head {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.reasons {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 24px;
+		}
+	}
+</style>
