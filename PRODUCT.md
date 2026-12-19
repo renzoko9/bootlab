@@ -18,9 +18,9 @@ El trabajo del visitante: entender rápido qué hace BOOTLAB, convencerse de que
 
 ## Product Purpose
 
-BOOTLAB es una **consultora de software e IA para tu negocio**: un laboratorio de soluciones tecnológicas a medida.
+BootLab es un **laboratorio de software e IA para tu negocio**: soluciones tecnológicas a medida.
 
-**Forma pública confirmada:** "Consultora de software e IA para tu negocio". "Tu negocio" abarca a todos los perfiles de Users (pymes, empresas medianas, emprendedores y startups): el copy no segmenta por tamaño ni nombra a un solo tipo de cliente. Resuelve la operación de cada cliente con desarrollo a medida, automatización e inteligencia artificial.
+**Forma pública confirmada:** "Laboratorio de software e IA para tu negocio" (en inglés, "Software and AI lab"). En diciembre de 2026 el usuario reemplazó "agencia" y "consultora" por "laboratorio": no volver a usarlas para presentar a BootLab. "Tu negocio" abarca a todos los perfiles de Users (pymes, empresas medianas, emprendedores y startups): el copy no segmenta por tamaño ni nombra a un solo tipo de cliente. Resuelve la operación de cada cliente con desarrollo a medida, automatización e inteligencia artificial.
 
 Trabaja de dos maneras según lo que el cliente ya tenga:
 - **Si ya tiene sistemas**, los mejora sobre esa base, de forma personalizada, o crea herramientas puntuales de apoyo alrededor de ellos, también a medida.
@@ -32,7 +32,7 @@ Los productos propios del laboratorio son **prueba de capacidad**, no la oferta 
 
 ## Positioning
 
-Lo que una consultora vecina no puede afirmar con la misma verdad. Todos los puntos son confirmados y se presentan juntos:
+Lo que otra empresa del rubro no puede afirmar con la misma verdad. Todos los puntos son confirmados y se presentan juntos:
 
 1. **Producto propio.** Es un laboratorio que también crea y opera sus propios productos en producción (Navora, CuentaPe, Lageria, Banned Snacks): sabe mantener software vivo, no solo entregarlo.
 2. **Reutilizar lo probado.** Trae soluciones que ya funcionan en otros negocios y las adapta: más rápido y con menos riesgo que empezar de cero.

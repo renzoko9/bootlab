@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { alternatePaths, defaultLocale, localeMeta, useI18n } from '../i18n';
+import { alternatePaths, defaultLocale, localeMeta, locales, useI18n } from '../i18n';
+import { site as contact } from '../data/content';
 
 interface Props {
 	title: string;
@@ -10,7 +11,28 @@ const { title, description } = Astro.props;
 const { locale, t } = useI18n(Astro.currentLocale);
 const site = 'https://bootlab.net';
 const pageUrl = new URL(Astro.url.pathname, site).href;
-const cover = new URL('/og.png', site).href;
+/** Imagen para compartir en el idioma de la página (public/og.png y public/og-en.png). */
+const cover = new URL(locale === defaultLocale ? '/og.png' : `/og-${locale}.png`, site).href;
+/**
+ * Datos estructurados: le dicen a Google que el sitio se llama "BootLab" (en lugar de mostrar "bootlab.net")
+ * y cuál es su logo y sus redes.
+ */
+const structured = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{ '@type': 'WebSite', '@id': `${site}/#website`, name: 'BootLab', url: `${site}/`, inLanguage: locales },
+		{
+			'@type': 'Organization',
+			'@id': `${site}/#organization`,
+			name: 'BootLab',
+			url: `${site}/`,
+			logo: `${site}/icon-512.png`,
+			description: t.meta.description,
+			email: contact.email,
+			sameAs: contact.socials.map((s) => s.href),
+		},
+	],
+};
 /** La misma página en cada idioma, para hreflang (los buscadores muestran la versión correcta). */
 const alternates = alternatePaths(Astro.url.pathname).map((a) => ({ ...a, href: new URL(a.path, site).href }));
 const defaultHref = alternates.find((a) => a.locale === defaultLocale)?.href;
@@ -47,7 +69,11 @@ const defaultHref = alternates.find((a) => a.locale === defaultLocale)?.href;
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={cover} />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/svg+xml" href="/icon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<script type="application/ld+json" set:html={JSON.stringify(structured)} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link

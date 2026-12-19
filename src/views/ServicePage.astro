@@ -26,7 +26,7 @@ const page = t.pages.service;
 const tags = service.families ? service.families.map((f) => f.title) : service.plans.slice(0, 3).map((p) => p.name);
 ---
 
-<Site title={`${service.title} | BootLab`} description={`${service.lead} ${service.from}.`}>
+<Site title={`${service.title} | BootLab`} description={`${service.lead} ${page.plansFrom} ${service.from}.`}>
 	<SplitHero
 		crumbs={[{ label: page.crumb, href: '/#servicios' }, { label: service.title }]}
 		kind={{ label: service.title, icon: service.icon }}
