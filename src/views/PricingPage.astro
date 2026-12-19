@@ -39,7 +39,7 @@ const tabs = [...services.map((s) => ({ id: s.slug, label: s.title })), { id: 'p
 							{t.ui.viewService} <span aria-hidden="true">→</span>
 						</a>
 					</div>
-					<PlanGrid plans={s.plans} />
+					<PlanGrid plans={s.plans} service={s.title} />
 				</section>
 			))
 		}

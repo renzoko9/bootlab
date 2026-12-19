@@ -23,8 +23,21 @@ interface PlanSpec {
 	price: Price;
 	/** Cuota que se suma al precio, p. ej. 99 al mes. */
 	recurring?: Price;
-	/** Se marca como "Más elegida". */
+	/** Precio anterior, que se muestra tachado junto al actual. */
+	was?: Price;
+	/** Se marca como "Recomendada". */
 	featured?: boolean;
+}
+
+/** Dibujo de un grupo de planes: una pagina, varias paginas o una tienda. */
+export type FamilyArt = 'page' | 'pages' | 'store';
+
+interface FamilySpec {
+	/** Clave del grupo en el diccionario (catalog.services[slug].families[id]). */
+	id: string;
+	art: FamilyArt;
+	/** Ids de los planes del grupo, en orden. */
+	plans: string[];
 }
 
 interface ServiceSpec {
@@ -34,6 +47,8 @@ interface ServiceSpec {
 	/** Precio de entrada para tarjetas y menu. */
 	from: Price;
 	plans: PlanSpec[];
+	/** Opcional: reparte los planes en subgrupos (p. ej. landing, web corporativa, tienda) en la pagina del servicio. */
+	families?: FamilySpec[];
 }
 
 export const serviceSlugs = [
@@ -46,6 +61,7 @@ export const serviceSlugs = [
 ] as const;
 export type ServiceSlug = (typeof serviceSlugs)[number];
 
+
 export const groupKeys = ['construir', 'crecer'] as const;
 export type Group = (typeof groupKeys)[number];
 
@@ -54,14 +70,19 @@ const serviceSpecs: ServiceSpec[] = [
 		slug: 'webs-y-tiendas',
 		icon: 'web',
 		group: 'construir',
-		from: { amount: 790, from: true },
+		from: { amount: 900, from: true },
 		plans: [
-			{ id: 'landing-basica', price: { amount: 790 } },
-			{ id: 'landing-pro', price: { amount: 1290 } },
-			{ id: 'web-esencial', price: { amount: 2500 }, featured: true },
-			{ id: 'web-pro', price: { amount: 3900 } },
-			{ id: 'tienda-inicio', price: { amount: 3500 } },
-			{ id: 'tienda-pro', price: { amount: 6500 } },
+			{ id: 'landing-basica', price: { amount: 900 }, was: { amount: 1500 } },
+			{ id: 'landing-pro', price: { amount: 1600 }, was: { amount: 2200 }, featured: true },
+			{ id: 'web-esencial', price: { amount: 2500 }, was: { amount: 3800 } },
+			{ id: 'web-pro', price: { amount: 3400 }, was: { amount: 5200 } },
+			{ id: 'tienda-inicio', price: { amount: 3500 }, was: { amount: 5500 } },
+			{ id: 'tienda-pro', price: { amount: 6500 }, was: { amount: 9900 } },
+		],
+		families: [
+			{ id: 'landing', art: 'page', plans: ['landing-basica', 'landing-pro'] },
+			{ id: 'corporativa', art: 'pages', plans: ['web-esencial', 'web-pro'] },
+			{ id: 'tienda', art: 'store', plans: ['tienda-inicio', 'tienda-pro'] },
 		],
 	},
 	{
@@ -139,7 +160,7 @@ interface PackageSpec {
 }
 
 const packageSpecs: PackageSpec[] = [
-	{ id: 'emprende', price: { amount: 2390 }, separate: { amount: 2740 }, featured: true },
+	{ id: 'emprende', price: { amount: 2390 }, separate: { amount: 2850 }, featured: true },
 	{ id: 'pyme-digital', price: { amount: 6900 } },
 	{ id: 'tienda-lista', price: { amount: 5490 } },
 ];
@@ -148,12 +169,34 @@ const packageSpecs: PackageSpec[] = [
 
 export interface Plan {
 	name: string;
-	/** Precio principal tal como se muestra: "S/ 790", "desde S/ 6,000", "S/ 12,000 a 20,000". */
+	/** Precio principal tal como se muestra: "S/ 900", "desde S/ 6,000", "S/ 12,000 a 20,000". */
 	price: string;
 	/** Cuota que se suma al precio, p. ej. "+ S/ 99 al mes". */
 	recurring?: string;
+	/** Precio anterior, tachado. */
+	was?: string;
 	desc: string;
+	/** Lo que incluye el plan, punto por punto (opcional). */
+	features?: string[];
+	/** Línea antes de la lista cuando el plan suma a otro: "Todo lo de Landing Básica, más:". */
+	base?: string;
+	/** Aclaración al pie de la lista, p. ej. lo que el plan no incluye. */
+	note?: string;
+	/** Plazo de entrega, fuera de la lista de lo que incluye. */
+	delivery?: string;
 	featured?: boolean;
+	/** Monto base en soles, para comparar planes (medidor de inversión). */
+	amount: number;
+}
+
+/** Un subgrupo de planes de un servicio, con su titulo, su texto y su precio de entrada. */
+export interface PlanFamily {
+	id: string;
+	art: FamilyArt;
+	title: string;
+	lead: string;
+	from: string;
+	plans: Plan[];
 }
 
 export interface Service {
@@ -170,6 +213,7 @@ export interface Service {
 	/** Como se cobra esta categoria. */
 	billing: string;
 	plans: Plan[];
+	families?: PlanFamily[];
 }
 
 export interface Package {
@@ -182,7 +226,7 @@ export interface Package {
 
 const amount = new Intl.NumberFormat('en-US');
 
-/** "S/ 790", "desde S/ 6,000", "S/ 12,000 a 20,000", "S/ 120 al mes"… en el idioma pedido. */
+/** "S/ 900", "desde S/ 6,000", "S/ 12,000 a 20,000", "S/ 120 al mes"… en el idioma pedido. */
 export function formatPrice(price: Price, locale: Locale): string {
 	const words = getDictionary(locale).catalog.price;
 	let text = `S/ ${amount.format(price.amount)}`;
@@ -196,6 +240,40 @@ export function getCatalog(locale: Locale) {
 	const t = getDictionary(locale).catalog;
 	const services: Service[] = serviceSpecs.map((spec) => {
 		const text = t.services[spec.slug];
+		const plans: Plan[] = spec.plans.map((plan) => {
+			const planText = (
+				text.plans as Record<string, { name: string; desc: string; base?: string; note?: string; delivery?: string; features?: readonly string[] }>
+			)[plan.id];
+			if (!planText) throw new Error(`Falta el texto del plan "${plan.id}" (${spec.slug}) en el idioma "${locale}".`);
+			return {
+				name: planText.name,
+				desc: planText.desc,
+				features: planText.features && [...planText.features],
+				base: planText.base,
+				note: planText.note,
+				delivery: planText.delivery,
+				price: formatPrice(plan.price, locale),
+				recurring: plan.recurring && `+ ${formatPrice(plan.recurring, locale)}`,
+				was: plan.was && formatPrice(plan.was, locale),
+				featured: plan.featured,
+				amount: plan.price.amount,
+			};
+		});
+		const familyTexts = (text as { families?: Record<string, { title: string; lead: string }> }).families ?? {};
+		const families = spec.families?.map((family) => {
+			const familyText = familyTexts[family.id];
+			if (!familyText) throw new Error(`Falta el texto del grupo "${family.id}" (${spec.slug}) en el idioma "${locale}".`);
+			const members = family.plans.map((id) => plans[spec.plans.findIndex((p) => p.id === id)]);
+			if (members.some((m) => !m)) throw new Error(`El grupo "${family.id}" (${spec.slug}) nombra un plan que no existe.`);
+			return {
+				id: family.id,
+				art: family.art,
+				title: familyText.title,
+				lead: familyText.lead,
+				from: formatPrice({ amount: Math.min(...members.map((m) => m.amount)), from: true }, locale),
+				plans: members,
+			};
+		});
 		return {
 			slug: spec.slug,
 			icon: spec.icon,
@@ -206,17 +284,8 @@ export function getCatalog(locale: Locale) {
 			headline: text.headline,
 			lead: text.lead,
 			billing: text.billing,
-			plans: spec.plans.map((plan) => {
-				const planText = (text.plans as Record<string, { name: string; desc: string }>)[plan.id];
-				if (!planText) throw new Error(`Falta el texto del plan "${plan.id}" (${spec.slug}) en el idioma "${locale}".`);
-				return {
-					name: planText.name,
-					desc: planText.desc,
-					price: formatPrice(plan.price, locale),
-					recurring: plan.recurring && `+ ${formatPrice(plan.recurring, locale)}`,
-					featured: plan.featured,
-				};
-			}),
+			plans,
+			families,
 		};
 	});
 	const packages: Package[] = packageSpecs.map((spec) => {
