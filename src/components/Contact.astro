@@ -1,44 +1,32 @@
 ---
 import { contact, site } from '../data/content';
-import { CONVERGE, LANE_X, convergePaths } from '../lib/circuits';
-
-const paths = convergePaths();
-const nodes = [LANE_X.center - CONVERGE.spread, LANE_X.center, LANE_X.center + CONVERGE.spread];
+import RailBand from './RailBand.astro';
 ---
 
-<section class="contact stage" aria-labelledby="contacto">
-	<svg
-		class="converge"
-		viewBox={`0 0 ${CONVERGE.width} ${CONVERGE.height}`}
-		aria-hidden="true"
-		focusable="false"
-	>
-		<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-			{paths.map((d) => <path d={d} stroke="#c8ff2f" stroke-opacity="0.08" stroke-width="10" />)}
-			{paths.map((d) => <path d={d} stroke="#c8ff2f" stroke-opacity="0.45" stroke-width="3" />)}
-		</g>
-		{nodes.map((cx) => <circle cx={cx} cy={CONVERGE.nodeY} r="7" fill="#0a0a0a" stroke="#c8ff2f" stroke-width="3" />)}
-	</svg>
-
-	<div class="copy" data-reveal>
-		<h2 id="contacto">{contact.title}</h2>
-		<p>{contact.lead}</p>
-	</div>
-
-	<form class="form" data-reveal data-email={site.email}>
-		<div class="group">
-			<label for="operacion">{contact.messageLabel}</label>
-			<textarea id="operacion" name="operacion" rows="4" placeholder={contact.messagePlaceholder} required></textarea>
+<section class="contact" aria-labelledby={contact.id}>
+	<RailBand height={160} flip />
+	<div class="wrap inner">
+		<div class="copy" data-reveal>
+			<h2 id={contact.id} class="h2">{contact.title}</h2>
+			<p class="lead">{contact.lead}</p>
+			<a class="btn btn-ghost wa" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">{contact.whatsapp}</a>
 		</div>
-		<div class="row">
+
+		<form class="form" data-reveal style="--d: 0.08s" data-email={site.email}>
+			<div class="group">
+				<label for="operacion">{contact.messageLabel}</label>
+				<textarea id="operacion" name="operacion" rows="5" placeholder={contact.messagePlaceholder} required></textarea>
+			</div>
 			<div class="group">
 				<label for="correo">{contact.emailLabel}</label>
 				<input id="correo" name="email" type="email" autocomplete="email" placeholder={contact.emailPlaceholder} required />
 			</div>
-			<button class="btn btn-lime" type="submit">{contact.submit}</button>
-		</div>
-		<p class="note">{contact.note}</p>
-	</form>
+			<div class="row">
+				<p class="note">{contact.note}</p>
+				<button class="btn btn-lime" type="submit">{contact.submit}</button>
+			</div>
+		</form>
+	</div>
 </section>
 
 <script>
@@ -52,7 +40,7 @@ const nodes = [LANE_X.center - CONVERGE.spread, LANE_X.center, LANE_X.center + C
 		const data = new FormData(form);
 		const message = String(data.get('operacion') ?? '').trim();
 		const email = String(data.get('email') ?? '').trim();
-		const subject = 'Contacto desde la web de BOOTLAB';
+		const subject = 'Contacto desde la web de BootLab';
 		const body = `${message}
 
 Correo de contacto: ${email}`;
@@ -62,60 +50,42 @@ Correo de contacto: ${email}`;
 
 <style>
 	.contact {
-		padding-bottom: 160px;
+		padding-bottom: clamp(96px, 12vw, 160px);
+		border-top: 1px solid var(--line);
 	}
-	.converge {
-		display: block;
-		width: 100%;
-		height: auto;
-		pointer-events: none;
+	.inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(40px, 6vw, 96px);
+		align-items: start;
+		margin-top: 24px;
 	}
 	.copy {
-		max-width: 800px;
-		margin: 56px auto 0;
-		padding-inline: 20px;
-		text-align: center;
+		display: grid;
+		gap: 20px;
+		justify-items: start;
 	}
-	h2 {
-		margin-bottom: 18px;
-		font-family: var(--font-display);
-		font-weight: 400;
-		text-transform: uppercase;
-		font-size: clamp(40px, 5.278cqw, 76px);
-		line-height: 0.96;
-		color: var(--lime);
-		scroll-margin-top: 120px;
+	.h2 {
+		font-size: clamp(40px, 5.4vw, 72px);
+		scroll-margin-top: 96px;
 	}
-	.copy p {
-		max-width: 34rem;
-		margin-inline: auto;
-		font-size: 18px;
+	.wa {
+		margin-top: 8px;
 	}
 	.form {
-		display: flex;
-		flex-direction: column;
+		display: grid;
 		gap: 20px;
-		max-width: 640px;
-		margin: 56px auto 0;
 		padding: 28px;
-		border-radius: 16px;
-		background: var(--card);
+		border-radius: 10px;
+		background: var(--raised);
 		box-shadow: inset 0 0 0 1px var(--line);
 	}
 	.group {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-		min-width: 0;
-	}
-	.row {
 		display: grid;
-		grid-template-columns: 1fr auto;
-		align-items: end;
-		gap: 12px;
+		gap: 8px;
 	}
 	label {
-		font-size: 14px;
+		font-size: 14.5px;
 		font-weight: 500;
 		color: var(--text);
 	}
@@ -124,64 +94,53 @@ Correo de contacto: ${email}`;
 		width: 100%;
 		border: 0;
 		outline: none;
-		border-radius: 12px;
+		border-radius: 6px;
 		background: var(--bg);
 		box-shadow: inset 0 0 0 1px var(--line-strong);
 		color: var(--text);
 		font: inherit;
 		font-size: 16px;
 		line-height: 1.5;
-		transition: box-shadow 0.2s;
+		caret-color: var(--lime);
+		transition: box-shadow 0.2s var(--ease-out);
 	}
 	textarea {
-		min-height: 120px;
+		min-height: 132px;
 		padding: 14px 16px;
 		resize: vertical;
 	}
 	input {
-		height: 52px;
+		height: 50px;
 		padding: 0 16px;
 	}
-	textarea:focus,
-	input:focus {
+	textarea:focus-visible,
+	input:focus-visible {
 		box-shadow: inset 0 0 0 1px var(--lime);
 	}
-	textarea::placeholder,
-	input::placeholder {
+	::placeholder {
 		color: var(--muted);
 	}
-	button {
-		justify-content: center;
-		height: 52px;
-		padding: 0 28px;
-		border: 0;
-		border-radius: 12px;
-		cursor: pointer;
-		font: inherit;
-		font-size: 15px;
-		font-weight: 600;
+	.row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+	.row .btn {
+		min-height: 46px;
+		padding: 0 20px;
 	}
 	.note {
-		font-size: 13px;
+		font-size: 13.5px;
 		color: var(--muted);
 	}
-
-	@media (max-width: 1023px) {
-		.contact {
-			padding-bottom: 96px;
-		}
-		.converge {
-			display: none;
-		}
-		.form {
-			margin: 40px 20px 0 var(--rail-pad);
-			padding: 20px;
-		}
-		.row {
+	@media (max-width: 899px) {
+		.inner {
 			grid-template-columns: 1fr;
 		}
-		button {
-			width: 100%;
+		.form {
+			padding: 20px;
 		}
 	}
 </style>

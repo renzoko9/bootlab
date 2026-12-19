@@ -1,0 +1,113 @@
+---
+import { products, proof } from '../data/content';
+
+interface Props {
+	/** Recibe la banda verde del hero de la portada y la funde hacia el fondo. */
+	afterHero?: boolean;
+}
+const { afterHero = false } = Astro.props;
+---
+
+<section class:list={['proof', { 'after-hero': afterHero }]} aria-label={proof.title}>
+	<div class="wrap inner" data-reveal>
+		<p class="title">{proof.title}</p>
+		<ul class="logos">
+			{
+				products.map((p) => (
+					<li>
+						<a href={p.url} target="_blank" rel="noopener noreferrer">
+							<img src={p.logo.src} alt="" width={p.logo.width} height={p.logo.height} loading="lazy" />
+							{p.wordmark !== 'image' && <span>{p.name}</span>}
+							{p.wordmark === 'image' && <span class="sr-only">{p.name}</span>}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.proof {
+		position: relative;
+		border-block: 1px solid var(--line);
+		background:
+			radial-gradient(60% 140% at 0% 0%, rgba(200, 255, 47, 0.05), transparent 60%),
+			var(--raised);
+	}
+	.after-hero {
+		border-top: 0;
+		background: linear-gradient(180deg, #2b7300 0%, #123300 40%, var(--bg) 100%);
+	}
+	.after-hero .inner {
+		padding-block: 56px 64px;
+	}
+	.inner {
+		display: grid;
+		grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+		align-items: center;
+		gap: 48px;
+		padding-block: 44px;
+	}
+	.title {
+		font-size: 22px;
+		line-height: 1.25;
+		letter-spacing: -0.015em;
+		color: var(--text);
+		text-wrap: balance;
+	}
+	.logos {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 12px;
+		padding: 0;
+		list-style: none;
+	}
+	.logos a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		height: 72px;
+		padding: 0 16px;
+		border-radius: 8px;
+		text-decoration: none;
+		color: var(--text);
+		font-weight: 600;
+		font-size: 18px;
+		letter-spacing: -0.01em;
+		filter: grayscale(1);
+		opacity: 0.72;
+		transition:
+			filter 0.3s var(--ease-out),
+			opacity 0.3s var(--ease-out),
+			background-color 0.3s var(--ease-out);
+	}
+	.logos a:hover {
+		filter: none;
+		opacity: 1;
+		background: rgba(255, 255, 255, 0.03);
+	}
+	.logos img {
+		height: 30px;
+		width: auto;
+		border-radius: 7px;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	@media (max-width: 899px) {
+		.inner {
+			grid-template-columns: 1fr;
+			gap: 20px;
+		}
+		.logos {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>
