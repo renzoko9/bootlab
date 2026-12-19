@@ -61,6 +61,19 @@ export const serviceSlugs = [
 ] as const;
 export type ServiceSlug = (typeof serviceSlugs)[number];
 
+/**
+ * Servicios que se publican en la web. Los demás siguen definidos aquí y en los diccionarios, pero no salen
+ * en el menú, la portada, /precios, el pie ni generan su página, hasta que el usuario los dé por listos.
+ * Para mostrar uno, agrégalo a esta lista.
+ */
+export const publishedSlugs: readonly ServiceSlug[] = ['webs-y-tiendas'];
+/** Los paquetes combinan servicios aún ocultos (logo, chatbot, marketing), así que tampoco se publican. */
+const publishPackages = false;
+/**
+ * La página /precios queda oculta: sin enlaces en el menú ni en el pie, y su URL lleva a los planes de
+ * Webs y tiendas. Para volver a mostrarla, ponlo en true.
+ */
+export const publishPricingPage = false;
 
 export const groupKeys = ['construir', 'crecer'] as const;
 export type Group = (typeof groupKeys)[number];
@@ -238,7 +251,9 @@ export function formatPrice(price: Price, locale: Locale): string {
 /** El catalogo completo en un idioma. Falla en el build si falta algun texto en el diccionario. */
 export function getCatalog(locale: Locale) {
 	const t = getDictionary(locale).catalog;
-	const services: Service[] = serviceSpecs.map((spec) => {
+	const services: Service[] = serviceSpecs
+		.filter((spec) => publishedSlugs.includes(spec.slug))
+		.map((spec) => {
 		const text = t.services[spec.slug];
 		const plans: Plan[] = spec.plans.map((plan) => {
 			const planText = (
@@ -288,7 +303,7 @@ export function getCatalog(locale: Locale) {
 			families,
 		};
 	});
-	const packages: Package[] = packageSpecs.map((spec) => {
+	const packages: Package[] = (publishPackages ? packageSpecs : []).map((spec) => {
 		const text = (t.packages as Record<string, { name: string; desc: string }>)[spec.id];
 		if (!text) throw new Error(`Falta el texto del paquete "${spec.id}" en el idioma "${locale}".`);
 		return {

@@ -1,9 +1,9 @@
 ---
 import ServicePage from '../../../views/ServicePage.astro';
-import { serviceSlugs } from '../../../data/catalog';
+import { publishedSlugs, serviceSlugs } from '../../../data/catalog';
 
 export function getStaticPaths() {
-	return serviceSlugs.map((slug) => ({ params: { slug } }));
+	return publishedSlugs.map((slug) => ({ params: { slug } }));
 }
 ---
 
