@@ -1,22 +1,23 @@
 ---
 /**
- * Quiénes somos: el equipo como protagonista (sección propia, separada de "Por qué BootLab").
- * Retratos verticales grandes; sin foto se dibuja una silueta de puntos en el lenguaje del sitio.
- * Los datos viven en `home.team.members` (content.ts).
+ * Quiénes somos: el equipo en un collage de fotos, como grupo y sin nombres ni cargos (pedido del usuario).
+ * Las fotos viven en src/assets/equipo y Astro las optimiza (WebP en varios tamaños).
  */
-import { home } from '../data/content';
+import { Image } from 'astro:assets';
+import { useI18n } from '../i18n';
+import retratoA from '../assets/equipo/equipo-1.jpg';
+import grupo from '../assets/equipo/equipo-2.jpg';
+import retratoB from '../assets/equipo/equipo-3.jpg';
 
-const { title, lead, members } = home.team;
+const { t } = useI18n(Astro.currentLocale);
+const { title, lead, caption, personAlt, pairAlt } = t.home.team;
 
-// Silueta de puntos: cabeza y hombros dentro de un marco 120 × 160.
-const silhouette: { x: number; y: number; o: number }[] = [];
-for (let y = 6; y < 160; y += 6) {
-	for (let x = 6; x < 120; x += 6) {
-		const head = (x - 60) ** 2 + (y - 54) ** 2 <= 24 ** 2;
-		const body = y > 92 && ((x - 60) / 50) ** 2 + ((y - 150) / 58) ** 2 <= 1;
-		if (head || body) silhouette.push({ x, y, o: head ? 0.55 : 0.32 + ((x * 7 + y) % 5) * 0.04 });
-	}
-}
+// Orden del collage: retrato, foto grupal al centro, retrato. `pos` ajusta el encuadre de cada foto.
+const photos = [
+	{ src: retratoA, alt: personAlt, cls: 'side up', pos: '50% 22%' },
+	{ src: grupo, alt: pairAlt, cls: 'main', pos: '50% 38%' },
+	{ src: retratoB, alt: personAlt, cls: 'side down', pos: '50% 30%' },
+];
 ---
 
 <section id="nosotros" class="team-section" aria-labelledby="team-title">
@@ -26,41 +27,28 @@ for (let y = 6; y < 160; y += 6) {
 			<p class="lead">{lead}</p>
 		</div>
 
-		<ul class="team">
+		<figure class="collage" data-reveal>
+			<span class="dots" aria-hidden="true"></span>
 			{
-				members.map((m, i) => (
-					<li class="person" data-reveal style={`--d: ${i * 0.07}s`}>
-						<figure>
-							<div class="portrait">
-								{m.photo ? (
-									<img src={m.photo} alt={`Retrato de ${m.name}`} width="600" height="800" loading="lazy" />
-								) : (
-									<svg class="placeholder" viewBox="0 0 120 160" role="img" aria-label="Foto pendiente">
-										{silhouette.map((d) => (
-											<circle cx={d.x} cy={d.y} r="1.9" style={`opacity:${d.o}`} />
-										))}
-									</svg>
-								)}
-								<span class="shade" aria-hidden="true" />
-							</div>
-							<figcaption>
-								<strong>{m.name}</strong>
-								<span class="role">{m.role}</span>
-								{m.bio && <p>{m.bio}</p>}
-								{m.linkedin && (
-									<a class="linkedin" href={m.linkedin} target="_blank" rel="noopener noreferrer">
-										<svg viewBox="0 0 24 24" aria-hidden="true">
-											<path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-4.5a2.5 2.5 0 0 1 5 0v4.5M10.5 11v6.5" />
-										</svg>
-										LinkedIn<span class="sr-only"> de {m.name}</span>
-									</a>
-								)}
-							</figcaption>
-						</figure>
-					</li>
+				photos.map((p) => (
+					<div class:list={['shot', p.cls]}>
+						<Image
+							src={p.src}
+							alt={p.alt}
+							widths={[360, 560, 820, 1200]}
+							sizes="(max-width: 760px) 92vw, (max-width: 1099px) 46vw, 40vw"
+							style={`object-position: ${p.pos}`}
+							loading="lazy"
+							decoding="async"
+						/>
+					</div>
 				))
 			}
-		</ul>
+			<figcaption>
+				<span class="mark" aria-hidden="true"><img src="/favicon.svg" alt="" width="14" height="17" /></span>
+				{caption}
+			</figcaption>
+		</figure>
 	</div>
 </section>
 
@@ -77,149 +65,133 @@ for (let y = 6; y < 160; y += 6) {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
 		align-items: end;
 		gap: 20px 72px;
-		margin-bottom: 48px;
+		margin-bottom: 56px;
 	}
 
-	.team {
+	/* Collage: las tres fotos a la misma altura, la grupal al centro y los retratos desfasados. */
+	.collage {
+		position: relative;
 		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 16px;
-		padding: 0;
-		list-style: none;
-	}
-	figure {
-		display: grid;
+		grid-template-columns: 0.8fr 1.45fr 0.88fr;
+		align-items: center;
 		gap: 16px;
 		margin: 0;
+		padding-block: 28px 56px;
 	}
-	.portrait {
+	.dots {
+		position: absolute;
+		inset: 0 -12px;
+		z-index: -1;
+		background-image: radial-gradient(circle, rgba(200, 255, 47, 0.16) 1.2px, transparent 1.6px);
+		background-size: 18px 18px;
+		mask-image: radial-gradient(70% 60% at 50% 50%, #000 30%, transparent 75%);
+		pointer-events: none;
+	}
+	.shot {
 		position: relative;
 		overflow: hidden;
-		aspect-ratio: 3 / 4;
-		border-radius: 18px;
-		background:
-			radial-gradient(80% 60% at 50% 25%, rgba(200, 255, 47, 0.08), transparent 70%),
-			var(--card);
-		box-shadow: inset 0 0 0 1px var(--line);
+		height: clamp(280px, 30vw, 420px);
+		border-radius: 20px;
+		background: var(--card);
+		box-shadow:
+			inset 0 0 0 1px var(--line),
+			0 24px 48px rgba(0, 0, 0, 0.35);
 		transition: box-shadow 0.4s var(--ease-out);
 	}
-	.portrait img,
-	.placeholder {
-		position: absolute;
-		inset: 0;
+	.shot.up {
+		transform: translateY(-24px);
+	}
+	.shot.down {
+		transform: translateY(24px);
+	}
+	.shot :global(img) {
+		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: transform 0.6s var(--ease-out);
+		filter: saturate(0.92) contrast(1.03);
+		transition: transform 0.7s var(--ease-out);
 	}
-	.placeholder {
-		inset: 12% 10% 0;
-		width: 80%;
-		height: 88%;
-	}
-	.placeholder circle {
-		fill: var(--lime);
-	}
-	.shade {
+	/* Leve velo verde hacia abajo para unir fotos de distinta luz con la marca. */
+	.shot::after {
+		content: '';
 		position: absolute;
-		inset: auto 0 0;
-		height: 35%;
-		background: linear-gradient(transparent, rgba(10, 10, 10, 0.55));
+		inset: 0;
+		background: linear-gradient(180deg, transparent 55%, rgba(10, 20, 0, 0.45));
 		pointer-events: none;
 	}
-	.person:hover .portrait {
+	.shot:hover {
 		box-shadow:
 			inset 0 0 0 1px rgba(200, 255, 47, 0.55),
-			0 18px 40px rgba(0, 0, 0, 0.35);
+			0 28px 56px rgba(0, 0, 0, 0.4);
 	}
-	.person:hover .portrait img,
-	.person:hover .placeholder {
+	.shot:hover :global(img) {
 		transform: scale(1.04);
 	}
 	figcaption {
-		display: grid;
-		gap: 4px;
-	}
-	figcaption strong {
-		font-family: var(--font-display);
-		font-weight: 600;
-		font-size: 19px;
-		letter-spacing: -0.025em;
-		color: var(--text);
-	}
-	.role {
-		font-size: 14.5px;
-		font-weight: 600;
-		color: var(--lime);
-	}
-	figcaption p {
-		margin-top: 4px;
-		font-size: 14.5px;
-		line-height: 1.5;
-	}
-	/* Ojo: no usar la clase "in"; es la que agrega motion.ts a los elementos revelados. */
-	.linkedin {
+		position: absolute;
+		left: 50%;
+		bottom: 8px;
+		transform: translateX(-50%);
 		display: inline-flex;
 		align-items: center;
-		gap: 6px;
-		margin-top: 6px;
-		font-size: 14px;
+		gap: 10px;
+		padding: 8px 16px 8px 8px;
+		border-radius: 999px;
+		background: rgba(15, 15, 14, 0.9);
+		box-shadow: inset 0 0 0 1px var(--line-strong);
+		backdrop-filter: blur(8px);
+		font-size: 14.5px;
 		font-weight: 600;
 		color: var(--text);
-		text-decoration: none;
+		white-space: nowrap;
 	}
-	.linkedin svg {
-		width: 18px;
-		height: 18px;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 1.8;
-		stroke-linecap: round;
-		stroke-linejoin: round;
+	.mark {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: #161615;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.portrait,
-		.portrait img,
-		.placeholder {
+		.shot,
+		.shot :global(img) {
 			transition: none;
 		}
-		.person:hover .portrait img,
-		.person:hover .placeholder {
+		.shot:hover :global(img) {
 			transform: none;
 		}
 	}
 
-	/* Tablet: 3 + 2, con la segunda fila centrada. */
+	/* Tablet y móvil: la foto grupal arriba a lo ancho, los dos retratos lado a lado debajo. */
 	@media (max-width: 1099px) {
-		.team {
-			display: flex;
-			flex-wrap: wrap;
-			justify-content: center;
-			gap: 28px 16px;
+		.collage {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			padding-block: 0 64px;
 		}
-		.person {
-			flex: 0 0 calc((100% - 32px) / 3);
+		.shot.main {
+			grid-column: 1 / -1;
+			grid-row: 1;
+			height: clamp(240px, 52vw, 460px);
+		}
+		.shot.up,
+		.shot.down {
+			transform: none;
+			height: clamp(220px, 48vw, 420px);
 		}
 	}
 	@media (max-width: 760px) {
 		.head {
 			grid-template-columns: minmax(0, 1fr);
+			margin-bottom: 36px;
 		}
-		/* En móvil el equipo se desliza en fila: retratos grandes y sin tarjetas huérfanas. */
-		.team {
-			display: flex;
-			flex-wrap: nowrap;
-			justify-content: flex-start;
-			overflow-x: auto;
-			scroll-snap-type: x mandatory;
-			margin-right: calc(-1 * var(--gutter));
-			padding-right: var(--gutter);
-			scrollbar-width: none;
+		.collage {
+			gap: 10px;
 		}
-		.person {
-			flex: 0 0 72%;
-			scroll-snap-align: start;
+		.shot {
+			border-radius: 16px;
 		}
 	}
 </style>
