@@ -250,6 +250,10 @@ export const en: Dictionary = {
 			open: 'Open',
 			shareText: 'BootLab, software and AI consultancy for your business.',
 			copied: 'Link copied',
+			website: 'Go to website',
+			homeLabel: 'Back to the BootLab home page',
+			whatsappHint: 'Book your free consultation',
+			location: 'Peru',
 		},
 	},
 	catalog: {

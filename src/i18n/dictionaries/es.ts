@@ -256,6 +256,11 @@ export const es = {
 			open: 'Abrir',
 			shareText: 'BootLab, consultora de software e IA para tu negocio.',
 			copied: 'Enlace copiado',
+			/** Barra superior: vuelve a la web. */
+			website: 'Ir a la web',
+			homeLabel: 'Volver al inicio de BootLab',
+			whatsappHint: 'Agenda tu asesoría gratis',
+			location: 'Perú',
 		},
 	},
 	/** Textos del catálogo; los montos y la estructura están en src/data/catalog.ts. */
