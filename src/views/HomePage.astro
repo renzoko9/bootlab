@@ -1,0 +1,24 @@
+---
+/** Portada (la misma en ambos idiomas; las rutas viven en src/pages y src/pages/en). */
+import Site from '../layouts/Site.astro';
+import HomeHero from '../components/HomeHero.astro';
+import Proof from '../components/Proof.astro';
+import HomeServices from '../components/HomeServices.astro';
+import HomeProcess from '../components/HomeProcess.astro';
+import HomeWhy from '../components/HomeWhy.astro';
+import HomeTeam from '../components/HomeTeam.astro';
+import HomeContact from '../components/HomeContact.astro';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n(Astro.currentLocale);
+---
+
+<Site title={t.meta.title} description={t.meta.description}>
+	<HomeHero />
+	<Proof afterHero />
+	<HomeServices />
+	<HomeProcess />
+	<HomeTeam />
+	<HomeWhy />
+	<HomeContact />
+</Site>

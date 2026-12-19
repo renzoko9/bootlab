@@ -1,0 +1,63 @@
+---
+/** Página de un servicio: planes, condiciones, otros servicios y método. */
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import PlanGrid from '../components/PlanGrid.astro';
+import Conditions from '../components/Conditions.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import Method from '../components/Method.astro';
+import Contact from '../components/Contact.astro';
+import type { ServiceSlug } from '../data/catalog';
+import { useI18n } from '../i18n';
+
+interface Props {
+	slug: ServiceSlug;
+}
+const { t, catalog } = useI18n(Astro.currentLocale);
+const service = catalog.serviceBySlug(Astro.props.slug)!;
+const others = catalog.services.filter((s) => s.slug !== service.slug);
+const page = t.pages.service;
+---
+
+<Site title={`${service.title} | BootLab`} description={`${service.lead} ${service.from}.`}>
+	<PageHero
+		title={service.headline}
+		lead={service.lead}
+		icon={service.icon}
+		crumbs={[{ label: page.crumb }, { label: service.title }]}
+		primary={{ label: page.primary, href: '#contacto' }}
+		secondary={{ label: page.secondary, href: '/precios' }}
+	/>
+
+	<section class="plans-section" aria-labelledby="planes">
+		<div class="wrap">
+			<div class="head" data-reveal>
+				<h2 id="planes" class="h2">{page.plansTitle}</h2>
+				<p class="lead">{service.billing} {page.plansNote}</p>
+			</div>
+			<PlanGrid plans={service.plans} />
+			<div class="cond">
+				<Conditions />
+			</div>
+		</div>
+	</section>
+
+	<ServicesGrid title={page.others} items={others} compact />
+	<Method />
+	<Contact />
+</Site>
+
+<style>
+	.plans-section {
+		padding-block: clamp(72px, 9vw, 120px);
+	}
+	.head {
+		display: grid;
+		gap: 16px;
+		max-width: 46rem;
+		margin-bottom: 48px;
+	}
+	.cond {
+		margin-top: 40px;
+	}
+</style>

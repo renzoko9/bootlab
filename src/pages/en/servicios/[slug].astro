@@ -1,0 +1,10 @@
+---
+import ServicePage from '../../../views/ServicePage.astro';
+import { serviceSlugs } from '../../../data/catalog';
+
+export function getStaticPaths() {
+	return serviceSlugs.map((slug) => ({ params: { slug } }));
+}
+---
+
+<ServicePage slug={Astro.params.slug as (typeof serviceSlugs)[number]} />

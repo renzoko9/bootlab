@@ -1,0 +1,169 @@
+---
+/** Productos propios: una fila por producto con su captura. */
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Contact from '../components/Contact.astro';
+import { useI18n } from '../i18n';
+
+const { t, products } = useI18n(Astro.currentLocale);
+const page = t.pages.products;
+---
+
+<Site title={page.metaTitle} description={page.lead}>
+	<PageHero title={page.title} lead={page.lead} crumbs={[{ label: page.crumb }]} primary={{ label: page.primary, href: '#contacto' }} />
+
+	<div class="wrap list">
+		{
+			products.map((p, i) => (
+				<article class:list={['row', { flip: i % 2 === 1 }]} aria-labelledby={`p-${i}`} data-reveal>
+					<div class="copy">
+						<span class="tag mono">{p.category}</span>
+						<h2 id={`p-${i}`}>
+							<img
+								class:list={['logo', { wide: p.wordmark === 'image' }]}
+								src={p.logo.src}
+								alt={p.wordmark === 'image' ? p.logo.alt : ''}
+								width={p.logo.width}
+								height={p.logo.height}
+								loading="lazy"
+							/>
+							{p.wordmark !== 'image' && <span>{p.name}</span>}
+						</h2>
+						<p>{p.description}</p>
+						<a class="btn btn-ghost" href={p.url} target="_blank" rel="noopener noreferrer">
+							{t.ui.visit} {p.domain} <span aria-hidden="true">↗</span>
+						</a>
+					</div>
+					<a class="frame" href={p.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+						<span class="bar">
+							<i />
+							<i />
+							<i />
+							<span class="url mono">{p.domain}</span>
+						</span>
+						<img src={p.screen} alt="" width="1440" height="900" loading="lazy" decoding="async" />
+					</a>
+				</article>
+			))
+		}
+	</div>
+
+	<Contact />
+</Site>
+
+<style>
+	.list {
+		display: grid;
+		gap: clamp(48px, 7vw, 96px);
+		padding-block: clamp(56px, 7vw, 96px) clamp(80px, 10vw, 140px);
+	}
+	.row {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		align-items: center;
+		gap: clamp(32px, 5vw, 72px);
+		padding: clamp(24px, 3vw, 40px);
+		border-radius: 14px;
+		background:
+			radial-gradient(60% 80% at 0% 0%, rgba(200, 255, 47, 0.04), transparent 70%),
+			var(--raised);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.row.flip {
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	}
+	.row.flip .copy {
+		order: 2;
+	}
+	.copy {
+		display: grid;
+		gap: 18px;
+		justify-items: start;
+	}
+	.tag {
+		padding: 5px 9px;
+		border-radius: 4px;
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--lime);
+		box-shadow: inset 0 0 0 1px var(--lime-dim);
+	}
+	h2 {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		font-size: clamp(30px, 3.2vw, 42px);
+		font-weight: 500;
+		letter-spacing: -0.03em;
+		color: var(--text);
+	}
+	.logo {
+		height: 48px;
+		width: auto;
+		border-radius: 11px;
+	}
+	.logo.wide {
+		height: 84px;
+		border-radius: 0;
+	}
+	.copy p {
+		font-size: 17px;
+		line-height: 1.55;
+	}
+	.copy .btn {
+		margin-top: 4px;
+		text-transform: none;
+		letter-spacing: 0;
+	}
+
+	.frame {
+		display: block;
+		overflow: hidden;
+		border-radius: 10px;
+		background: #161615;
+		box-shadow:
+			inset 0 0 0 1px var(--line-strong),
+			0 30px 60px rgba(0, 0, 0, 0.45);
+		transition: transform 0.4s var(--ease-out);
+	}
+	.frame:hover {
+		transform: translateY(-4px);
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		height: 34px;
+		padding: 0 12px;
+		border-bottom: 1px solid var(--line-strong);
+	}
+	.bar i {
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: #2e2e2b;
+	}
+	.url {
+		margin-left: 10px;
+		padding: 3px 10px;
+		border-radius: 4px;
+		font-size: 11.5px;
+		color: var(--muted);
+		background: var(--bg);
+	}
+	.frame img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	@media (max-width: 899px) {
+		.row,
+		.row.flip {
+			grid-template-columns: 1fr;
+		}
+		.row.flip .copy {
+			order: 0;
+		}
+	}
+</style>

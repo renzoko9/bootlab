@@ -1,0 +1,117 @@
+---
+/** Nosotros: por qué BootLab, el problema que resolvemos y cómo trabajamos. */
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Problem from '../components/Problem.astro';
+import Method from '../components/Method.astro';
+import Contact from '../components/Contact.astro';
+import { useI18n } from '../i18n';
+
+const { t } = useI18n(Astro.currentLocale);
+const about = t.about;
+const page = t.pages.about;
+---
+
+<Site title={page.metaTitle} description={about.lead}>
+	<PageHero
+		title={about.title}
+		lead={about.lead}
+		crumbs={[{ label: page.crumb }]}
+		primary={{ label: page.primary, href: '#contacto' }}
+		secondary={{ label: page.secondary, href: '/#servicios' }}
+	/>
+
+	<section class="why" id="porque" aria-labelledby="porque-t">
+		<div class="wrap">
+			<h2 id="porque-t" class="h2" data-reveal>{about.whyTitle}</h2>
+			<ol class="reasons">
+				{
+					about.reasons.map((r, i) => (
+						<li data-reveal style={`--d: ${i * 0.06}s`}>
+							<span class="dot" aria-hidden="true" />
+							<h3>{r.title}</h3>
+							<p>{r.body}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<Problem />
+	<Method />
+	<Contact />
+</Site>
+
+<style>
+	.why {
+		padding-block: clamp(72px, 9vw, 120px) 0;
+		scroll-margin-top: 64px;
+	}
+	.reasons {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		margin-top: 48px;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--line);
+	}
+	.reasons li {
+		position: relative;
+		padding: 36px 28px 8px 0;
+	}
+	.reasons li + li {
+		padding-left: 28px;
+		border-left: 1px solid var(--line);
+	}
+	.dot {
+		position: absolute;
+		top: -6px;
+		left: 0;
+		width: 11px;
+		height: 11px;
+		background: var(--lime);
+	}
+	.reasons li + li .dot {
+		left: 28px;
+	}
+	h3 {
+		font-size: 21px;
+		font-weight: 500;
+		letter-spacing: -0.015em;
+		color: var(--text);
+	}
+	p {
+		margin-top: 10px;
+		font-size: 15.5px;
+		line-height: 1.55;
+	}
+	@media (max-width: 1023px) {
+		.reasons {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.reasons li:nth-child(3) {
+			padding-left: 0;
+			border-left: 0;
+		}
+		.reasons li:nth-child(3) .dot {
+			left: 0;
+		}
+	}
+	@media (max-width: 599px) {
+		.reasons {
+			grid-template-columns: 1fr;
+		}
+		.reasons li,
+		.reasons li + li {
+			padding: 32px 0 20px;
+			border-left: 0;
+		}
+		.reasons li + li {
+			border-top: 1px solid var(--line);
+		}
+		.reasons li + li .dot {
+			left: 0;
+		}
+	}
+</style>
