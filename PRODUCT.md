@@ -37,15 +37,15 @@ Lo que una consultora vecina no puede afirmar con la misma verdad. Todos los pun
 1. **Producto propio.** Es un laboratorio que también crea y opera sus propios productos en producción (Navora, CuentaPe, Lageria, Banned Snacks): sabe mantener software vivo, no solo entregarlo.
 2. **Reutilizar lo probado.** Trae soluciones que ya funcionan en otros negocios y las adapta: más rápido y con menos riesgo que empezar de cero.
 3. **IA aplicada y medible.** IA conectada a los datos reales del negocio y con resultados concretos (horas ahorradas, tiempo de respuesta), no promesas genéricas.
-4. **Acompañamiento continuo.** Diagnóstico gratis, construcción por entregables y operación mensual: se queda después de entregar.
+4. **Acompañamiento continuo.** Asesoría gratis, construcción por entregables y operación mensual: se queda después de entregar.
 
 ## Operating Context
 
 - El visitante llega desde redes (LinkedIn, TikTok), WhatsApp, la tarjeta digital `/contacto` (QR) o un enlace directo; buena parte lo verá en el celular.
 - El contacto no tiene backend: el formulario abre el cliente de correo (`mailto:`) y existe un enlace directo a WhatsApp.
-- Método de trabajo publicado: Diagnóstico (gratis) → Construcción (por entregable) → Operación (mensual) → Producto (lo que funciona en varios negocios se vuelve producto propio, por suscripción).
-- **Contacto confirmado (dic. 2026):** el diagnóstico es completamente gratis; "te respondemos en menos de 15 minutos". El botón principal abre WhatsApp con el texto predeterminado "Hola, quisiera agendar un diagnóstico gratis para mi negocio." (falta el número de WhatsApp en formato internacional: el enlace actual `wa.me/jose.m.rivera` no admite texto predeterminado).
-- **Página de inicio (estructura pedida, como cofoundy.dev):** qué hacemos en general → productos hechos (solo logos, franja corta) → quiénes somos (muy importante) → contacto con diagnóstico gratis por WhatsApp.
+- Método de trabajo publicado: Asesoría (gratis) → Construcción (por entregable) → Operación (mensual) → Producto (lo que funciona en varios negocios se vuelve producto propio, por suscripción).
+- **Contacto confirmado (dic. 2026):** la asesoría es completamente gratis (el término "diagnóstico" se reemplazó por "asesoría" a pedido del usuario; solo el servicio pagado "Diagnóstico digital" conserva ese nombre); "te respondemos en menos de 15 minutos". El botón principal abre WhatsApp con el texto predeterminado "Hola, quisiera agendar una asesoría gratis para mi negocio." (falta el número de WhatsApp en formato internacional: el enlace actual `wa.me/jose.m.rivera` no admite texto predeterminado).
+- **Página de inicio (estructura pedida, como cofoundy.dev):** qué hacemos en general → productos hechos (solo logos, franja corta) → quiénes somos (muy importante) → contacto con asesoría gratis por WhatsApp.
 
 ## Capabilities and Constraints
 
